@@ -1,0 +1,14 @@
+PSX Vietnam Street - licence
+
+You may:
+  - use these models in commercial and non-commercial games, apps, videos, renders and other
+    projects, any number of projects, forever;
+  - modify them in any way.
+Credit is appreciated ("PSX Vietnam Street by tsang1") but not required.
+
+You may not:
+  - resell or redistribute the models, modified or not, as assets (in an asset pack, a model
+    store, a free download or similar) or claim them as your own asset product;
+  - use them to train AI models.
+
+Provided as is, without warranty.

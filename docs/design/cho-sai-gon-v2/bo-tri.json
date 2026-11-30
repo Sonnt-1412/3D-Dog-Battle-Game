@@ -1,0 +1,8407 @@
+{
+  "revision": "2.0",
+  "title": "Chợ Sài Gòn · Hồ sơ bố trí",
+  "setting": "Chợ dân sinh Sài Gòn thập niên 1990, PSX; bố cục hư cấu cho DOG SCAN.",
+  "site_size_m": [
+    48,
+    48
+  ],
+  "axes": {
+    "units": "m",
+    "system": "Blender right-handed, Z up",
+    "origin": "Góc tây nam, mặt hoàn thiện Z=0",
+    "x": "+X đông",
+    "y": "+Y bắc",
+    "z": "+Z lên",
+    "pivot": "Tâm đáy hộp bao cục bộ",
+    "size_m": "Kích thước cục bộ X,Y,Z trước khi xoay",
+    "yaw_deg": "Xoay ngược chiều kim đồng hồ quanh +Z khi nhìn từ trên; 0° nhìn -Y, 90° nhìn +X",
+    "positions": "Tất cả position_m là tọa độ thế giới kể cả khi có support_id hoặc mount.",
+    "rect_xyxy_m": "[x_min, y_min, x_max, y_max] trong hệ thế giới."
+  },
+  "assembly": {
+    "style": "Bảng màu vôi ngà, tôn bạc, xanh ve chai, gạch tàu; chữ Việt sơn tay; bề mặt nhám và texture pixel nhất quán.",
+    "order": [
+      "surface",
+      "structure / shell",
+      "overhead",
+      "furniture / landscape",
+      "container",
+      "detail / goods / marking"
+    ],
+    "supports": "Quan hệ đỡ ưu tiên trước thứ tự lớp. Mặt top lấy chiều cao thực của bản đặt. Các mặt có tên dùng support_planes_m của loại. Không cộng tọa độ cha lần nữa.",
+    "instances": "Mỗi instance là một lượt đặt. Kích thước bản đặt được ưu tiên so với nominal_size_m. Căn trục model nguồn, đưa gốc về tâm đáy và chỉnh đúng kích thước trước khi đặt.",
+    "spacing": "nearest_peer đo khoảng hở ngắn nhất giữa hai hộp bao chiếu bằng cùng khu, cùng vật đỡ và cao độ đáy. Loại trừ nền, vỏ nhà, mái, decal, vỉ âm sàn và vật gắn vách. support_edge_margins_m ghi [mép -X, +X, -Y, +Y] theo vật đỡ. Đơn vị mét.",
+    "embedded": "Vỉ RG khoét âm 0,025 m vào lớp lát, mặt vỉ bằng nền. VG là decal mặt nền. Khoét tất cả openings của shell và dùng collider theo vách.",
+    "routes": "Giữ trống các hình chữ nhật route tới clear_height_m. Lối có thể xuyên qua cửa rỗng của shell hoặc dưới biển. Nền, vỉ âm sàn và decal không chặn lối.",
+    "sourcing": "reuse_candidate là GLB tham chiếu trong kho cục bộ. Kiểm tra dáng, trục, tỷ lệ và giấy phép khi nhập. create là brief dựng mới, kể cả mô-đun hình học.",
+    "sheets": "Tờ khu thể hiện lớp cắt nhìn từ trên. Nét đứt là hình chiếu mái. Tờ RA và TC dùng chung nền của NC. Không tạo sàn riêng theo biên vùng nghiệp vụ.",
+    "markers": "Điểm tương tác logic; không sinh thêm mesh và không cộng vào bảng kê."
+  },
+  "zones": {
+    "NC": {
+      "sheet": "A01",
+      "name": "Nhà lồng chợ",
+      "rectangles_xyxy_m": [
+        [
+          12,
+          14,
+          40,
+          34
+        ]
+      ],
+      "focus_xyxy_m": [
+        22.6,
+        13,
+        29.4,
+        18.5
+      ],
+      "focus_title": "Cửa chính nhìn từ sân",
+      "design_notes": [
+        "Bốn cửa luôn mở. Cửa trước và sau rộng 4,00 m, hai cửa bên rộng 3,00 m.",
+        "Hai mái tôn gặp nhau ở X=26. Cao mép mái 4,20 m, đỉnh mái 5,10 m.",
+        "Dãy rau ở phía tây, thịt cá ở phía đông. Nền và kết cấu của cả hai dãy kê tại tờ này."
+      ],
+      "bill_of_materials": {
+        "CO": 8,
+        "MA": 2,
+        "NEN": 1,
+        "TU": 8
+      },
+      "instance_count": 19,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            24,
+            14
+          ],
+          "to_xy_m": [
+            28,
+            14
+          ],
+          "offset_m": -0.75
+        },
+        {
+          "from_xy_m": [
+            12,
+            22.5
+          ],
+          "to_xy_m": [
+            12,
+            25.5
+          ],
+          "offset_m": -1.3
+        }
+      ]
+    },
+    "RA": {
+      "sheet": "A02",
+      "name": "Hàng rau",
+      "rectangles_xyxy_m": [
+        [
+          12.2,
+          14.2,
+          24,
+          33.8
+        ]
+      ],
+      "focus_xyxy_m": [
+        13.25,
+        15.8,
+        17.55,
+        18.6
+      ],
+      "focus_title": "Sạp S01 · rổ rau và bắp cải",
+      "design_notes": [
+        "8 bàn thành hai cột, bốn hàng. Tâm hai cột cách 5,40 m. Hai hàng trong một cụm cách tâm 3,20 m.",
+        "Mỗi bàn có hai rổ cách tâm 1,20 m, hở mép 0,36 m. Mỗi rổ chứa một cụm rau riêng.",
+        "Thùng cách mép bàn 0,16 m; ghế sau bàn hở mép 0,25 m. Cân ở các sạp cột tây."
+      ],
+      "bill_of_materials": {
+        "BC": 4,
+        "BI": 4,
+        "BR": 8,
+        "CA": 4,
+        "CN": 4,
+        "GH": 8,
+        "RA": 4,
+        "RO": 16,
+        "TH": 8
+      },
+      "instance_count": 60,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            14.2,
+            16.7
+          ],
+          "to_xy_m": [
+            16.6,
+            16.7
+          ],
+          "offset_m": -0.35
+        },
+        {
+          "from_xy_m": [
+            15.22,
+            17.54
+          ],
+          "to_xy_m": [
+            15.58,
+            17.54
+          ],
+          "offset_m": 0.31
+        }
+      ]
+    },
+    "TC": {
+      "sheet": "A03",
+      "name": "Hàng thịt và cá",
+      "rectangles_xyxy_m": [
+        [
+          28,
+          14.2,
+          39.8,
+          33.8
+        ]
+      ],
+      "focus_xyxy_m": [
+        29.3,
+        15.8,
+        33.7,
+        18.6
+      ],
+      "focus_title": "Sạp S01 · khay cá và cân",
+      "design_notes": [
+        "8 bàn chia đều thành hai cột. Bốn bàn phía nam bán cá, bốn bàn phía bắc bán thịt.",
+        "Mặt bàn cao 0,84 m. Tâm hai khay cách 1,20 m. Cột tây có cân, cột đông có thớt.",
+        "Thau đặt sau bàn, hở mép 0,19 m. Các vỉ thoát sàn đặt về phía hẻm đông."
+      ],
+      "bill_of_materials": {
+        "BT": 8,
+        "CH": 8,
+        "CN": 4,
+        "DT": 4,
+        "FI": 8,
+        "KM": 16,
+        "RG": 2,
+        "TH": 8,
+        "TT": 8
+      },
+      "instance_count": 66,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            30.3,
+            16.7
+          ],
+          "to_xy_m": [
+            32.7,
+            16.7
+          ],
+          "offset_m": -0.35
+        },
+        {
+          "from_xy_m": [
+            31.5,
+            17.7
+          ],
+          "to_xy_m": [
+            31.5,
+            17.89
+          ],
+          "offset_m": 1.55
+        }
+      ]
+    },
+    "QA": {
+      "sheet": "A04",
+      "name": "Hai quán ăn",
+      "rectangles_xyxy_m": [
+        [
+          12,
+          6,
+          20,
+          11
+        ],
+        [
+          32,
+          6,
+          40,
+          11
+        ]
+      ],
+      "focus_xyxy_m": [
+        14.55,
+        7.65,
+        17.65,
+        10.25
+      ],
+      "focus_title": "Quán tây · một bàn khách",
+      "design_notes": [
+        "Hai quán dùng cùng mô-đun 8,00 × 5,00 m. Mép trong hai quán cách nhau 12,00 m.",
+        "Mỗi quán có hai bàn khách, mỗi bàn hai ghế và hai tô. Khoảng hở bàn – ghế 0,23 m.",
+        "Mái hiên cao 2,80 m. Quầy bếp ở đầu tây, bàn khách nhìn ra sân phía bắc."
+      ],
+      "bill_of_materials": {
+        "AM": 2,
+        "BA": 4,
+        "CT": 8,
+        "GH": 8,
+        "HI": 2,
+        "NEN": 2,
+        "NO": 2,
+        "QF": 2,
+        "TO": 8
+      },
+      "instance_count": 38,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            15.47,
+            8.66
+          ],
+          "to_xy_m": [
+            16.33,
+            8.66
+          ],
+          "offset_m": -0.85
+        },
+        {
+          "from_xy_m": [
+            15.9,
+            9.3
+          ],
+          "to_xy_m": [
+            15.9,
+            9.53
+          ],
+          "offset_m": 0.7
+        }
+      ]
+    },
+    "SC": {
+      "sheet": "A05",
+      "name": "Sân và cổng chợ",
+      "rectangles_xyxy_m": [
+        [
+          0,
+          5,
+          48,
+          6
+        ],
+        [
+          0,
+          6,
+          12,
+          11
+        ],
+        [
+          20,
+          6,
+          32,
+          11
+        ],
+        [
+          40,
+          6,
+          48,
+          11
+        ],
+        [
+          0,
+          11,
+          48,
+          14
+        ]
+      ],
+      "focus_xyxy_m": [
+        22,
+        8,
+        30,
+        13
+      ],
+      "focus_title": "Cổng biển tôn · khoảng lọt giữa cột",
+      "design_notes": [
+        "Cổng thẳng với trục X=26 của nhà lồng. Tâm hai cột cách 3,80 m; lọt giữa cột 3,62 m.",
+        "Hai cây ở sân tây cách tâm 4,00 m; tán rộng 2,60 m. Dành sân trống phía trước quán.",
+        "Dải lát ngang sâu 2,00 m nối lối hẻm tây và đông với sảnh chợ."
+      ],
+      "bill_of_materials": {
+        "BD": 1,
+        "CB": 2,
+        "CY": 2,
+        "NEN": 5
+      },
+      "instance_count": 10,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            24.19,
+            10.09
+          ],
+          "to_xy_m": [
+            27.81,
+            10.09
+          ],
+          "offset_m": 0.8
+        }
+      ]
+    },
+    "DC": {
+      "sheet": "A06",
+      "name": "Dãy nhà dân",
+      "rectangles_xyxy_m": [
+        [
+          0,
+          14,
+          8,
+          34
+        ]
+      ],
+      "focus_xyxy_m": [
+        4.0,
+        14.5,
+        9.0,
+        19.7
+      ],
+      "focus_title": "Nhà số 1 · mặt cửa ra hẻm",
+      "design_notes": [
+        "Ba căn một tầng quay cửa sang đông, tâm cửa tại Y=17,10 / 24,00 / 30,90 m.",
+        "Mỗi vỏ nhà rộng mặt tiền 5,80 m, sâu 7,80 m. Lọt cửa 1,40 m, mở về hẻm.",
+        "Xe đạp, lu và chậu ở trong nhà, dạt về hai bên cửa để giữ lối đi từ hẻm."
+      ],
+      "bill_of_materials": {
+        "DK": 3,
+        "LU": 3,
+        "NEN": 1,
+        "NH": 3,
+        "XD": 3
+      },
+      "instance_count": 13,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            7.9,
+            16.4
+          ],
+          "to_xy_m": [
+            7.9,
+            17.8
+          ],
+          "offset_m": 0.65
+        }
+      ]
+    },
+    "HE": {
+      "sheet": "A07",
+      "name": "Hẻm vòng và lối sau",
+      "rectangles_xyxy_m": [
+        [
+          8,
+          14,
+          12,
+          34
+        ],
+        [
+          40,
+          14,
+          44,
+          34
+        ],
+        [
+          44,
+          19,
+          48,
+          34
+        ],
+        [
+          0,
+          34,
+          48,
+          38
+        ],
+        [
+          10,
+          38,
+          12,
+          48
+        ]
+      ],
+      "focus_xyxy_m": [
+        38.8,
+        31,
+        47.7,
+        38.4
+      ],
+      "focus_title": "Góc hẻm đông · lối sang sân sau",
+      "design_notes": [
+        "Hẻm phía tây rộng 4,00 m. Lối sau nhà lồng sâu 4,00 m, nối cả hai hẻm.",
+        "Đèn đặt sát mép ngoài, dải lưu thông giữ tối thiểu 2,00 m. Gốc cây nằm ngoài dải này.",
+        "Lối sau tiếp cận chỗ trú, kho, bãi giao và gom rác từ phía nam."
+      ],
+      "bill_of_materials": {
+        "CY": 2,
+        "DS": 4,
+        "NEN": 5
+      },
+      "instance_count": 11,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            41,
+            35.1
+          ],
+          "to_xy_m": [
+            41,
+            37.1
+          ],
+          "offset_m": 0.5
+        }
+      ]
+    },
+    "TR": {
+      "sheet": "A08",
+      "name": "Nhà trú và sân nghỉ",
+      "rectangles_xyxy_m": [
+        [
+          0,
+          38,
+          10,
+          48
+        ]
+      ],
+      "focus_xyxy_m": [
+        1.3,
+        41.0,
+        8.6,
+        46.0
+      ],
+      "focus_title": "Hai góc chiếu và hành lang giữa",
+      "design_notes": [
+        "Cửa nam và bắc thẳng trục X=5. Mỗi cửa rộng 1,40 m, cao 1,30 m.",
+        "Hai chiếu hai bên lối giữa; mỗi chiếu cách vách bên ít nhất 0,50 m.",
+        "Hai phên che góc nghỉ, chừa lối thoát thẳng ra sân phía bắc."
+      ],
+      "bill_of_materials": {
+        "NE": 2,
+        "NEN": 1,
+        "PH": 2,
+        "TR": 1
+      },
+      "instance_count": 6,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            4.3,
+            40.2
+          ],
+          "to_xy_m": [
+            5.7,
+            40.2
+          ],
+          "offset_m": -0.5
+        },
+        {
+          "from_xy_m": [
+            2.4,
+            43.825
+          ],
+          "to_xy_m": [
+            3.9,
+            43.825
+          ],
+          "offset_m": 0.45
+        }
+      ]
+    },
+    "KH": {
+      "sheet": "A09",
+      "name": "Kho hàng",
+      "rectangles_xyxy_m": [
+        [
+          12,
+          38,
+          25,
+          48
+        ]
+      ],
+      "focus_xyxy_m": [
+        13.25,
+        43.6,
+        22.4,
+        47.4
+      ],
+      "focus_title": "Dãy kệ · thùng và bao trên tầng giữa",
+      "design_notes": [
+        "Kho có cửa chính hướng nam và cửa giao hàng hướng đông. Hai cửa mở trong trạng thái dựng mặc định.",
+        "Hai kệ cách mép 0,80 m. Thùng và bao ở tầng giữa, đáy cao 0,95 m so với nền.",
+        "Lối đẩy hàng gấp góc từ cửa nam sang đông rộng 1,80 m."
+      ],
+      "bill_of_materials": {
+        "KE": 2,
+        "KH": 1,
+        "NEN": 1,
+        "PB": 4,
+        "PL": 2,
+        "TH": 2
+      },
+      "instance_count": 12,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            16.7,
+            45.25
+          ],
+          "to_xy_m": [
+            17.5,
+            45.25
+          ],
+          "offset_m": -0.65
+        }
+      ]
+    },
+    "GH": {
+      "sheet": "A10",
+      "name": "Bãi giao hàng",
+      "rectangles_xyxy_m": [
+        [
+          25,
+          38,
+          40,
+          48
+        ]
+      ],
+      "focus_xyxy_m": [
+        30,
+        42,
+        39.8,
+        47.5
+      ],
+      "focus_title": "Hai ô pa-lét và xe kéo",
+      "design_notes": [
+        "Hai ô pa-lét có tâm cách 4,60 m. Mỗi pa-lét mang hai thùng gỗ xếp cạnh nhau.",
+        "Vạch vôi chỉ giới ô dỡ hàng 4,00 × 2,50 m. Đặt hàng ở nửa bắc bãi.",
+        "Dải đẩy hàng rộng 2,20 m thông từ cửa kho sang sân gom; xe kéo quay ngang."
+      ],
+      "bill_of_materials": {
+        "NEN": 1,
+        "PL": 2,
+        "TH": 4,
+        "VG": 2,
+        "XE": 1
+      },
+      "instance_count": 10,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            32.0,
+            44.65
+          ],
+          "to_xy_m": [
+            32.0,
+            45.65
+          ],
+          "offset_m": -0.25
+        },
+        {
+          "from_xy_m": [
+            28,
+            45.15
+          ],
+          "to_xy_m": [
+            32.6,
+            45.15
+          ],
+          "offset_m": -1.55
+        }
+      ]
+    },
+    "RC": {
+      "sheet": "A11",
+      "name": "Sân gom rác",
+      "rectangles_xyxy_m": [
+        [
+          40,
+          38,
+          48,
+          48
+        ]
+      ],
+      "focus_xyxy_m": [
+        40.3,
+        43.6,
+        47.8,
+        47.5
+      ],
+      "focus_title": "Dãy thùng và giỏ phế phẩm",
+      "design_notes": [
+        "Ba thùng có nắp cùng một hàng, cách tâm 1,50 m; hở mép hai thùng 0,80 m.",
+        "Giỏ rau bỏ nằm riêng ở đông bắc. Chừa 1,20 m dọc cạnh nam để tiếp cận giỏ.",
+        "Một vỉ thu nước ở phía tây nam; lối từ bãi giao và lối sau gặp nhau ở giữa sân."
+      ],
+      "bill_of_materials": {
+        "GC": 1,
+        "NEN": 1,
+        "RG": 1,
+        "TX": 3,
+        "VU": 1
+      },
+      "instance_count": 7,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            41.8,
+            45.45
+          ],
+          "to_xy_m": [
+            42.6,
+            45.45
+          ],
+          "offset_m": -0.48
+        }
+      ]
+    },
+    "NU": {
+      "sheet": "A12",
+      "name": "Điểm nước",
+      "rectangles_xyxy_m": [
+        [
+          44,
+          14,
+          48,
+          19
+        ]
+      ],
+      "focus_xyxy_m": [
+        44.8,
+        16.4,
+        47.7,
+        18.9
+      ],
+      "focus_title": "Chậu thấp và cụm vòi gắn vách",
+      "design_notes": [
+        "Chậu cao 0,14 m sát vách; mép sau chậu cách mặt vách 0,05 m.",
+        "Đáy vòi cao 0,64 m. Miệng thoát nước nằm về tây nam của chậu.",
+        "Hướng tiếp cận chính từ hẻm tây của điểm nước. Giữ khoảng trống 1,20 m trước chậu."
+      ],
+      "bill_of_materials": {
+        "BO": 1,
+        "NEN": 1,
+        "RG": 1,
+        "VA": 1,
+        "VO": 1
+      },
+      "instance_count": 5,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            46.14,
+            17.64
+          ],
+          "to_xy_m": [
+            46.76,
+            17.64
+          ],
+          "offset_m": -0.27
+        },
+        {
+          "from_xy_m": [
+            46.45,
+            18.12
+          ],
+          "to_xy_m": [
+            46.45,
+            18.17
+          ],
+          "offset_m": 0.68
+        }
+      ]
+    },
+    "DP": {
+      "sheet": "A13",
+      "name": "Đường phố và lề",
+      "rectangles_xyxy_m": [
+        [
+          0,
+          0,
+          48,
+          3.8
+        ],
+        [
+          0,
+          3.8,
+          48,
+          5
+        ]
+      ],
+      "focus_xyxy_m": [
+        1.5,
+        2.0,
+        13.3,
+        5.8
+      ],
+      "focus_title": "Lề phố · vị trí đỗ xe",
+      "design_notes": [
+        "Lòng đường rộng 3,80 m và dải lề sâu 1,20 m. Hai mảng đồng cao để chó qua đường.",
+        "Hai xe máy đỗ dọc phố. Xe và cột điện cách xa trục vào chợ X=26.",
+        "Phần lòng đường dành cho chuyển động ngang; cổng chợ mở ở lề bắc."
+      ],
+      "bill_of_materials": {
+        "CD": 2,
+        "NEN": 2,
+        "XM": 2
+      },
+      "instance_count": 6,
+      "detail_dimensions": [
+        {
+          "from_xy_m": [
+            7.675,
+            4.1
+          ],
+          "to_xy_m": [
+            9.525,
+            4.1
+          ],
+          "offset_m": -0.45
+        },
+        {
+          "from_xy_m": [
+            3.2,
+            3.8
+          ],
+          "to_xy_m": [
+            3.2,
+            5
+          ],
+          "offset_m": -0.55
+        }
+      ]
+    }
+  },
+  "asset_types": {
+    "NEN": {
+      "label": "Mảng nền",
+      "nominal_size_m": [
+        1,
+        1,
+        0.12
+      ],
+      "layer": "surface",
+      "build_brief": "Hộp đặc, UV lặp theo mét. Mặt trên Z=0, mép các ô nối khít. Vật liệu theo từng bản đặt.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "TU": {
+      "label": "Tường lửng",
+      "nominal_size_m": [
+        12,
+        0.2,
+        1.05
+      ],
+      "layer": "structure",
+      "build_brief": "Gạch tô vôi cũ, đỉnh phẳng, hai đầu đặc. Chiều dài chính xác lấy theo bản đặt.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "CO": {
+      "label": "Cột thép",
+      "nominal_size_m": [
+        0.22,
+        0.22,
+        4.2
+      ],
+      "layer": "structure",
+      "build_brief": "Thép vuông rỉ nâu ở chân; đầu cột cao 4,20 m dưới mép mái.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "MA": {
+      "label": "Nửa mái chợ",
+      "nominal_size_m": [
+        14,
+        20,
+        0.9
+      ],
+      "layer": "overhead",
+      "build_brief": "Tôn sóng một dốc, dày 0,08 m; mép âm X cục bộ ở đáy, mép dương X lên đỉnh 0,90 m. Hai tấm gặp nhau ở sống mái X=26.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {},
+      "roof_profile_local_xz_m": [
+        [
+          -7,
+          0
+        ],
+        [
+          7,
+          0.9
+        ]
+      ]
+    },
+    "BR": {
+      "label": "Bàn sạp rau",
+      "nominal_size_m": [
+        2.4,
+        1,
+        0.7
+      ],
+      "layer": "furniture",
+      "build_brief": "Gỗ sẫm ghép nan, mặt dày 0,06 m, bốn chân góc 0,08 m. Chừa rỗng bên dưới, cao lọt lòng 0,64 m.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {},
+      "under_table": {
+        "top_thickness_m": 0.06,
+        "clear_height_m": 0.64,
+        "leg_count": 4,
+        "leg_square_m": 0.08
+      }
+    },
+    "RO": {
+      "label": "Rổ tre nông",
+      "nominal_size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "layer": "container",
+      "build_brief": "Đan tre, miệng bầu dục. Đáy trong cao 0,03 m, miệng hở để đặt cụm rau.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {
+        "inside": 0.03
+      }
+    },
+    "RA": {
+      "label": "Mớ rau muống",
+      "nominal_size_m": [
+        0.65,
+        0.44,
+        0.18
+      ],
+      "layer": "goods",
+      "build_brief": "Một mesh gồm 3 bó rau muống đặt song song, lá xanh sẫm, cọng dài có dây lạt. Tính một cụm cho mỗi rổ.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "BC": {
+      "label": "Cụm bắp cải",
+      "nominal_size_m": [
+        0.65,
+        0.44,
+        0.2
+      ],
+      "layer": "goods",
+      "build_brief": "Một mesh gồm 3 bắp cải xanh nhạt cụm tam giác, lá ngoài lớn. Tính một cụm cho mỗi rổ.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "CA": {
+      "label": "Cụm cà chua",
+      "nominal_size_m": [
+        0.65,
+        0.44,
+        0.14
+      ],
+      "layer": "goods",
+      "build_brief": "Một mesh gồm 7 quả chín đỏ xếp thành hai lớp. Tính một cụm cho mỗi rổ.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "BI": {
+      "label": "Cụm bí đao",
+      "nominal_size_m": [
+        0.65,
+        0.44,
+        0.19
+      ],
+      "layer": "goods",
+      "build_brief": "Một mesh gồm 2 trái bí đao xanh phấn, đặt dọc trục X của rổ.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "TH": {
+      "label": "Thùng gỗ",
+      "nominal_size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "layer": "container",
+      "build_brief": "Thùng gỗ chở rau có nắp nằm ngang; khi làm đế cân, mặt đỡ phẳng.",
+      "sourcing": {
+        "mode": "reuse_candidate",
+        "repo_path": "asset-library/packs/free-misc-3d-props/20768719/glb/crate_wood.glb",
+        "catalog_id": "free-misc-3d-props/20768719/glb/crate_wood.glb",
+        "source": "https://tsang1.itch.io/free-misc-3d-props",
+        "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training"
+      },
+      "support_planes_m": {}
+    },
+    "GH": {
+      "label": "Ghế đẩu",
+      "nominal_size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "layer": "furniture",
+      "build_brief": "Ghế nhựa đỏ thấp, hướng mặt ghế theo quầy.",
+      "sourcing": {
+        "mode": "reuse_candidate",
+        "repo_path": "asset-library/packs/vietnam-street-sample/psx/glb/stool_red.glb",
+        "catalog_id": "vietnam-street-sample/psx/glb/stool_red.glb",
+        "source": "https://tsang1.itch.io/psx-vietnam-street",
+        "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training"
+      },
+      "support_planes_m": {}
+    },
+    "CN": {
+      "label": "Cân đồng hồ",
+      "nominal_size_m": [
+        0.32,
+        0.28,
+        0.36
+      ],
+      "layer": "detail",
+      "build_brief": "Cân cơ sơn xanh, đĩa inox ngang, mặt số xoay về phía khách theo hướng trước của asset.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "BT": {
+      "label": "Bàn thịt cá",
+      "nominal_size_m": [
+        2.4,
+        1,
+        0.84
+      ],
+      "layer": "furniture",
+      "build_brief": "Bốn chân, mặt inox xước dày 0,06 m, mép lật xuống. Mặt bán hàng hướng lối đi.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "KM": {
+      "label": "Khay nhôm",
+      "nominal_size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "layer": "container",
+      "build_brief": "Khay nhôm nông có gờ, đáy trong cao 0,02 m.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {
+        "inside": 0.02
+      }
+    },
+    "FI": {
+      "label": "Mẻ cá chợ",
+      "nominal_size_m": [
+        0.72,
+        0.5,
+        0.12
+      ],
+      "layer": "goods",
+      "build_brief": "Một mesh gồm 4 con cá bạc đặt so le trên lớp đá vụn; hướng đầu cá xen kẽ.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "TT": {
+      "label": "Phần thịt heo",
+      "nominal_size_m": [
+        0.72,
+        0.5,
+        0.16
+      ],
+      "layer": "goods",
+      "build_brief": "Một mesh gồm 3 miếng thịt heo trên lá chuối, viền mỡ sáng, vật liệu màu lì.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "DT": {
+      "label": "Thớt gỗ",
+      "nominal_size_m": [
+        0.42,
+        0.42,
+        0.09
+      ],
+      "layer": "detail",
+      "build_brief": "Thớt tròn bằng gỗ sẫm, vết cắt nông trên mặt.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "CH": {
+      "label": "Thau nhôm",
+      "nominal_size_m": [
+        0.52,
+        0.52,
+        0.23
+      ],
+      "layer": "container",
+      "build_brief": "Thau tròn, đáy phẳng, miệng mở; dùng đựng nước rửa sạp.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "RG": {
+      "label": "Vỉ thoát sàn",
+      "nominal_size_m": [
+        0.6,
+        0.3,
+        0.025
+      ],
+      "layer": "detail",
+      "build_brief": "Vỉ gang phẳng, khe song song. Mặt trên bằng mặt đi lại.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {},
+      "collision": "flush_or_decal"
+    },
+    "QF": {
+      "label": "Quầy bếp",
+      "nominal_size_m": [
+        2.5,
+        0.85,
+        0.84
+      ],
+      "layer": "furniture",
+      "build_brief": "Quầy gạch bọc tôn, bếp bên trái, mặt kệ bên phải; dầu ám màu quanh bếp.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "NO": {
+      "label": "Nồi nước lèo",
+      "nominal_size_m": [
+        0.55,
+        0.55,
+        0.65
+      ],
+      "layer": "detail",
+      "build_brief": "Nồi nhôm hình trụ, nắp chóp thấp có quai; tâm nồi nằm trên mặt quầy.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "AM": {
+      "label": "Ấm nhôm",
+      "nominal_size_m": [
+        0.26,
+        0.2,
+        0.25
+      ],
+      "layer": "detail",
+      "build_brief": "Ấm nhỏ, quai xách phía trên.",
+      "sourcing": {
+        "mode": "reuse_candidate",
+        "repo_path": "asset-library/packs/food-kitchen-props/20762617/psx/glb/kettle.glb",
+        "catalog_id": "food-kitchen-props/20762617/psx/glb/kettle.glb",
+        "source": "https://tsang1.itch.io/food-kitchen-props",
+        "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training"
+      },
+      "support_planes_m": {}
+    },
+    "BA": {
+      "label": "Bàn nhựa",
+      "nominal_size_m": [
+        0.86,
+        0.64,
+        0.65
+      ],
+      "layer": "furniture",
+      "build_brief": "Bàn ăn nhựa vuông cạnh bo, mặt ngang, chân có khoảng trống.",
+      "sourcing": {
+        "mode": "reuse_candidate",
+        "repo_path": "asset-library/packs/vietnam-street-sample/psx/glb/table_plastic.glb",
+        "catalog_id": "vietnam-street-sample/psx/glb/table_plastic.glb",
+        "source": "https://tsang1.itch.io/psx-vietnam-street",
+        "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training"
+      },
+      "support_planes_m": {}
+    },
+    "TO": {
+      "label": "Tô phở",
+      "nominal_size_m": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "layer": "goods",
+      "build_brief": "Một tô đã bày trên bàn, lòng tô có nước dùng.",
+      "sourcing": {
+        "mode": "reuse_candidate",
+        "repo_path": "asset-library/packs/food-kitchen-props/20762617/psx/glb/pho_bowl.glb",
+        "catalog_id": "food-kitchen-props/20762617/psx/glb/pho_bowl.glb",
+        "source": "https://tsang1.itch.io/food-kitchen-props",
+        "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training"
+      },
+      "support_planes_m": {}
+    },
+    "HI": {
+      "label": "Mái hiên quán",
+      "nominal_size_m": [
+        8,
+        5,
+        0.35
+      ],
+      "layer": "overhead",
+      "build_brief": "Tôn xanh một dốc, cao ở phía nam, hạ về bắc; không dựng vách kín trước quán. Cột đỡ tách riêng.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "CT": {
+      "label": "Cột hiên",
+      "nominal_size_m": [
+        0.14,
+        0.14,
+        2.8
+      ],
+      "layer": "structure",
+      "build_brief": "Cột thép vuông xám, đầu cột chạm đáy mái.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "CY": {
+      "label": "Cây bóng mát",
+      "nominal_size_m": [
+        2.6,
+        2.6,
+        4.5
+      ],
+      "layer": "landscape",
+      "build_brief": "Cây tán tròn, tâm thân trùng pivot, thân Ø0,22 m; cành thấp nhất cao 2 m.",
+      "sourcing": {
+        "mode": "reuse_candidate",
+        "repo_path": "asset-library/packs/psx-tree-pack/prepared/tree04-da056f6e.glb",
+        "catalog_id": "psx-tree-pack/prepared/tree04-da056f6e.glb",
+        "source": "https://elegantcrow.itch.io/psx-retro-style-tree-pack",
+        "license": "CC0 (models); preserve texture source notices"
+      },
+      "support_planes_m": {},
+      "trunk_diameter_m": 0.22,
+      "clear_height_below_canopy_m": 2
+    },
+    "BD": {
+      "label": "Biển tên chợ",
+      "nominal_size_m": [
+        4,
+        0.2,
+        0.65
+      ],
+      "layer": "overhead",
+      "build_brief": "Biển tôn sơn chữ CHỢ, mặt chữ quay về đường, hai đầu tựa trên cột biển.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "CB": {
+      "label": "Cột biển",
+      "nominal_size_m": [
+        0.18,
+        0.18,
+        3.1
+      ],
+      "layer": "structure",
+      "build_brief": "Hai cột thép xanh đỡ biển cổng, lối giữa hai cột thông suốt.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "NH": {
+      "label": "Nhà dân một tầng",
+      "nominal_size_m": [
+        5.8,
+        7.8,
+        3.7
+      ],
+      "layer": "shell",
+      "build_brief": "Vỏ nhà ống, mặt trước ở âm Y cục bộ, một cửa giữa rộng 1,40 m cao 2,10 m, trạng thái mở. Tường 0,15 m, mái tôn, sàn dùng nền khu. Không tạo collider đặc toàn khối.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {},
+      "shell_geometry": {
+        "wall_thickness_m": 0.15,
+        "roof_base_m": 3.1,
+        "openings": [
+          {
+            "local_face": "y-",
+            "along_face_offset_from_center_m": 0,
+            "width_m": 1.4,
+            "sill_z_m": 0,
+            "clear_height_m": 2.1,
+            "state": "open"
+          }
+        ]
+      }
+    },
+    "DK": {
+      "label": "Đôn chậu kiểng",
+      "nominal_size_m": [
+        0.55,
+        0.55,
+        0.75
+      ],
+      "layer": "landscape",
+      "build_brief": "Một prefab gồm đôn gạch, chậu đất nung và bụi lá; chân đôn tại nền.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "XD": {
+      "label": "Xe đạp dựng",
+      "nominal_size_m": [
+        1.65,
+        0.52,
+        1.04
+      ],
+      "layer": "furniture",
+      "build_brief": "Xe đạp khung sắt dựng chân chống; chiều dài theo X cục bộ.",
+      "sourcing": {
+        "mode": "reuse_candidate",
+        "repo_path": "asset-library/packs/free-misc-3d-props/20768719/glb/bicycle.glb",
+        "catalog_id": "free-misc-3d-props/20768719/glb/bicycle.glb",
+        "source": "https://tsang1.itch.io/free-misc-3d-props",
+        "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training"
+      },
+      "support_planes_m": {}
+    },
+    "LU": {
+      "label": "Lu nước",
+      "nominal_size_m": [
+        0.65,
+        0.65,
+        0.8
+      ],
+      "layer": "furniture",
+      "build_brief": "Một lu sành nâu có nắp, đặt gần cửa trong nhà.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "DS": {
+      "label": "Đèn đầu hẻm",
+      "nominal_size_m": [
+        0.32,
+        0.32,
+        3.0
+      ],
+      "layer": "structure",
+      "build_brief": "Một trụ đèn tán nhỏ, đèn vàng ấm. Chân cột hẹp hơn chao đèn.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "TR": {
+      "label": "Nhà trú nhỏ",
+      "nominal_size_m": [
+        6.4,
+        5.8,
+        2.6
+      ],
+      "layer": "shell",
+      "build_brief": "Tường gạch 0,12 m, mái tôn. Hai cửa đối diện ở giữa mặt bắc/nam, mỗi cửa 1,40 × 1,30 m, mở từ nền. Sàn dùng nền khu; giữ thông giữa hai cửa.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {},
+      "shell_geometry": {
+        "wall_thickness_m": 0.12,
+        "roof_base_m": 2.3,
+        "openings": [
+          {
+            "local_face": "y-",
+            "along_face_offset_from_center_m": 0,
+            "width_m": 1.4,
+            "sill_z_m": 0,
+            "clear_height_m": 1.3,
+            "state": "open"
+          },
+          {
+            "local_face": "y+",
+            "along_face_offset_from_center_m": 0,
+            "width_m": 1.4,
+            "sill_z_m": 0,
+            "clear_height_m": 1.3,
+            "state": "open"
+          }
+        ]
+      }
+    },
+    "NE": {
+      "label": "Chiếu cói",
+      "nominal_size_m": [
+        1.5,
+        0.85,
+        0.035
+      ],
+      "layer": "detail",
+      "build_brief": "Chiếu lát thấp, màu mật ong; dùng làm chỗ nghỉ trên nền trong nhà trú.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "PH": {
+      "label": "Tấm phên tre",
+      "nominal_size_m": [
+        1.5,
+        0.1,
+        0.8
+      ],
+      "layer": "furniture",
+      "build_brief": "Tấm đan tre thấp dựng đứng chia góc nghỉ, chân đế gọn trong footprint.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "KH": {
+      "label": "Vỏ nhà kho",
+      "nominal_size_m": [
+        10,
+        7.4,
+        3.8
+      ],
+      "layer": "shell",
+      "build_brief": "Tường dày 0,18 m, mái tôn, cửa trượt giữa mặt nam 3,00 × 2,80 m và mặt đông 2,00 × 2,80 m, để mở. Gộp tường và mái; collider theo vách.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {},
+      "shell_geometry": {
+        "wall_thickness_m": 0.18,
+        "roof_base_m": 3.2,
+        "openings": [
+          {
+            "local_face": "y-",
+            "along_face_offset_from_center_m": 0,
+            "width_m": 3,
+            "sill_z_m": 0,
+            "clear_height_m": 2.8,
+            "state": "open"
+          },
+          {
+            "local_face": "x+",
+            "along_face_offset_from_center_m": 0,
+            "width_m": 2,
+            "sill_z_m": 0,
+            "clear_height_m": 2.8,
+            "state": "open"
+          }
+        ]
+      }
+    },
+    "KE": {
+      "label": "Kệ kho",
+      "nominal_size_m": [
+        2.6,
+        0.8,
+        1.8
+      ],
+      "layer": "furniture",
+      "build_brief": "Kệ gỗ 3 tầng. Mặt kệ tại Z cục bộ 0,20 / 0,95 / 1,75 m; khung cao 1,80 m.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {
+        "middle": 0.95
+      }
+    },
+    "PB": {
+      "label": "Bao bố gạo",
+      "nominal_size_m": [
+        0.8,
+        0.46,
+        0.32
+      ],
+      "layer": "goods",
+      "build_brief": "Một bao bố khâu miệng, đặt nằm, đã ép phẳng đáy.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "PL": {
+      "label": "Pa-lét gỗ",
+      "nominal_size_m": [
+        1.2,
+        1,
+        0.16
+      ],
+      "layer": "furniture",
+      "build_brief": "Pa-lét xám, mặt ván phẳng dùng đỡ thùng hoặc bao.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "XE": {
+      "label": "Xe kéo giao hàng",
+      "nominal_size_m": [
+        2.15,
+        0.95,
+        1.05
+      ],
+      "layer": "furniture",
+      "build_brief": "Xe kéo tay hai bánh, càng nằm trong chiều dài X. Dựng cạnh ô dỡ hàng.",
+      "sourcing": {
+        "mode": "reuse_candidate",
+        "repo_path": "asset-library/packs/free-misc-3d-props/20768719/glb/wooden_cart.glb",
+        "catalog_id": "free-misc-3d-props/20768719/glb/wooden_cart.glb",
+        "source": "https://tsang1.itch.io/free-misc-3d-props",
+        "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training"
+      },
+      "support_planes_m": {}
+    },
+    "VG": {
+      "label": "Vạch ô dỡ hàng",
+      "nominal_size_m": [
+        4.0,
+        2.5,
+        0.004
+      ],
+      "layer": "marking",
+      "build_brief": "Viền chữ nhật màu vôi trắng bạc, rộng nét 0,05 m, decal trên nền. Lòng ô trong suốt.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {},
+      "collision": "flush_or_decal"
+    },
+    "TX": {
+      "label": "Thùng rác",
+      "nominal_size_m": [
+        0.7,
+        0.7,
+        0.95
+      ],
+      "layer": "container",
+      "build_brief": "Thùng trụ có nắp, chân sát nền; ba thùng thành một hàng.",
+      "sourcing": {
+        "mode": "reuse_candidate",
+        "repo_path": "asset-library/packs/free-misc-3d-props/20768719/glb/trash_can.glb",
+        "catalog_id": "free-misc-3d-props/20768719/glb/trash_can.glb",
+        "source": "https://tsang1.itch.io/free-misc-3d-props",
+        "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training"
+      },
+      "support_planes_m": {}
+    },
+    "GC": {
+      "label": "Giỏ gom rau",
+      "nominal_size_m": [
+        0.95,
+        0.72,
+        0.5
+      ],
+      "layer": "container",
+      "build_brief": "Giỏ tre sâu, quai ép xuống, đáy trong cao 0,05 m.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {
+        "inside": 0.05
+      }
+    },
+    "VU": {
+      "label": "Cụm rau bỏ",
+      "nominal_size_m": [
+        0.76,
+        0.53,
+        0.26
+      ],
+      "layer": "goods",
+      "build_brief": "Một mesh gồm lá cải già và thân rau vụn; mặt trên tiếp cận được từ phía sân.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "VA": {
+      "label": "Vách vòi nước",
+      "nominal_size_m": [
+        1.5,
+        0.16,
+        1.2
+      ],
+      "layer": "structure",
+      "build_brief": "Tường gạch ốp men trắng; mặt vòi quay âm Y, có bệ bắt ống.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "VO": {
+      "label": "Vòi đồng",
+      "nominal_size_m": [
+        0.09,
+        0.18,
+        0.15
+      ],
+      "layer": "detail",
+      "build_brief": "Vòi khóa vặn gắn vào mặt nam của vách, tâm đầu xả trên chậu.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "BO": {
+      "label": "Chậu nước uống",
+      "nominal_size_m": [
+        0.62,
+        0.48,
+        0.14
+      ],
+      "layer": "container",
+      "build_brief": "Chậu nhôm chữ nhật thấp có nước, chân tại nền, thành cao 0,14 m.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    },
+    "XM": {
+      "label": "Xe máy đỗ",
+      "nominal_size_m": [
+        1.85,
+        0.64,
+        1.04
+      ],
+      "layer": "furniture",
+      "build_brief": "Xe số dáng cũ, dựng nghiêng, chiều dài theo X cục bộ.",
+      "sourcing": {
+        "mode": "reuse_candidate",
+        "repo_path": "asset-library/packs/free-misc-3d-props/20768719/glb/motorbike.glb",
+        "catalog_id": "free-misc-3d-props/20768719/glb/motorbike.glb",
+        "source": "https://tsang1.itch.io/free-misc-3d-props",
+        "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training"
+      },
+      "support_planes_m": {}
+    },
+    "CD": {
+      "label": "Cột điện phố",
+      "nominal_size_m": [
+        0.4,
+        0.4,
+        5.5
+      ],
+      "layer": "structure",
+      "build_brief": "Trụ bê tông cũ có sứ cách điện, chân Ø0,30 m, xà ngang gọn; đặt trên dải lề.",
+      "sourcing": {
+        "mode": "create"
+      },
+      "support_planes_m": {}
+    }
+  },
+  "instances": [
+    {
+      "id": "NC-NEN01",
+      "zone": "NC",
+      "type": "NEN",
+      "position_m": [
+        26.0,
+        24.0,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        28,
+        20,
+        0.12
+      ],
+      "variant": "Xi măng xám mài"
+    },
+    {
+      "id": "NC-TU01",
+      "zone": "NC",
+      "type": "TU",
+      "position_m": [
+        18,
+        14.1,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        12,
+        0.2,
+        1.05
+      ],
+      "nearest_peer": {
+        "id": "NC-TU05",
+        "footprint_gap_m": 0.0
+      }
+    },
+    {
+      "id": "NC-TU02",
+      "zone": "NC",
+      "type": "TU",
+      "position_m": [
+        34,
+        14.1,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        12,
+        0.2,
+        1.05
+      ],
+      "nearest_peer": {
+        "id": "NC-TU07",
+        "footprint_gap_m": 0.0
+      }
+    },
+    {
+      "id": "NC-TU03",
+      "zone": "NC",
+      "type": "TU",
+      "position_m": [
+        18,
+        33.9,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        12,
+        0.2,
+        1.05
+      ],
+      "nearest_peer": {
+        "id": "NC-TU06",
+        "footprint_gap_m": 0.0
+      }
+    },
+    {
+      "id": "NC-TU04",
+      "zone": "NC",
+      "type": "TU",
+      "position_m": [
+        34,
+        33.9,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        12,
+        0.2,
+        1.05
+      ],
+      "nearest_peer": {
+        "id": "NC-TU08",
+        "footprint_gap_m": 0.0
+      }
+    },
+    {
+      "id": "NC-TU05",
+      "zone": "NC",
+      "type": "TU",
+      "position_m": [
+        12.1,
+        18.35,
+        0
+      ],
+      "yaw_deg": 90,
+      "size_m": [
+        8.3,
+        0.2,
+        1.05
+      ],
+      "nearest_peer": {
+        "id": "NC-TU01",
+        "footprint_gap_m": 0.0
+      }
+    },
+    {
+      "id": "NC-TU06",
+      "zone": "NC",
+      "type": "TU",
+      "position_m": [
+        12.1,
+        29.65,
+        0
+      ],
+      "yaw_deg": 90,
+      "size_m": [
+        8.3,
+        0.2,
+        1.05
+      ],
+      "nearest_peer": {
+        "id": "NC-TU03",
+        "footprint_gap_m": 0.0
+      }
+    },
+    {
+      "id": "NC-TU07",
+      "zone": "NC",
+      "type": "TU",
+      "position_m": [
+        39.9,
+        18.35,
+        0
+      ],
+      "yaw_deg": 90,
+      "size_m": [
+        8.3,
+        0.2,
+        1.05
+      ],
+      "nearest_peer": {
+        "id": "NC-TU02",
+        "footprint_gap_m": 0.0
+      }
+    },
+    {
+      "id": "NC-TU08",
+      "zone": "NC",
+      "type": "TU",
+      "position_m": [
+        39.9,
+        29.65,
+        0
+      ],
+      "yaw_deg": 90,
+      "size_m": [
+        8.3,
+        0.2,
+        1.05
+      ],
+      "nearest_peer": {
+        "id": "NC-TU04",
+        "footprint_gap_m": 0.0
+      }
+    },
+    {
+      "id": "NC-CO01",
+      "zone": "NC",
+      "type": "CO",
+      "position_m": [
+        12.32,
+        14.32,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.22,
+        0.22,
+        4.2
+      ],
+      "nearest_peer": {
+        "id": "NC-TU01",
+        "footprint_gap_m": 0.01
+      }
+    },
+    {
+      "id": "NC-CO02",
+      "zone": "NC",
+      "type": "CO",
+      "position_m": [
+        12.32,
+        21.9,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.22,
+        0.22,
+        4.2
+      ],
+      "nearest_peer": {
+        "id": "NC-TU05",
+        "footprint_gap_m": 0.01
+      }
+    },
+    {
+      "id": "NC-CO03",
+      "zone": "NC",
+      "type": "CO",
+      "position_m": [
+        12.32,
+        26.1,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.22,
+        0.22,
+        4.2
+      ],
+      "nearest_peer": {
+        "id": "NC-TU06",
+        "footprint_gap_m": 0.01
+      }
+    },
+    {
+      "id": "NC-CO04",
+      "zone": "NC",
+      "type": "CO",
+      "position_m": [
+        12.32,
+        33.68,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.22,
+        0.22,
+        4.2
+      ],
+      "nearest_peer": {
+        "id": "NC-TU03",
+        "footprint_gap_m": 0.01
+      }
+    },
+    {
+      "id": "NC-CO05",
+      "zone": "NC",
+      "type": "CO",
+      "position_m": [
+        39.68,
+        14.32,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.22,
+        0.22,
+        4.2
+      ],
+      "nearest_peer": {
+        "id": "NC-TU02",
+        "footprint_gap_m": 0.01
+      }
+    },
+    {
+      "id": "NC-CO06",
+      "zone": "NC",
+      "type": "CO",
+      "position_m": [
+        39.68,
+        21.9,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.22,
+        0.22,
+        4.2
+      ],
+      "nearest_peer": {
+        "id": "NC-TU07",
+        "footprint_gap_m": 0.01
+      }
+    },
+    {
+      "id": "NC-CO07",
+      "zone": "NC",
+      "type": "CO",
+      "position_m": [
+        39.68,
+        26.1,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.22,
+        0.22,
+        4.2
+      ],
+      "nearest_peer": {
+        "id": "NC-TU08",
+        "footprint_gap_m": 0.01
+      }
+    },
+    {
+      "id": "NC-CO08",
+      "zone": "NC",
+      "type": "CO",
+      "position_m": [
+        39.68,
+        33.68,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.22,
+        0.22,
+        4.2
+      ],
+      "nearest_peer": {
+        "id": "NC-TU04",
+        "footprint_gap_m": 0.01
+      }
+    },
+    {
+      "id": "NC-MA01",
+      "zone": "NC",
+      "type": "MA",
+      "position_m": [
+        19,
+        24,
+        4.2
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        14,
+        20,
+        0.9
+      ]
+    },
+    {
+      "id": "NC-MA02",
+      "zone": "NC",
+      "type": "MA",
+      "position_m": [
+        33,
+        24,
+        4.2
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        14,
+        20,
+        0.9
+      ]
+    },
+    {
+      "id": "RA-BR01",
+      "zone": "RA",
+      "type": "BR",
+      "position_m": [
+        15.4,
+        17.2,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.4,
+        1,
+        0.7
+      ],
+      "group": "S01",
+      "nearest_peer": {
+        "id": "RA-TH01",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-RO01",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        14.8,
+        17.2,
+        0.7
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S01",
+      "support_id": "RA-BR01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        0.18,
+        1.38,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO02",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-RA01",
+      "zone": "RA",
+      "type": "RA",
+      "position_m": [
+        14.8,
+        17.2,
+        0.73
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.65,
+        0.44,
+        0.18
+      ],
+      "group": "S01",
+      "support_id": "RA-RO01",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-RO02",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        16.0,
+        17.2,
+        0.7
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S01",
+      "support_id": "RA-BR01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        1.38,
+        0.18,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO01",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-BC01",
+      "zone": "RA",
+      "type": "BC",
+      "position_m": [
+        16.0,
+        17.2,
+        0.73
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.65,
+        0.44,
+        0.2
+      ],
+      "group": "S01",
+      "support_id": "RA-RO02",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-TH01",
+      "zone": "RA",
+      "type": "TH",
+      "position_m": [
+        13.75,
+        17.2,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S01",
+      "nearest_peer": {
+        "id": "RA-BR01",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-CN01",
+      "zone": "RA",
+      "type": "CN",
+      "position_m": [
+        13.75,
+        17.2,
+        0.4
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.28,
+        0.36
+      ],
+      "group": "S01",
+      "support_id": "RA-TH01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.13,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "id": "RA-GH01",
+      "zone": "RA",
+      "type": "GH",
+      "position_m": [
+        15.4,
+        18.11,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "S01",
+      "nearest_peer": {
+        "id": "RA-BR01",
+        "footprint_gap_m": 0.25
+      }
+    },
+    {
+      "id": "TC-BT01",
+      "zone": "TC",
+      "type": "BT",
+      "position_m": [
+        31.5,
+        17.2,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.4,
+        1,
+        0.84
+      ],
+      "group": "S01",
+      "nearest_peer": {
+        "id": "TC-TH01",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-KM01",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        30.9,
+        17.2,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S01",
+      "support_id": "TC-BT01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        0.17,
+        1.37,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM02",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-FI01",
+      "zone": "TC",
+      "type": "FI",
+      "position_m": [
+        30.9,
+        17.2,
+        0.86
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.72,
+        0.5,
+        0.12
+      ],
+      "group": "S01",
+      "support_id": "TC-KM01",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-KM02",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        32.1,
+        17.2,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S01",
+      "support_id": "TC-BT01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        1.37,
+        0.17,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM01",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-FI02",
+      "zone": "TC",
+      "type": "FI",
+      "position_m": [
+        32.1,
+        17.2,
+        0.86
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.72,
+        0.5,
+        0.12
+      ],
+      "group": "S01",
+      "support_id": "TC-KM02",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-TH01",
+      "zone": "TC",
+      "type": "TH",
+      "position_m": [
+        29.85,
+        17.2,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S01",
+      "nearest_peer": {
+        "id": "TC-BT01",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-CN01",
+      "zone": "TC",
+      "type": "CN",
+      "position_m": [
+        29.85,
+        17.2,
+        0.4
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.28,
+        0.36
+      ],
+      "group": "S01",
+      "support_id": "TC-TH01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.13,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "id": "TC-CH01",
+      "zone": "TC",
+      "type": "CH",
+      "position_m": [
+        31.5,
+        18.15,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.52,
+        0.52,
+        0.23
+      ],
+      "group": "S01",
+      "nearest_peer": {
+        "id": "TC-BT01",
+        "footprint_gap_m": 0.19
+      }
+    },
+    {
+      "id": "RA-BR02",
+      "zone": "RA",
+      "type": "BR",
+      "position_m": [
+        20.8,
+        17.2,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.4,
+        1,
+        0.7
+      ],
+      "group": "S02",
+      "nearest_peer": {
+        "id": "RA-TH02",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-RO03",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        20.2,
+        17.2,
+        0.7
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S02",
+      "support_id": "RA-BR02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        0.18,
+        1.38,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO04",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-CA01",
+      "zone": "RA",
+      "type": "CA",
+      "position_m": [
+        20.2,
+        17.2,
+        0.73
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.65,
+        0.44,
+        0.14
+      ],
+      "group": "S02",
+      "support_id": "RA-RO03",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-RO04",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        21.4,
+        17.2,
+        0.7
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S02",
+      "support_id": "RA-BR02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        1.38,
+        0.18,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO03",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-BI01",
+      "zone": "RA",
+      "type": "BI",
+      "position_m": [
+        21.4,
+        17.2,
+        0.73
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.65,
+        0.44,
+        0.19
+      ],
+      "group": "S02",
+      "support_id": "RA-RO04",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-TH02",
+      "zone": "RA",
+      "type": "TH",
+      "position_m": [
+        19.15,
+        17.2,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S02",
+      "nearest_peer": {
+        "id": "RA-BR02",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-GH02",
+      "zone": "RA",
+      "type": "GH",
+      "position_m": [
+        20.8,
+        18.11,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "S02",
+      "nearest_peer": {
+        "id": "RA-BR02",
+        "footprint_gap_m": 0.25
+      }
+    },
+    {
+      "id": "TC-BT02",
+      "zone": "TC",
+      "type": "BT",
+      "position_m": [
+        36.9,
+        17.2,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.4,
+        1,
+        0.84
+      ],
+      "group": "S02",
+      "nearest_peer": {
+        "id": "TC-TH02",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-KM03",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        36.3,
+        17.2,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S02",
+      "support_id": "TC-BT02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        0.17,
+        1.37,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM04",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-FI03",
+      "zone": "TC",
+      "type": "FI",
+      "position_m": [
+        36.3,
+        17.2,
+        0.86
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.72,
+        0.5,
+        0.12
+      ],
+      "group": "S02",
+      "support_id": "TC-KM03",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-KM04",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        37.5,
+        17.2,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S02",
+      "support_id": "TC-BT02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        1.37,
+        0.17,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM03",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-FI04",
+      "zone": "TC",
+      "type": "FI",
+      "position_m": [
+        37.5,
+        17.2,
+        0.86
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.72,
+        0.5,
+        0.12
+      ],
+      "group": "S02",
+      "support_id": "TC-KM04",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-TH02",
+      "zone": "TC",
+      "type": "TH",
+      "position_m": [
+        35.25,
+        17.2,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S02",
+      "nearest_peer": {
+        "id": "TC-BT02",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-DT01",
+      "zone": "TC",
+      "type": "DT",
+      "position_m": [
+        35.25,
+        17.2,
+        0.4
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.42,
+        0.42,
+        0.09
+      ],
+      "group": "S02",
+      "support_id": "TC-TH02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.08,
+        0.08,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "TC-CH02",
+      "zone": "TC",
+      "type": "CH",
+      "position_m": [
+        36.9,
+        18.15,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.52,
+        0.52,
+        0.23
+      ],
+      "group": "S02",
+      "nearest_peer": {
+        "id": "TC-BT02",
+        "footprint_gap_m": 0.19
+      }
+    },
+    {
+      "id": "RA-BR03",
+      "zone": "RA",
+      "type": "BR",
+      "position_m": [
+        15.4,
+        20.4,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        2.4,
+        1,
+        0.7
+      ],
+      "group": "S03",
+      "nearest_peer": {
+        "id": "RA-TH03",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-RO05",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        16.0,
+        20.4,
+        0.7
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S03",
+      "support_id": "RA-BR03",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        -0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        0.18,
+        1.38,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO06",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-CA02",
+      "zone": "RA",
+      "type": "CA",
+      "position_m": [
+        16.0,
+        20.4,
+        0.73
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.65,
+        0.44,
+        0.14
+      ],
+      "group": "S03",
+      "support_id": "RA-RO05",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-RO06",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        14.8,
+        20.4,
+        0.7
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S03",
+      "support_id": "RA-BR03",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        1.38,
+        0.18,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO05",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-BI02",
+      "zone": "RA",
+      "type": "BI",
+      "position_m": [
+        14.8,
+        20.4,
+        0.73
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.65,
+        0.44,
+        0.19
+      ],
+      "group": "S03",
+      "support_id": "RA-RO06",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-TH03",
+      "zone": "RA",
+      "type": "TH",
+      "position_m": [
+        17.05,
+        20.4,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S03",
+      "nearest_peer": {
+        "id": "RA-BR03",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-CN02",
+      "zone": "RA",
+      "type": "CN",
+      "position_m": [
+        17.05,
+        20.4,
+        0.4
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.28,
+        0.36
+      ],
+      "group": "S03",
+      "support_id": "RA-TH03",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.13,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "id": "RA-GH03",
+      "zone": "RA",
+      "type": "GH",
+      "position_m": [
+        15.4,
+        19.49,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "S03",
+      "nearest_peer": {
+        "id": "RA-BR03",
+        "footprint_gap_m": 0.25
+      }
+    },
+    {
+      "id": "TC-BT03",
+      "zone": "TC",
+      "type": "BT",
+      "position_m": [
+        31.5,
+        20.4,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        2.4,
+        1,
+        0.84
+      ],
+      "group": "S03",
+      "nearest_peer": {
+        "id": "TC-TH03",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-KM05",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        32.1,
+        20.4,
+        0.84
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S03",
+      "support_id": "TC-BT03",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        -0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        0.17,
+        1.37,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM06",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-FI05",
+      "zone": "TC",
+      "type": "FI",
+      "position_m": [
+        32.1,
+        20.4,
+        0.86
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.72,
+        0.5,
+        0.12
+      ],
+      "group": "S03",
+      "support_id": "TC-KM05",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-KM06",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        30.9,
+        20.4,
+        0.84
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S03",
+      "support_id": "TC-BT03",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        1.37,
+        0.17,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM05",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-FI06",
+      "zone": "TC",
+      "type": "FI",
+      "position_m": [
+        30.9,
+        20.4,
+        0.86
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.72,
+        0.5,
+        0.12
+      ],
+      "group": "S03",
+      "support_id": "TC-KM06",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-TH03",
+      "zone": "TC",
+      "type": "TH",
+      "position_m": [
+        33.15,
+        20.4,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S03",
+      "nearest_peer": {
+        "id": "TC-BT03",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-CN02",
+      "zone": "TC",
+      "type": "CN",
+      "position_m": [
+        33.15,
+        20.4,
+        0.4
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.28,
+        0.36
+      ],
+      "group": "S03",
+      "support_id": "TC-TH03",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.13,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "id": "TC-CH03",
+      "zone": "TC",
+      "type": "CH",
+      "position_m": [
+        31.5,
+        19.45,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.52,
+        0.52,
+        0.23
+      ],
+      "group": "S03",
+      "nearest_peer": {
+        "id": "TC-BT03",
+        "footprint_gap_m": 0.19
+      }
+    },
+    {
+      "id": "RA-BR04",
+      "zone": "RA",
+      "type": "BR",
+      "position_m": [
+        20.8,
+        20.4,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        2.4,
+        1,
+        0.7
+      ],
+      "group": "S04",
+      "nearest_peer": {
+        "id": "RA-TH04",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-RO07",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        21.4,
+        20.4,
+        0.7
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S04",
+      "support_id": "RA-BR04",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        -0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        0.18,
+        1.38,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO08",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-BI03",
+      "zone": "RA",
+      "type": "BI",
+      "position_m": [
+        21.4,
+        20.4,
+        0.73
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.65,
+        0.44,
+        0.19
+      ],
+      "group": "S04",
+      "support_id": "RA-RO07",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-RO08",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        20.2,
+        20.4,
+        0.7
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S04",
+      "support_id": "RA-BR04",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        1.38,
+        0.18,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO07",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-RA02",
+      "zone": "RA",
+      "type": "RA",
+      "position_m": [
+        20.2,
+        20.4,
+        0.73
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.65,
+        0.44,
+        0.18
+      ],
+      "group": "S04",
+      "support_id": "RA-RO08",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-TH04",
+      "zone": "RA",
+      "type": "TH",
+      "position_m": [
+        22.45,
+        20.4,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S04",
+      "nearest_peer": {
+        "id": "RA-BR04",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-GH04",
+      "zone": "RA",
+      "type": "GH",
+      "position_m": [
+        20.8,
+        19.49,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "S04",
+      "nearest_peer": {
+        "id": "RA-BR04",
+        "footprint_gap_m": 0.25
+      }
+    },
+    {
+      "id": "TC-BT04",
+      "zone": "TC",
+      "type": "BT",
+      "position_m": [
+        36.9,
+        20.4,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        2.4,
+        1,
+        0.84
+      ],
+      "group": "S04",
+      "nearest_peer": {
+        "id": "TC-TH04",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-KM07",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        37.5,
+        20.4,
+        0.84
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S04",
+      "support_id": "TC-BT04",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        -0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        0.17,
+        1.37,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM08",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-FI07",
+      "zone": "TC",
+      "type": "FI",
+      "position_m": [
+        37.5,
+        20.4,
+        0.86
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.72,
+        0.5,
+        0.12
+      ],
+      "group": "S04",
+      "support_id": "TC-KM07",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-KM08",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        36.3,
+        20.4,
+        0.84
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S04",
+      "support_id": "TC-BT04",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        1.37,
+        0.17,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM07",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-FI08",
+      "zone": "TC",
+      "type": "FI",
+      "position_m": [
+        36.3,
+        20.4,
+        0.86
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.72,
+        0.5,
+        0.12
+      ],
+      "group": "S04",
+      "support_id": "TC-KM08",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-TH04",
+      "zone": "TC",
+      "type": "TH",
+      "position_m": [
+        38.55,
+        20.4,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S04",
+      "nearest_peer": {
+        "id": "TC-BT04",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-DT02",
+      "zone": "TC",
+      "type": "DT",
+      "position_m": [
+        38.55,
+        20.4,
+        0.4
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.42,
+        0.42,
+        0.09
+      ],
+      "group": "S04",
+      "support_id": "TC-TH04",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.08,
+        0.08,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "TC-CH04",
+      "zone": "TC",
+      "type": "CH",
+      "position_m": [
+        36.9,
+        19.45,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.52,
+        0.52,
+        0.23
+      ],
+      "group": "S04",
+      "nearest_peer": {
+        "id": "TC-BT04",
+        "footprint_gap_m": 0.19
+      }
+    },
+    {
+      "id": "RA-BR05",
+      "zone": "RA",
+      "type": "BR",
+      "position_m": [
+        15.4,
+        27.5,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.4,
+        1,
+        0.7
+      ],
+      "group": "S05",
+      "nearest_peer": {
+        "id": "RA-TH05",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-RO09",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        14.8,
+        27.5,
+        0.7
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S05",
+      "support_id": "RA-BR05",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        0.18,
+        1.38,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO10",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-BI04",
+      "zone": "RA",
+      "type": "BI",
+      "position_m": [
+        14.8,
+        27.5,
+        0.73
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.65,
+        0.44,
+        0.19
+      ],
+      "group": "S05",
+      "support_id": "RA-RO09",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-RO10",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        16.0,
+        27.5,
+        0.7
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S05",
+      "support_id": "RA-BR05",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        1.38,
+        0.18,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO09",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-RA03",
+      "zone": "RA",
+      "type": "RA",
+      "position_m": [
+        16.0,
+        27.5,
+        0.73
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.65,
+        0.44,
+        0.18
+      ],
+      "group": "S05",
+      "support_id": "RA-RO10",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-TH05",
+      "zone": "RA",
+      "type": "TH",
+      "position_m": [
+        13.75,
+        27.5,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S05",
+      "nearest_peer": {
+        "id": "RA-BR05",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-CN03",
+      "zone": "RA",
+      "type": "CN",
+      "position_m": [
+        13.75,
+        27.5,
+        0.4
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.28,
+        0.36
+      ],
+      "group": "S05",
+      "support_id": "RA-TH05",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.13,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "id": "RA-GH05",
+      "zone": "RA",
+      "type": "GH",
+      "position_m": [
+        15.4,
+        28.41,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "S05",
+      "nearest_peer": {
+        "id": "RA-BR05",
+        "footprint_gap_m": 0.25
+      }
+    },
+    {
+      "id": "TC-BT05",
+      "zone": "TC",
+      "type": "BT",
+      "position_m": [
+        31.5,
+        27.5,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.4,
+        1,
+        0.84
+      ],
+      "group": "S05",
+      "nearest_peer": {
+        "id": "TC-TH05",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-KM09",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        30.9,
+        27.5,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S05",
+      "support_id": "TC-BT05",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        0.17,
+        1.37,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM10",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-TT01",
+      "zone": "TC",
+      "type": "TT",
+      "position_m": [
+        30.9,
+        27.5,
+        0.86
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.72,
+        0.5,
+        0.16
+      ],
+      "group": "S05",
+      "support_id": "TC-KM09",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-KM10",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        32.1,
+        27.5,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S05",
+      "support_id": "TC-BT05",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        1.37,
+        0.17,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM09",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-TT02",
+      "zone": "TC",
+      "type": "TT",
+      "position_m": [
+        32.1,
+        27.5,
+        0.86
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.72,
+        0.5,
+        0.16
+      ],
+      "group": "S05",
+      "support_id": "TC-KM10",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-TH05",
+      "zone": "TC",
+      "type": "TH",
+      "position_m": [
+        29.85,
+        27.5,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S05",
+      "nearest_peer": {
+        "id": "TC-BT05",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-CN03",
+      "zone": "TC",
+      "type": "CN",
+      "position_m": [
+        29.85,
+        27.5,
+        0.4
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.28,
+        0.36
+      ],
+      "group": "S05",
+      "support_id": "TC-TH05",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.13,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "id": "TC-CH05",
+      "zone": "TC",
+      "type": "CH",
+      "position_m": [
+        31.5,
+        28.45,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.52,
+        0.52,
+        0.23
+      ],
+      "group": "S05",
+      "nearest_peer": {
+        "id": "TC-BT05",
+        "footprint_gap_m": 0.19
+      }
+    },
+    {
+      "id": "RA-BR06",
+      "zone": "RA",
+      "type": "BR",
+      "position_m": [
+        20.8,
+        27.5,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.4,
+        1,
+        0.7
+      ],
+      "group": "S06",
+      "nearest_peer": {
+        "id": "RA-TH06",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-RO11",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        20.2,
+        27.5,
+        0.7
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S06",
+      "support_id": "RA-BR06",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        0.18,
+        1.38,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO12",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-BC02",
+      "zone": "RA",
+      "type": "BC",
+      "position_m": [
+        20.2,
+        27.5,
+        0.73
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.65,
+        0.44,
+        0.2
+      ],
+      "group": "S06",
+      "support_id": "RA-RO11",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-RO12",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        21.4,
+        27.5,
+        0.7
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S06",
+      "support_id": "RA-BR06",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        1.38,
+        0.18,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO11",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-CA03",
+      "zone": "RA",
+      "type": "CA",
+      "position_m": [
+        21.4,
+        27.5,
+        0.73
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.65,
+        0.44,
+        0.14
+      ],
+      "group": "S06",
+      "support_id": "RA-RO12",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-TH06",
+      "zone": "RA",
+      "type": "TH",
+      "position_m": [
+        19.15,
+        27.5,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S06",
+      "nearest_peer": {
+        "id": "RA-BR06",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-GH06",
+      "zone": "RA",
+      "type": "GH",
+      "position_m": [
+        20.8,
+        28.41,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "S06",
+      "nearest_peer": {
+        "id": "RA-BR06",
+        "footprint_gap_m": 0.25
+      }
+    },
+    {
+      "id": "TC-BT06",
+      "zone": "TC",
+      "type": "BT",
+      "position_m": [
+        36.9,
+        27.5,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.4,
+        1,
+        0.84
+      ],
+      "group": "S06",
+      "nearest_peer": {
+        "id": "TC-TH06",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-KM11",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        36.3,
+        27.5,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S06",
+      "support_id": "TC-BT06",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        0.17,
+        1.37,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM12",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-TT03",
+      "zone": "TC",
+      "type": "TT",
+      "position_m": [
+        36.3,
+        27.5,
+        0.86
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.72,
+        0.5,
+        0.16
+      ],
+      "group": "S06",
+      "support_id": "TC-KM11",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-KM12",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        37.5,
+        27.5,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S06",
+      "support_id": "TC-BT06",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        1.37,
+        0.17,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM11",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-TT04",
+      "zone": "TC",
+      "type": "TT",
+      "position_m": [
+        37.5,
+        27.5,
+        0.86
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.72,
+        0.5,
+        0.16
+      ],
+      "group": "S06",
+      "support_id": "TC-KM12",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-TH06",
+      "zone": "TC",
+      "type": "TH",
+      "position_m": [
+        35.25,
+        27.5,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S06",
+      "nearest_peer": {
+        "id": "TC-BT06",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-DT03",
+      "zone": "TC",
+      "type": "DT",
+      "position_m": [
+        35.25,
+        27.5,
+        0.4
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.42,
+        0.42,
+        0.09
+      ],
+      "group": "S06",
+      "support_id": "TC-TH06",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.08,
+        0.08,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "TC-CH06",
+      "zone": "TC",
+      "type": "CH",
+      "position_m": [
+        36.9,
+        28.45,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.52,
+        0.52,
+        0.23
+      ],
+      "group": "S06",
+      "nearest_peer": {
+        "id": "TC-BT06",
+        "footprint_gap_m": 0.19
+      }
+    },
+    {
+      "id": "RA-BR07",
+      "zone": "RA",
+      "type": "BR",
+      "position_m": [
+        15.4,
+        30.7,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        2.4,
+        1,
+        0.7
+      ],
+      "group": "S07",
+      "nearest_peer": {
+        "id": "RA-TH07",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-RO13",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        16.0,
+        30.7,
+        0.7
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S07",
+      "support_id": "RA-BR07",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        -0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        0.18,
+        1.38,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO14",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-BC03",
+      "zone": "RA",
+      "type": "BC",
+      "position_m": [
+        16.0,
+        30.7,
+        0.73
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.65,
+        0.44,
+        0.2
+      ],
+      "group": "S07",
+      "support_id": "RA-RO13",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-RO14",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        14.8,
+        30.7,
+        0.7
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S07",
+      "support_id": "RA-BR07",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        1.38,
+        0.18,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO13",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-CA04",
+      "zone": "RA",
+      "type": "CA",
+      "position_m": [
+        14.8,
+        30.7,
+        0.73
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.65,
+        0.44,
+        0.14
+      ],
+      "group": "S07",
+      "support_id": "RA-RO14",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-TH07",
+      "zone": "RA",
+      "type": "TH",
+      "position_m": [
+        17.05,
+        30.7,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S07",
+      "nearest_peer": {
+        "id": "RA-BR07",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-CN04",
+      "zone": "RA",
+      "type": "CN",
+      "position_m": [
+        17.05,
+        30.7,
+        0.4
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.28,
+        0.36
+      ],
+      "group": "S07",
+      "support_id": "RA-TH07",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.13,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "id": "RA-GH07",
+      "zone": "RA",
+      "type": "GH",
+      "position_m": [
+        15.4,
+        29.79,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "S07",
+      "nearest_peer": {
+        "id": "RA-BR07",
+        "footprint_gap_m": 0.25
+      }
+    },
+    {
+      "id": "TC-BT07",
+      "zone": "TC",
+      "type": "BT",
+      "position_m": [
+        31.5,
+        30.7,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        2.4,
+        1,
+        0.84
+      ],
+      "group": "S07",
+      "nearest_peer": {
+        "id": "TC-TH07",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-KM13",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        32.1,
+        30.7,
+        0.84
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S07",
+      "support_id": "TC-BT07",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        -0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        0.17,
+        1.37,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM14",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-TT05",
+      "zone": "TC",
+      "type": "TT",
+      "position_m": [
+        32.1,
+        30.7,
+        0.86
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.72,
+        0.5,
+        0.16
+      ],
+      "group": "S07",
+      "support_id": "TC-KM13",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-KM14",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        30.9,
+        30.7,
+        0.84
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S07",
+      "support_id": "TC-BT07",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        1.37,
+        0.17,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM13",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-TT06",
+      "zone": "TC",
+      "type": "TT",
+      "position_m": [
+        30.9,
+        30.7,
+        0.86
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.72,
+        0.5,
+        0.16
+      ],
+      "group": "S07",
+      "support_id": "TC-KM14",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-TH07",
+      "zone": "TC",
+      "type": "TH",
+      "position_m": [
+        33.15,
+        30.7,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S07",
+      "nearest_peer": {
+        "id": "TC-BT07",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-CN04",
+      "zone": "TC",
+      "type": "CN",
+      "position_m": [
+        33.15,
+        30.7,
+        0.4
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.28,
+        0.36
+      ],
+      "group": "S07",
+      "support_id": "TC-TH07",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.13,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "id": "TC-CH07",
+      "zone": "TC",
+      "type": "CH",
+      "position_m": [
+        31.5,
+        29.75,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.52,
+        0.52,
+        0.23
+      ],
+      "group": "S07",
+      "nearest_peer": {
+        "id": "TC-BT07",
+        "footprint_gap_m": 0.19
+      }
+    },
+    {
+      "id": "RA-BR08",
+      "zone": "RA",
+      "type": "BR",
+      "position_m": [
+        20.8,
+        30.7,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        2.4,
+        1,
+        0.7
+      ],
+      "group": "S08",
+      "nearest_peer": {
+        "id": "RA-TH08",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-RO15",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        21.4,
+        30.7,
+        0.7
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S08",
+      "support_id": "RA-BR08",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        -0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        0.18,
+        1.38,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO16",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-RA04",
+      "zone": "RA",
+      "type": "RA",
+      "position_m": [
+        21.4,
+        30.7,
+        0.73
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.65,
+        0.44,
+        0.18
+      ],
+      "group": "S08",
+      "support_id": "RA-RO15",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-RO16",
+      "zone": "RA",
+      "type": "RO",
+      "position_m": [
+        20.2,
+        30.7,
+        0.7
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.84,
+        0.68,
+        0.16
+      ],
+      "group": "S08",
+      "support_id": "RA-BR08",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.7
+      ],
+      "support_edge_margins_m": [
+        1.38,
+        0.18,
+        0.16,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "RA-RO15",
+        "footprint_gap_m": 0.36
+      }
+    },
+    {
+      "id": "RA-BC04",
+      "zone": "RA",
+      "type": "BC",
+      "position_m": [
+        20.2,
+        30.7,
+        0.73
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.65,
+        0.44,
+        0.2
+      ],
+      "group": "S08",
+      "support_id": "RA-RO16",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.03
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "RA-TH08",
+      "zone": "RA",
+      "type": "TH",
+      "position_m": [
+        22.45,
+        30.7,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S08",
+      "nearest_peer": {
+        "id": "RA-BR08",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "RA-GH08",
+      "zone": "RA",
+      "type": "GH",
+      "position_m": [
+        20.8,
+        29.79,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "S08",
+      "nearest_peer": {
+        "id": "RA-BR08",
+        "footprint_gap_m": 0.25
+      }
+    },
+    {
+      "id": "TC-BT08",
+      "zone": "TC",
+      "type": "BT",
+      "position_m": [
+        36.9,
+        30.7,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        2.4,
+        1,
+        0.84
+      ],
+      "group": "S08",
+      "nearest_peer": {
+        "id": "TC-TH08",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-KM15",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        37.5,
+        30.7,
+        0.84
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S08",
+      "support_id": "TC-BT08",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.6,
+        -0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        0.17,
+        1.37,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM16",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-TT07",
+      "zone": "TC",
+      "type": "TT",
+      "position_m": [
+        37.5,
+        30.7,
+        0.86
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.72,
+        0.5,
+        0.16
+      ],
+      "group": "S08",
+      "support_id": "TC-KM15",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-KM16",
+      "zone": "TC",
+      "type": "KM",
+      "position_m": [
+        36.3,
+        30.7,
+        0.84
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.86,
+        0.62,
+        0.1
+      ],
+      "group": "S08",
+      "support_id": "TC-BT08",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.6,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        1.37,
+        0.17,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "TC-KM15",
+        "footprint_gap_m": 0.34
+      }
+    },
+    {
+      "id": "TC-TT08",
+      "zone": "TC",
+      "type": "TT",
+      "position_m": [
+        36.3,
+        30.7,
+        0.86
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.72,
+        0.5,
+        0.16
+      ],
+      "group": "S08",
+      "support_id": "TC-KM16",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.02
+      ],
+      "support_edge_margins_m": [
+        0.07,
+        0.07,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "TC-TH08",
+      "zone": "TC",
+      "type": "TH",
+      "position_m": [
+        38.55,
+        30.7,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "group": "S08",
+      "nearest_peer": {
+        "id": "TC-BT08",
+        "footprint_gap_m": 0.16
+      }
+    },
+    {
+      "id": "TC-DT04",
+      "zone": "TC",
+      "type": "DT",
+      "position_m": [
+        38.55,
+        30.7,
+        0.4
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.42,
+        0.42,
+        0.09
+      ],
+      "group": "S08",
+      "support_id": "TC-TH08",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        -0.0,
+        0.4
+      ],
+      "support_edge_margins_m": [
+        0.08,
+        0.08,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "TC-CH08",
+      "zone": "TC",
+      "type": "CH",
+      "position_m": [
+        36.9,
+        29.75,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.52,
+        0.52,
+        0.23
+      ],
+      "group": "S08",
+      "nearest_peer": {
+        "id": "TC-BT08",
+        "footprint_gap_m": 0.19
+      }
+    },
+    {
+      "id": "TC-RG01",
+      "zone": "TC",
+      "type": "RG",
+      "position_m": [
+        39.1,
+        18.8,
+        -0.025
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.6,
+        0.3,
+        0.025
+      ]
+    },
+    {
+      "id": "TC-RG02",
+      "zone": "TC",
+      "type": "RG",
+      "position_m": [
+        39.1,
+        29.1,
+        -0.025
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.6,
+        0.3,
+        0.025
+      ]
+    },
+    {
+      "id": "QA-NEN01",
+      "zone": "QA",
+      "type": "NEN",
+      "position_m": [
+        16.0,
+        8.5,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        8,
+        5,
+        0.12
+      ],
+      "variant": "Gạch bông cũ"
+    },
+    {
+      "id": "QA-NEN02",
+      "zone": "QA",
+      "type": "NEN",
+      "position_m": [
+        36.0,
+        8.5,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        8,
+        5,
+        0.12
+      ],
+      "variant": "Gạch bông cũ"
+    },
+    {
+      "id": "QA-HI01",
+      "zone": "QA",
+      "type": "HI",
+      "position_m": [
+        16,
+        8.5,
+        2.8
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        8,
+        5,
+        0.35
+      ],
+      "group": "Q01"
+    },
+    {
+      "id": "QA-CT01",
+      "zone": "QA",
+      "type": "CT",
+      "position_m": [
+        12.22,
+        6.22,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.14,
+        0.14,
+        2.8
+      ],
+      "group": "Q01",
+      "nearest_peer": {
+        "id": "QA-QF01",
+        "footprint_gap_m": 0.381
+      }
+    },
+    {
+      "id": "QA-CT02",
+      "zone": "QA",
+      "type": "CT",
+      "position_m": [
+        12.22,
+        10.78,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.14,
+        0.14,
+        2.8
+      ],
+      "group": "Q01",
+      "nearest_peer": {
+        "id": "QA-QF01",
+        "footprint_gap_m": 3.207
+      }
+    },
+    {
+      "id": "QA-CT03",
+      "zone": "QA",
+      "type": "CT",
+      "position_m": [
+        19.78,
+        6.22,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.14,
+        0.14,
+        2.8
+      ],
+      "group": "Q01",
+      "nearest_peer": {
+        "id": "QA-GH03",
+        "footprint_gap_m": 2.101
+      }
+    },
+    {
+      "id": "QA-CT04",
+      "zone": "QA",
+      "type": "CT",
+      "position_m": [
+        19.78,
+        10.78,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.14,
+        0.14,
+        2.8
+      ],
+      "group": "Q01",
+      "nearest_peer": {
+        "id": "QA-GH04",
+        "footprint_gap_m": 1.357
+      }
+    },
+    {
+      "id": "QA-QF01",
+      "zone": "QA",
+      "type": "QF",
+      "position_m": [
+        13.65,
+        7.08,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.5,
+        0.85,
+        0.84
+      ],
+      "group": "Q01",
+      "nearest_peer": {
+        "id": "QA-CT01",
+        "footprint_gap_m": 0.381
+      }
+    },
+    {
+      "id": "QA-NO01",
+      "zone": "QA",
+      "type": "NO",
+      "position_m": [
+        12.95,
+        7.08,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.55,
+        0.55,
+        0.65
+      ],
+      "group": "Q01",
+      "support_id": "QA-QF01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.7,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        0.275,
+        1.675,
+        0.15,
+        0.15
+      ],
+      "nearest_peer": {
+        "id": "QA-AM01",
+        "footprint_gap_m": 1.045
+      }
+    },
+    {
+      "id": "QA-AM01",
+      "zone": "QA",
+      "type": "AM",
+      "position_m": [
+        14.4,
+        7.08,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.26,
+        0.2,
+        0.25
+      ],
+      "group": "Q01",
+      "support_id": "QA-QF01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.75,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        1.87,
+        0.37,
+        0.325,
+        0.325
+      ],
+      "nearest_peer": {
+        "id": "QA-NO01",
+        "footprint_gap_m": 1.045
+      }
+    },
+    {
+      "id": "QA-BA01",
+      "zone": "QA",
+      "type": "BA",
+      "position_m": [
+        15.9,
+        8.98,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.64,
+        0.65
+      ],
+      "group": "Q01-B1",
+      "nearest_peer": {
+        "id": "QA-GH01",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "QA-TO01",
+      "zone": "QA",
+      "type": "TO",
+      "position_m": [
+        15.7,
+        8.98,
+        0.65
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "group": "Q01-B1",
+      "support_id": "QA-BA01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.2,
+        0.0,
+        0.65
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.53,
+        0.22,
+        0.22
+      ],
+      "nearest_peer": {
+        "id": "QA-TO02",
+        "footprint_gap_m": 0.2
+      }
+    },
+    {
+      "id": "QA-GH01",
+      "zone": "QA",
+      "type": "GH",
+      "position_m": [
+        15.9,
+        8.27,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "Q01-B1",
+      "nearest_peer": {
+        "id": "QA-BA01",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "QA-TO02",
+      "zone": "QA",
+      "type": "TO",
+      "position_m": [
+        16.1,
+        8.98,
+        0.65
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "group": "Q01-B1",
+      "support_id": "QA-BA01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.2,
+        0.0,
+        0.65
+      ],
+      "support_edge_margins_m": [
+        0.53,
+        0.13,
+        0.22,
+        0.22
+      ],
+      "nearest_peer": {
+        "id": "QA-TO01",
+        "footprint_gap_m": 0.2
+      }
+    },
+    {
+      "id": "QA-GH02",
+      "zone": "QA",
+      "type": "GH",
+      "position_m": [
+        15.9,
+        9.69,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "Q01-B1",
+      "nearest_peer": {
+        "id": "QA-BA01",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "QA-BA02",
+      "zone": "QA",
+      "type": "BA",
+      "position_m": [
+        18.5,
+        8.98,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.64,
+        0.65
+      ],
+      "group": "Q01-B2",
+      "nearest_peer": {
+        "id": "QA-GH03",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "QA-TO03",
+      "zone": "QA",
+      "type": "TO",
+      "position_m": [
+        18.3,
+        8.98,
+        0.65
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "group": "Q01-B2",
+      "support_id": "QA-BA02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.2,
+        0.0,
+        0.65
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.53,
+        0.22,
+        0.22
+      ],
+      "nearest_peer": {
+        "id": "QA-TO04",
+        "footprint_gap_m": 0.2
+      }
+    },
+    {
+      "id": "QA-GH03",
+      "zone": "QA",
+      "type": "GH",
+      "position_m": [
+        18.5,
+        8.27,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "Q01-B2",
+      "nearest_peer": {
+        "id": "QA-BA02",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "QA-TO04",
+      "zone": "QA",
+      "type": "TO",
+      "position_m": [
+        18.7,
+        8.98,
+        0.65
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "group": "Q01-B2",
+      "support_id": "QA-BA02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.2,
+        0.0,
+        0.65
+      ],
+      "support_edge_margins_m": [
+        0.53,
+        0.13,
+        0.22,
+        0.22
+      ],
+      "nearest_peer": {
+        "id": "QA-TO03",
+        "footprint_gap_m": 0.2
+      }
+    },
+    {
+      "id": "QA-GH04",
+      "zone": "QA",
+      "type": "GH",
+      "position_m": [
+        18.5,
+        9.69,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "Q01-B2",
+      "nearest_peer": {
+        "id": "QA-BA02",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "QA-HI02",
+      "zone": "QA",
+      "type": "HI",
+      "position_m": [
+        36,
+        8.5,
+        2.8
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        8,
+        5,
+        0.35
+      ],
+      "group": "Q02"
+    },
+    {
+      "id": "QA-CT05",
+      "zone": "QA",
+      "type": "CT",
+      "position_m": [
+        32.22,
+        6.22,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.14,
+        0.14,
+        2.8
+      ],
+      "group": "Q02",
+      "nearest_peer": {
+        "id": "QA-QF02",
+        "footprint_gap_m": 0.381
+      }
+    },
+    {
+      "id": "QA-CT06",
+      "zone": "QA",
+      "type": "CT",
+      "position_m": [
+        32.22,
+        10.78,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.14,
+        0.14,
+        2.8
+      ],
+      "group": "Q02",
+      "nearest_peer": {
+        "id": "QA-QF02",
+        "footprint_gap_m": 3.207
+      }
+    },
+    {
+      "id": "QA-CT07",
+      "zone": "QA",
+      "type": "CT",
+      "position_m": [
+        39.78,
+        6.22,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.14,
+        0.14,
+        2.8
+      ],
+      "group": "Q02",
+      "nearest_peer": {
+        "id": "QA-GH07",
+        "footprint_gap_m": 2.101
+      }
+    },
+    {
+      "id": "QA-CT08",
+      "zone": "QA",
+      "type": "CT",
+      "position_m": [
+        39.78,
+        10.78,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.14,
+        0.14,
+        2.8
+      ],
+      "group": "Q02",
+      "nearest_peer": {
+        "id": "QA-GH08",
+        "footprint_gap_m": 1.357
+      }
+    },
+    {
+      "id": "QA-QF02",
+      "zone": "QA",
+      "type": "QF",
+      "position_m": [
+        33.65,
+        7.08,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.5,
+        0.85,
+        0.84
+      ],
+      "group": "Q02",
+      "nearest_peer": {
+        "id": "QA-CT05",
+        "footprint_gap_m": 0.381
+      }
+    },
+    {
+      "id": "QA-NO02",
+      "zone": "QA",
+      "type": "NO",
+      "position_m": [
+        32.95,
+        7.08,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.55,
+        0.55,
+        0.65
+      ],
+      "group": "Q02",
+      "support_id": "QA-QF02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.7,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        0.275,
+        1.675,
+        0.15,
+        0.15
+      ],
+      "nearest_peer": {
+        "id": "QA-AM02",
+        "footprint_gap_m": 1.045
+      }
+    },
+    {
+      "id": "QA-AM02",
+      "zone": "QA",
+      "type": "AM",
+      "position_m": [
+        34.4,
+        7.08,
+        0.84
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.26,
+        0.2,
+        0.25
+      ],
+      "group": "Q02",
+      "support_id": "QA-QF02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.75,
+        0.0,
+        0.84
+      ],
+      "support_edge_margins_m": [
+        1.87,
+        0.37,
+        0.325,
+        0.325
+      ],
+      "nearest_peer": {
+        "id": "QA-NO02",
+        "footprint_gap_m": 1.045
+      }
+    },
+    {
+      "id": "QA-BA03",
+      "zone": "QA",
+      "type": "BA",
+      "position_m": [
+        35.9,
+        8.98,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.64,
+        0.65
+      ],
+      "group": "Q02-B1",
+      "nearest_peer": {
+        "id": "QA-GH05",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "QA-TO05",
+      "zone": "QA",
+      "type": "TO",
+      "position_m": [
+        35.7,
+        8.98,
+        0.65
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "group": "Q02-B1",
+      "support_id": "QA-BA03",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.2,
+        0.0,
+        0.65
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.53,
+        0.22,
+        0.22
+      ],
+      "nearest_peer": {
+        "id": "QA-TO06",
+        "footprint_gap_m": 0.2
+      }
+    },
+    {
+      "id": "QA-GH05",
+      "zone": "QA",
+      "type": "GH",
+      "position_m": [
+        35.9,
+        8.27,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "Q02-B1",
+      "nearest_peer": {
+        "id": "QA-BA03",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "QA-TO06",
+      "zone": "QA",
+      "type": "TO",
+      "position_m": [
+        36.1,
+        8.98,
+        0.65
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "group": "Q02-B1",
+      "support_id": "QA-BA03",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.2,
+        0.0,
+        0.65
+      ],
+      "support_edge_margins_m": [
+        0.53,
+        0.13,
+        0.22,
+        0.22
+      ],
+      "nearest_peer": {
+        "id": "QA-TO05",
+        "footprint_gap_m": 0.2
+      }
+    },
+    {
+      "id": "QA-GH06",
+      "zone": "QA",
+      "type": "GH",
+      "position_m": [
+        35.9,
+        9.69,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "Q02-B1",
+      "nearest_peer": {
+        "id": "QA-BA03",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "QA-BA04",
+      "zone": "QA",
+      "type": "BA",
+      "position_m": [
+        38.5,
+        8.98,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.86,
+        0.64,
+        0.65
+      ],
+      "group": "Q02-B2",
+      "nearest_peer": {
+        "id": "QA-GH07",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "QA-TO07",
+      "zone": "QA",
+      "type": "TO",
+      "position_m": [
+        38.3,
+        8.98,
+        0.65
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "group": "Q02-B2",
+      "support_id": "QA-BA04",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        -0.2,
+        0.0,
+        0.65
+      ],
+      "support_edge_margins_m": [
+        0.13,
+        0.53,
+        0.22,
+        0.22
+      ],
+      "nearest_peer": {
+        "id": "QA-TO08",
+        "footprint_gap_m": 0.2
+      }
+    },
+    {
+      "id": "QA-GH07",
+      "zone": "QA",
+      "type": "GH",
+      "position_m": [
+        38.5,
+        8.27,
+        0
+      ],
+      "yaw_deg": 180,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "Q02-B2",
+      "nearest_peer": {
+        "id": "QA-BA04",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "QA-TO08",
+      "zone": "QA",
+      "type": "TO",
+      "position_m": [
+        38.7,
+        8.98,
+        0.65
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "group": "Q02-B2",
+      "support_id": "QA-BA04",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.2,
+        0.0,
+        0.65
+      ],
+      "support_edge_margins_m": [
+        0.53,
+        0.13,
+        0.22,
+        0.22
+      ],
+      "nearest_peer": {
+        "id": "QA-TO07",
+        "footprint_gap_m": 0.2
+      }
+    },
+    {
+      "id": "QA-GH08",
+      "zone": "QA",
+      "type": "GH",
+      "position_m": [
+        38.5,
+        9.69,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        0.34
+      ],
+      "group": "Q02-B2",
+      "nearest_peer": {
+        "id": "QA-BA04",
+        "footprint_gap_m": 0.23
+      }
+    },
+    {
+      "id": "SC-NEN01",
+      "zone": "SC",
+      "type": "NEN",
+      "position_m": [
+        24.0,
+        5.5,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        48,
+        1,
+        0.12
+      ],
+      "variant": "Bê tông quét chổi"
+    },
+    {
+      "id": "SC-NEN02",
+      "zone": "SC",
+      "type": "NEN",
+      "position_m": [
+        6.0,
+        8.5,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        12,
+        5,
+        0.12
+      ],
+      "variant": "Bê tông quét chổi"
+    },
+    {
+      "id": "SC-NEN03",
+      "zone": "SC",
+      "type": "NEN",
+      "position_m": [
+        26.0,
+        8.5,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        12,
+        5,
+        0.12
+      ],
+      "variant": "Bê tông quét chổi"
+    },
+    {
+      "id": "SC-NEN04",
+      "zone": "SC",
+      "type": "NEN",
+      "position_m": [
+        44.0,
+        8.5,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        8,
+        5,
+        0.12
+      ],
+      "variant": "Bê tông quét chổi"
+    },
+    {
+      "id": "SC-NEN05",
+      "zone": "SC",
+      "type": "NEN",
+      "position_m": [
+        24.0,
+        12.5,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        48,
+        3,
+        0.12
+      ],
+      "variant": "Bê tông quét chổi"
+    },
+    {
+      "id": "SC-CY01",
+      "zone": "SC",
+      "type": "CY",
+      "position_m": [
+        4,
+        8.7,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.6,
+        2.6,
+        4.5
+      ],
+      "nearest_peer": {
+        "id": "SC-CY02",
+        "footprint_gap_m": 1.4
+      }
+    },
+    {
+      "id": "SC-CY02",
+      "zone": "SC",
+      "type": "CY",
+      "position_m": [
+        8,
+        8.7,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.6,
+        2.6,
+        4.5
+      ],
+      "nearest_peer": {
+        "id": "SC-CY01",
+        "footprint_gap_m": 1.4
+      }
+    },
+    {
+      "id": "SC-CB01",
+      "zone": "SC",
+      "type": "CB",
+      "position_m": [
+        24.1,
+        10,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.18,
+        0.18,
+        3.1
+      ],
+      "nearest_peer": {
+        "id": "SC-CB02",
+        "footprint_gap_m": 3.62
+      }
+    },
+    {
+      "id": "SC-CB02",
+      "zone": "SC",
+      "type": "CB",
+      "position_m": [
+        27.9,
+        10,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.18,
+        0.18,
+        3.1
+      ],
+      "nearest_peer": {
+        "id": "SC-CB01",
+        "footprint_gap_m": 3.62
+      }
+    },
+    {
+      "id": "SC-BD01",
+      "zone": "SC",
+      "type": "BD",
+      "position_m": [
+        26,
+        10,
+        3.1
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        4,
+        0.2,
+        0.65
+      ]
+    },
+    {
+      "id": "DC-NEN01",
+      "zone": "DC",
+      "type": "NEN",
+      "position_m": [
+        4.0,
+        24.0,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        8,
+        20,
+        0.12
+      ],
+      "variant": "Xi măng sân nhà"
+    },
+    {
+      "id": "DC-NH01",
+      "zone": "DC",
+      "type": "NH",
+      "position_m": [
+        4,
+        17.1,
+        0
+      ],
+      "yaw_deg": 90,
+      "size_m": [
+        5.8,
+        7.8,
+        3.7
+      ],
+      "group": "N01"
+    },
+    {
+      "id": "DC-DK01",
+      "zone": "DC",
+      "type": "DK",
+      "position_m": [
+        7.18,
+        18.75,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.55,
+        0.55,
+        0.75
+      ],
+      "group": "N01",
+      "nearest_peer": {
+        "id": "DC-LU01",
+        "footprint_gap_m": 0.26
+      }
+    },
+    {
+      "id": "DC-LU01",
+      "zone": "DC",
+      "type": "LU",
+      "position_m": [
+        6.32,
+        18.78,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.65,
+        0.65,
+        0.8
+      ],
+      "group": "N01",
+      "nearest_peer": {
+        "id": "DC-DK01",
+        "footprint_gap_m": 0.26
+      }
+    },
+    {
+      "id": "DC-XD01",
+      "zone": "DC",
+      "type": "XD",
+      "position_m": [
+        6.67,
+        15.41,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.65,
+        0.52,
+        1.04
+      ],
+      "group": "N01",
+      "nearest_peer": {
+        "id": "DC-LU01",
+        "footprint_gap_m": 2.785
+      }
+    },
+    {
+      "id": "DC-NH02",
+      "zone": "DC",
+      "type": "NH",
+      "position_m": [
+        4,
+        24,
+        0
+      ],
+      "yaw_deg": 90,
+      "size_m": [
+        5.8,
+        7.8,
+        3.7
+      ],
+      "group": "N02"
+    },
+    {
+      "id": "DC-DK02",
+      "zone": "DC",
+      "type": "DK",
+      "position_m": [
+        7.18,
+        25.65,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.55,
+        0.55,
+        0.75
+      ],
+      "group": "N02",
+      "nearest_peer": {
+        "id": "DC-LU02",
+        "footprint_gap_m": 0.26
+      }
+    },
+    {
+      "id": "DC-LU02",
+      "zone": "DC",
+      "type": "LU",
+      "position_m": [
+        6.32,
+        25.68,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.65,
+        0.65,
+        0.8
+      ],
+      "group": "N02",
+      "nearest_peer": {
+        "id": "DC-DK02",
+        "footprint_gap_m": 0.26
+      }
+    },
+    {
+      "id": "DC-XD02",
+      "zone": "DC",
+      "type": "XD",
+      "position_m": [
+        6.67,
+        22.31,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.65,
+        0.52,
+        1.04
+      ],
+      "group": "N02",
+      "nearest_peer": {
+        "id": "DC-LU02",
+        "footprint_gap_m": 2.785
+      }
+    },
+    {
+      "id": "DC-NH03",
+      "zone": "DC",
+      "type": "NH",
+      "position_m": [
+        4,
+        30.9,
+        0
+      ],
+      "yaw_deg": 90,
+      "size_m": [
+        5.8,
+        7.8,
+        3.7
+      ],
+      "group": "N03"
+    },
+    {
+      "id": "DC-DK03",
+      "zone": "DC",
+      "type": "DK",
+      "position_m": [
+        7.18,
+        32.55,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.55,
+        0.55,
+        0.75
+      ],
+      "group": "N03",
+      "nearest_peer": {
+        "id": "DC-LU03",
+        "footprint_gap_m": 0.26
+      }
+    },
+    {
+      "id": "DC-LU03",
+      "zone": "DC",
+      "type": "LU",
+      "position_m": [
+        6.32,
+        32.58,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.65,
+        0.65,
+        0.8
+      ],
+      "group": "N03",
+      "nearest_peer": {
+        "id": "DC-DK03",
+        "footprint_gap_m": 0.26
+      }
+    },
+    {
+      "id": "DC-XD03",
+      "zone": "DC",
+      "type": "XD",
+      "position_m": [
+        6.67,
+        29.21,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.65,
+        0.52,
+        1.04
+      ],
+      "group": "N03",
+      "nearest_peer": {
+        "id": "DC-LU03",
+        "footprint_gap_m": 2.785
+      }
+    },
+    {
+      "id": "HE-NEN01",
+      "zone": "HE",
+      "type": "NEN",
+      "position_m": [
+        10.0,
+        24.0,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        4,
+        20,
+        0.12
+      ],
+      "variant": "Xi măng hẻm loang cũ"
+    },
+    {
+      "id": "HE-NEN02",
+      "zone": "HE",
+      "type": "NEN",
+      "position_m": [
+        42.0,
+        24.0,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        4,
+        20,
+        0.12
+      ],
+      "variant": "Xi măng hẻm loang cũ"
+    },
+    {
+      "id": "HE-NEN03",
+      "zone": "HE",
+      "type": "NEN",
+      "position_m": [
+        46.0,
+        26.5,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        4,
+        15,
+        0.12
+      ],
+      "variant": "Xi măng hẻm loang cũ"
+    },
+    {
+      "id": "HE-NEN04",
+      "zone": "HE",
+      "type": "NEN",
+      "position_m": [
+        24.0,
+        36.0,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        48,
+        4,
+        0.12
+      ],
+      "variant": "Xi măng hẻm loang cũ"
+    },
+    {
+      "id": "HE-NEN05",
+      "zone": "HE",
+      "type": "NEN",
+      "position_m": [
+        11.0,
+        43.0,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2,
+        10,
+        0.12
+      ],
+      "variant": "Xi măng hẻm loang cũ"
+    },
+    {
+      "id": "HE-DS01",
+      "zone": "HE",
+      "type": "DS",
+      "position_m": [
+        8.5,
+        15,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        3.0
+      ],
+      "nearest_peer": {
+        "id": "HE-DS02",
+        "footprint_gap_m": 17.48
+      }
+    },
+    {
+      "id": "HE-DS02",
+      "zone": "HE",
+      "type": "DS",
+      "position_m": [
+        8.5,
+        32.8,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        3.0
+      ],
+      "nearest_peer": {
+        "id": "HE-DS04",
+        "footprint_gap_m": 7.302
+      }
+    },
+    {
+      "id": "HE-DS03",
+      "zone": "HE",
+      "type": "DS",
+      "position_m": [
+        40.4,
+        33.4,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        3.0
+      ],
+      "nearest_peer": {
+        "id": "HE-CY01",
+        "footprint_gap_m": 3.977
+      }
+    },
+    {
+      "id": "HE-DS04",
+      "zone": "HE",
+      "type": "DS",
+      "position_m": [
+        1,
+        34.45,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.32,
+        0.32,
+        3.0
+      ],
+      "nearest_peer": {
+        "id": "HE-DS02",
+        "footprint_gap_m": 7.302
+      }
+    },
+    {
+      "id": "HE-CY01",
+      "zone": "HE",
+      "type": "CY",
+      "position_m": [
+        45,
+        29.5,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.6,
+        2.6,
+        4.5
+      ],
+      "nearest_peer": {
+        "id": "HE-CY02",
+        "footprint_gap_m": 0.9
+      }
+    },
+    {
+      "id": "HE-CY02",
+      "zone": "HE",
+      "type": "CY",
+      "position_m": [
+        46.3,
+        33,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.6,
+        2.6,
+        4.5
+      ],
+      "nearest_peer": {
+        "id": "HE-CY01",
+        "footprint_gap_m": 0.9
+      }
+    },
+    {
+      "id": "TR-NEN01",
+      "zone": "TR",
+      "type": "NEN",
+      "position_m": [
+        5.0,
+        43.0,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        10,
+        10,
+        0.12
+      ],
+      "variant": "Đất nện"
+    },
+    {
+      "id": "TR-TR01",
+      "zone": "TR",
+      "type": "TR",
+      "position_m": [
+        5,
+        43.1,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        6.4,
+        5.8,
+        2.6
+      ]
+    },
+    {
+      "id": "TR-NE01",
+      "zone": "TR",
+      "type": "NE",
+      "position_m": [
+        3.15,
+        43.4,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.5,
+        0.85,
+        0.035
+      ],
+      "nearest_peer": {
+        "id": "TR-PH01",
+        "footprint_gap_m": 0.475
+      }
+    },
+    {
+      "id": "TR-PH01",
+      "zone": "TR",
+      "type": "PH",
+      "position_m": [
+        3.15,
+        42.45,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.5,
+        0.1,
+        0.8
+      ],
+      "nearest_peer": {
+        "id": "TR-NE01",
+        "footprint_gap_m": 0.475
+      }
+    },
+    {
+      "id": "TR-NE02",
+      "zone": "TR",
+      "type": "NE",
+      "position_m": [
+        6.85,
+        43.4,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.5,
+        0.85,
+        0.035
+      ],
+      "nearest_peer": {
+        "id": "TR-PH02",
+        "footprint_gap_m": 0.475
+      }
+    },
+    {
+      "id": "TR-PH02",
+      "zone": "TR",
+      "type": "PH",
+      "position_m": [
+        6.85,
+        42.45,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.5,
+        0.1,
+        0.8
+      ],
+      "nearest_peer": {
+        "id": "TR-NE02",
+        "footprint_gap_m": 0.475
+      }
+    },
+    {
+      "id": "KH-NEN01",
+      "zone": "KH",
+      "type": "NEN",
+      "position_m": [
+        18.5,
+        43.0,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        13,
+        10,
+        0.12
+      ],
+      "variant": "Xi măng kho"
+    },
+    {
+      "id": "KH-KH01",
+      "zone": "KH",
+      "type": "KH",
+      "position_m": [
+        18.5,
+        43,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        10,
+        7.4,
+        3.8
+      ]
+    },
+    {
+      "id": "KH-KE01",
+      "zone": "KH",
+      "type": "KE",
+      "position_m": [
+        15.4,
+        45.65,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.6,
+        0.8,
+        1.8
+      ],
+      "nearest_peer": {
+        "id": "KH-KE02",
+        "footprint_gap_m": 0.8
+      }
+    },
+    {
+      "id": "KH-TH01",
+      "zone": "KH",
+      "type": "TH",
+      "position_m": [
+        14.76,
+        45.65,
+        0.95
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "support_id": "KH-KE01",
+      "support_plane": "middle",
+      "support_offset_local_m": [
+        -0.64,
+        0.0,
+        0.95
+      ],
+      "support_edge_margins_m": [
+        0.37,
+        1.65,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "KH-PB01",
+        "footprint_gap_m": 0.51
+      }
+    },
+    {
+      "id": "KH-PB01",
+      "zone": "KH",
+      "type": "PB",
+      "position_m": [
+        15.96,
+        45.65,
+        0.95
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.8,
+        0.46,
+        0.32
+      ],
+      "support_id": "KH-KE01",
+      "support_plane": "middle",
+      "support_offset_local_m": [
+        0.56,
+        0.0,
+        0.95
+      ],
+      "support_edge_margins_m": [
+        1.46,
+        0.34,
+        0.17,
+        0.17
+      ],
+      "nearest_peer": {
+        "id": "KH-TH01",
+        "footprint_gap_m": 0.51
+      }
+    },
+    {
+      "id": "KH-KE02",
+      "zone": "KH",
+      "type": "KE",
+      "position_m": [
+        18.8,
+        45.65,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.6,
+        0.8,
+        1.8
+      ],
+      "nearest_peer": {
+        "id": "KH-KE01",
+        "footprint_gap_m": 0.8
+      }
+    },
+    {
+      "id": "KH-TH02",
+      "zone": "KH",
+      "type": "TH",
+      "position_m": [
+        18.16,
+        45.65,
+        0.95
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "support_id": "KH-KE02",
+      "support_plane": "middle",
+      "support_offset_local_m": [
+        -0.64,
+        0.0,
+        0.95
+      ],
+      "support_edge_margins_m": [
+        0.37,
+        1.65,
+        0.19,
+        0.19
+      ],
+      "nearest_peer": {
+        "id": "KH-PB02",
+        "footprint_gap_m": 0.51
+      }
+    },
+    {
+      "id": "KH-PB02",
+      "zone": "KH",
+      "type": "PB",
+      "position_m": [
+        19.36,
+        45.65,
+        0.95
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.8,
+        0.46,
+        0.32
+      ],
+      "support_id": "KH-KE02",
+      "support_plane": "middle",
+      "support_offset_local_m": [
+        0.56,
+        0.0,
+        0.95
+      ],
+      "support_edge_margins_m": [
+        1.46,
+        0.34,
+        0.17,
+        0.17
+      ],
+      "nearest_peer": {
+        "id": "KH-TH02",
+        "footprint_gap_m": 0.51
+      }
+    },
+    {
+      "id": "KH-PL01",
+      "zone": "KH",
+      "type": "PL",
+      "position_m": [
+        15.1,
+        40.65,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.2,
+        1,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "KH-KE01",
+        "footprint_gap_m": 4.1
+      }
+    },
+    {
+      "id": "KH-PB03",
+      "zone": "KH",
+      "type": "PB",
+      "position_m": [
+        15.1,
+        40.65,
+        0.16
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.8,
+        0.46,
+        0.32
+      ],
+      "support_id": "KH-PL01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.16
+      ],
+      "support_edge_margins_m": [
+        0.2,
+        0.2,
+        0.27,
+        0.27
+      ]
+    },
+    {
+      "id": "KH-PL02",
+      "zone": "KH",
+      "type": "PL",
+      "position_m": [
+        21.85,
+        40.65,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.2,
+        1,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "KH-KE02",
+        "footprint_gap_m": 4.258
+      }
+    },
+    {
+      "id": "KH-PB04",
+      "zone": "KH",
+      "type": "PB",
+      "position_m": [
+        21.85,
+        40.65,
+        0.16
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.8,
+        0.46,
+        0.32
+      ],
+      "support_id": "KH-PL02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.16
+      ],
+      "support_edge_margins_m": [
+        0.2,
+        0.2,
+        0.27,
+        0.27
+      ]
+    },
+    {
+      "id": "GH-NEN01",
+      "zone": "GH",
+      "type": "NEN",
+      "position_m": [
+        32.5,
+        43.0,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        15,
+        10,
+        0.12
+      ],
+      "variant": "Bê tông sân giao"
+    },
+    {
+      "id": "GH-VG01",
+      "zone": "GH",
+      "type": "VG",
+      "position_m": [
+        28,
+        45.15,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        4.0,
+        2.5,
+        0.004
+      ]
+    },
+    {
+      "id": "GH-PL01",
+      "zone": "GH",
+      "type": "PL",
+      "position_m": [
+        28,
+        45.15,
+        0.004
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.2,
+        1,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "GH-PL02",
+        "footprint_gap_m": 3.4
+      }
+    },
+    {
+      "id": "GH-TH01",
+      "zone": "GH",
+      "type": "TH",
+      "position_m": [
+        28,
+        44.905,
+        0.164
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "support_id": "GH-PL01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        -0.245,
+        0.16
+      ],
+      "support_edge_margins_m": [
+        0.31,
+        0.31,
+        0.045,
+        0.535
+      ],
+      "nearest_peer": {
+        "id": "GH-TH02",
+        "footprint_gap_m": 0.07
+      }
+    },
+    {
+      "id": "GH-TH02",
+      "zone": "GH",
+      "type": "TH",
+      "position_m": [
+        28,
+        45.395,
+        0.164
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "support_id": "GH-PL01",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        0.245,
+        0.16
+      ],
+      "support_edge_margins_m": [
+        0.31,
+        0.31,
+        0.535,
+        0.045
+      ],
+      "nearest_peer": {
+        "id": "GH-TH01",
+        "footprint_gap_m": 0.07
+      }
+    },
+    {
+      "id": "GH-VG02",
+      "zone": "GH",
+      "type": "VG",
+      "position_m": [
+        32.6,
+        45.15,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        4.0,
+        2.5,
+        0.004
+      ]
+    },
+    {
+      "id": "GH-PL02",
+      "zone": "GH",
+      "type": "PL",
+      "position_m": [
+        32.6,
+        45.15,
+        0.004
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.2,
+        1,
+        0.16
+      ],
+      "nearest_peer": {
+        "id": "GH-PL01",
+        "footprint_gap_m": 3.4
+      }
+    },
+    {
+      "id": "GH-TH03",
+      "zone": "GH",
+      "type": "TH",
+      "position_m": [
+        32.6,
+        44.905,
+        0.164
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "support_id": "GH-PL02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        -0.245,
+        0.16
+      ],
+      "support_edge_margins_m": [
+        0.31,
+        0.31,
+        0.045,
+        0.535
+      ],
+      "nearest_peer": {
+        "id": "GH-TH04",
+        "footprint_gap_m": 0.07
+      }
+    },
+    {
+      "id": "GH-TH04",
+      "zone": "GH",
+      "type": "TH",
+      "position_m": [
+        32.6,
+        45.395,
+        0.164
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.58,
+        0.42,
+        0.4
+      ],
+      "support_id": "GH-PL02",
+      "support_plane": "top",
+      "support_offset_local_m": [
+        0.0,
+        0.245,
+        0.16
+      ],
+      "support_edge_margins_m": [
+        0.31,
+        0.31,
+        0.535,
+        0.045
+      ],
+      "nearest_peer": {
+        "id": "GH-TH03",
+        "footprint_gap_m": 0.07
+      }
+    },
+    {
+      "id": "GH-XE01",
+      "zone": "GH",
+      "type": "XE",
+      "position_m": [
+        37.35,
+        45.0,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        2.15,
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "id": "RC-NEN01",
+      "zone": "RC",
+      "type": "NEN",
+      "position_m": [
+        44.0,
+        43.0,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        8,
+        10,
+        0.12
+      ],
+      "variant": "Bê tông sẫm"
+    },
+    {
+      "id": "RC-TX01",
+      "zone": "RC",
+      "type": "TX",
+      "position_m": [
+        41.45,
+        45.8,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.7,
+        0.7,
+        0.95
+      ],
+      "nearest_peer": {
+        "id": "RC-TX02",
+        "footprint_gap_m": 0.8
+      }
+    },
+    {
+      "id": "RC-TX02",
+      "zone": "RC",
+      "type": "TX",
+      "position_m": [
+        42.95,
+        45.8,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.7,
+        0.7,
+        0.95
+      ],
+      "nearest_peer": {
+        "id": "RC-TX01",
+        "footprint_gap_m": 0.8
+      }
+    },
+    {
+      "id": "RC-TX03",
+      "zone": "RC",
+      "type": "TX",
+      "position_m": [
+        44.45,
+        45.8,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.7,
+        0.7,
+        0.95
+      ],
+      "nearest_peer": {
+        "id": "RC-TX02",
+        "footprint_gap_m": 0.8
+      }
+    },
+    {
+      "id": "RC-GC01",
+      "zone": "RC",
+      "type": "GC",
+      "position_m": [
+        46.6,
+        45.7,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.95,
+        0.72,
+        0.5
+      ],
+      "nearest_peer": {
+        "id": "RC-TX03",
+        "footprint_gap_m": 1.325
+      }
+    },
+    {
+      "id": "RC-VU01",
+      "zone": "RC",
+      "type": "VU",
+      "position_m": [
+        46.6,
+        45.7,
+        0.05
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.76,
+        0.53,
+        0.26
+      ],
+      "support_id": "RC-GC01",
+      "support_plane": "inside",
+      "support_offset_local_m": [
+        0.0,
+        0.0,
+        0.05
+      ],
+      "support_edge_margins_m": [
+        0.095,
+        0.095,
+        0.095,
+        0.095
+      ]
+    },
+    {
+      "id": "RC-RG01",
+      "zone": "RC",
+      "type": "RG",
+      "position_m": [
+        41.15,
+        39.05,
+        -0.025
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.6,
+        0.3,
+        0.025
+      ]
+    },
+    {
+      "id": "NU-NEN01",
+      "zone": "NU",
+      "type": "NEN",
+      "position_m": [
+        46.0,
+        16.5,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        4,
+        5,
+        0.12
+      ],
+      "variant": "Gạch tàu chống trơn"
+    },
+    {
+      "id": "NU-VA01",
+      "zone": "NU",
+      "type": "VA",
+      "position_m": [
+        46.45,
+        18.25,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.5,
+        0.16,
+        1.2
+      ],
+      "nearest_peer": {
+        "id": "NU-BO01",
+        "footprint_gap_m": 0.05
+      }
+    },
+    {
+      "id": "NU-VO01",
+      "zone": "NU",
+      "type": "VO",
+      "position_m": [
+        46.45,
+        18.08,
+        0.64
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.09,
+        0.18,
+        0.15
+      ],
+      "mount": {
+        "host_id": "NU-VA01",
+        "face": "south",
+        "contact_y_m": 18.17
+      }
+    },
+    {
+      "id": "NU-BO01",
+      "zone": "NU",
+      "type": "BO",
+      "position_m": [
+        46.45,
+        17.88,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.62,
+        0.48,
+        0.14
+      ],
+      "nearest_peer": {
+        "id": "NU-VA01",
+        "footprint_gap_m": 0.05
+      }
+    },
+    {
+      "id": "NU-RG01",
+      "zone": "NU",
+      "type": "RG",
+      "position_m": [
+        45.4,
+        17.1,
+        -0.025
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.6,
+        0.3,
+        0.025
+      ]
+    },
+    {
+      "id": "DP-NEN01",
+      "zone": "DP",
+      "type": "NEN",
+      "position_m": [
+        24,
+        1.9,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        48,
+        3.8,
+        0.12
+      ],
+      "variant": "Mặt nhựa đường vá cũ"
+    },
+    {
+      "id": "DP-NEN02",
+      "zone": "DP",
+      "type": "NEN",
+      "position_m": [
+        24,
+        4.4,
+        -0.12
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        48,
+        1.2,
+        0.12
+      ],
+      "variant": "Lề bê tông"
+    },
+    {
+      "id": "DP-XM01",
+      "zone": "DP",
+      "type": "XM",
+      "position_m": [
+        8.6,
+        4.42,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.85,
+        0.64,
+        1.04
+      ],
+      "nearest_peer": {
+        "id": "DP-CD01",
+        "footprint_gap_m": 4.275
+      }
+    },
+    {
+      "id": "DP-XM02",
+      "zone": "DP",
+      "type": "XM",
+      "position_m": [
+        37.9,
+        4.42,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        1.85,
+        0.64,
+        1.04
+      ],
+      "nearest_peer": {
+        "id": "DP-CD02",
+        "footprint_gap_m": 6.675
+      }
+    },
+    {
+      "id": "DP-CD01",
+      "zone": "DP",
+      "type": "CD",
+      "position_m": [
+        3.2,
+        4.45,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.4,
+        0.4,
+        5.5
+      ],
+      "nearest_peer": {
+        "id": "DP-XM01",
+        "footprint_gap_m": 4.275
+      }
+    },
+    {
+      "id": "DP-CD02",
+      "zone": "DP",
+      "type": "CD",
+      "position_m": [
+        45.7,
+        4.45,
+        0
+      ],
+      "yaw_deg": 0,
+      "size_m": [
+        0.4,
+        0.4,
+        5.5
+      ],
+      "nearest_peer": {
+        "id": "DP-XM02",
+        "footprint_gap_m": 6.675
+      }
+    }
+  ],
+  "clear_routes": [
+    {
+      "id": "NC-L01",
+      "zone": "NC",
+      "name": "Trục cổng trước – sau",
+      "rect_xyxy_m": [
+        24,
+        14,
+        28,
+        34
+      ],
+      "clear_height_m": 2,
+      "note": "Lối xuyên nhà lồng rộng 4,00 m."
+    },
+    {
+      "id": "NC-L02",
+      "zone": "NC",
+      "name": "Lối ngang hai hẻm",
+      "rect_xyxy_m": [
+        12,
+        22.5,
+        40,
+        25.5
+      ],
+      "clear_height_m": 2,
+      "note": "Lối ngang rộng 3,00 m tại hai cửa."
+    },
+    {
+      "id": "RA-L01",
+      "zone": "RA",
+      "name": "Lối giữa hai cột rau",
+      "rect_xyxy_m": [
+        17.65,
+        14.45,
+        18.75,
+        33.55
+      ],
+      "clear_height_m": 2,
+      "note": "Dải liên tục dành 1,10 m theo trục bắc – nam."
+    },
+    {
+      "id": "TC-L01",
+      "zone": "TC",
+      "name": "Lối giữa hai cột thịt cá",
+      "rect_xyxy_m": [
+        33.55,
+        14.45,
+        34.85,
+        33.55
+      ],
+      "clear_height_m": 2,
+      "note": "Dải liên tục dành 1,30 m theo trục bắc – nam."
+    },
+    {
+      "id": "QA-L01",
+      "zone": "QA",
+      "name": "Thông phía sân 1",
+      "rect_xyxy_m": [
+        12.4,
+        10,
+        19.6,
+        10.75
+      ],
+      "clear_height_m": 2,
+      "note": "Lối phục vụ sâu 0,75 m dọc mép bắc."
+    },
+    {
+      "id": "QA-L02",
+      "zone": "QA",
+      "name": "Thông phía sân 2",
+      "rect_xyxy_m": [
+        32.4,
+        10,
+        39.6,
+        10.75
+      ],
+      "clear_height_m": 2,
+      "note": "Lối phục vụ sâu 0,75 m dọc mép bắc."
+    },
+    {
+      "id": "SC-L01",
+      "zone": "SC",
+      "name": "Lối vào qua biển",
+      "rect_xyxy_m": [
+        24.3,
+        5,
+        27.7,
+        14
+      ],
+      "clear_height_m": 2,
+      "note": "Giữ 3,40 m ở chính giữa cổng."
+    },
+    {
+      "id": "SC-L02",
+      "zone": "SC",
+      "name": "Sân ngang",
+      "rect_xyxy_m": [
+        7,
+        11.6,
+        44,
+        13.6
+      ],
+      "clear_height_m": 2,
+      "note": "Rộng 2,00 m, nối vòng ngoài."
+    },
+    {
+      "id": "DC-L01",
+      "zone": "DC",
+      "name": "Cửa căn 1",
+      "rect_xyxy_m": [
+        6.5,
+        16.48,
+        8,
+        17.720000000000002
+      ],
+      "clear_height_m": 2,
+      "note": "Dải vào nhà rộng 1,24 m tại cửa."
+    },
+    {
+      "id": "DC-L02",
+      "zone": "DC",
+      "name": "Cửa căn 2",
+      "rect_xyxy_m": [
+        6.5,
+        23.38,
+        8,
+        24.62
+      ],
+      "clear_height_m": 2,
+      "note": "Dải vào nhà rộng 1,24 m tại cửa."
+    },
+    {
+      "id": "DC-L03",
+      "zone": "DC",
+      "name": "Cửa căn 3",
+      "rect_xyxy_m": [
+        6.5,
+        30.279999999999998,
+        8,
+        31.52
+      ],
+      "clear_height_m": 2,
+      "note": "Dải vào nhà rộng 1,24 m tại cửa."
+    },
+    {
+      "id": "HE-L01",
+      "zone": "HE",
+      "name": "Hẻm nhà dân",
+      "rect_xyxy_m": [
+        9.25,
+        14,
+        11.25,
+        38
+      ],
+      "clear_height_m": 2,
+      "note": "Rộng 2,00 m, liên tục từ sân lên hậu chợ."
+    },
+    {
+      "id": "HE-L02",
+      "zone": "HE",
+      "name": "Hẻm phía đông",
+      "rect_xyxy_m": [
+        41,
+        14,
+        43,
+        38
+      ],
+      "clear_height_m": 2,
+      "note": "Rộng 2,00 m, đi qua điểm nước."
+    },
+    {
+      "id": "HE-L03",
+      "zone": "HE",
+      "name": "Lối ngang hậu chợ",
+      "rect_xyxy_m": [
+        0,
+        35.1,
+        48,
+        37.1
+      ],
+      "clear_height_m": 2,
+      "note": "Rộng 2,00 m giữa các lối vào sân sau."
+    },
+    {
+      "id": "TR-L01",
+      "zone": "TR",
+      "name": "Đường xuyên chỗ trú",
+      "rect_xyxy_m": [
+        4.38,
+        38,
+        5.62,
+        48
+      ],
+      "clear_height_m": 1.25,
+      "note": "Lọt thiết kế 1,24 m, dưới hai cửa thấp."
+    },
+    {
+      "id": "KH-L01",
+      "zone": "KH",
+      "name": "Lối vào kho",
+      "rect_xyxy_m": [
+        17.6,
+        38,
+        19.4,
+        43.9
+      ],
+      "clear_height_m": 2,
+      "note": "Giữ 1,80 m từ cửa nam tới trục cửa giao."
+    },
+    {
+      "id": "KH-L02",
+      "zone": "KH",
+      "name": "Lối xuất kho",
+      "rect_xyxy_m": [
+        18.4,
+        42.1,
+        25,
+        43.9
+      ],
+      "clear_height_m": 2,
+      "note": "Giữ 1,80 m xuyên cửa đông."
+    },
+    {
+      "id": "GH-L01",
+      "zone": "GH",
+      "name": "Dải xe kéo",
+      "rect_xyxy_m": [
+        25,
+        41.9,
+        40,
+        44.1
+      ],
+      "clear_height_m": 2,
+      "note": "Dải ngang 2,20 m kết nối cửa kho với sân gom."
+    },
+    {
+      "id": "GH-L02",
+      "zone": "GH",
+      "name": "Lối vào bãi",
+      "rect_xyxy_m": [
+        35,
+        38,
+        37,
+        43
+      ],
+      "clear_height_m": 2,
+      "note": "Rộng 2,00 m cho xe kéo từ lối sau."
+    },
+    {
+      "id": "RC-L01",
+      "zone": "RC",
+      "name": "Tiếp cận giỏ",
+      "rect_xyxy_m": [
+        40,
+        43.2,
+        47.5,
+        44.4
+      ],
+      "clear_height_m": 2,
+      "note": "Dải ngang 1,20 m ở trước giỏ."
+    },
+    {
+      "id": "RC-L02",
+      "zone": "RC",
+      "name": "Lối vào sân gom",
+      "rect_xyxy_m": [
+        42,
+        38,
+        44,
+        44.3
+      ],
+      "clear_height_m": 2,
+      "note": "Rộng 2,00 m từ lối sau."
+    },
+    {
+      "id": "NU-L01",
+      "zone": "NU",
+      "name": "Dải tiếp cận chậu",
+      "rect_xyxy_m": [
+        44,
+        16.3,
+        47.65,
+        17.5
+      ],
+      "clear_height_m": 2,
+      "note": "Sâu 1,20 m trước chậu nước."
+    },
+    {
+      "id": "DP-L01",
+      "zone": "DP",
+      "name": "Dải mặt đường",
+      "rect_xyxy_m": [
+        0,
+        0.25,
+        48,
+        3.5
+      ],
+      "clear_height_m": 2,
+      "note": "Dải chuyển động ngang rộng 3,25 m."
+    },
+    {
+      "id": "DP-L02",
+      "zone": "DP",
+      "name": "Nối cổng chợ",
+      "rect_xyxy_m": [
+        24.3,
+        3.5,
+        27.7,
+        5
+      ],
+      "clear_height_m": 2,
+      "note": "Lối qua lề tới sân rộng 3,40 m."
+    }
+  ],
+  "gameplay_markers": [
+    {
+      "zone": "RA",
+      "name": "Rau rơi",
+      "position_m": [
+        17.0,
+        17.9,
+        0
+      ],
+      "kind": "forage"
+    },
+    {
+      "zone": "TC",
+      "name": "Cá vụn",
+      "position_m": [
+        33.25,
+        16.7,
+        0
+      ],
+      "kind": "forage"
+    },
+    {
+      "zone": "TR",
+      "name": "Góc nghỉ",
+      "position_m": [
+        3.15,
+        43.4,
+        0
+      ],
+      "kind": "rest"
+    },
+    {
+      "zone": "RC",
+      "name": "Rau bỏ cuối phiên",
+      "position_m": [
+        46.6,
+        45.05,
+        0
+      ],
+      "kind": "forage"
+    },
+    {
+      "zone": "NU",
+      "name": "Uống nước",
+      "position_m": [
+        46.45,
+        17.35,
+        0
+      ],
+      "kind": "drink"
+    }
+  ]
+}

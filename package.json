@@ -7,12 +7,12 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "npm run build && node server.mjs",
-    "build": "node scripts/validate-web-assets.mjs && node scripts/build-web.mjs",
-    "preview": "node server.mjs",
-    "start": "node server.mjs",
-    "test": "node --test scripts/*.test.mjs",
-    "models:prepare": "node scripts/prepare-web-models.mjs"
+    "dev": "npm run build && node backend/server.mjs",
+    "build": "node frontend/scripts/validate-web-assets.mjs && node frontend/scripts/build-web.mjs",
+    "preview": "node backend/server.mjs",
+    "start": "node backend/server.mjs",
+    "test": "node --test frontend/tests/*.test.mjs backend/tests/*.test.mjs",
+    "models:prepare": "node frontend/scripts/prepare-web-models.mjs"
   },
   "dependencies": {
     "meshoptimizer": "1.3.0",

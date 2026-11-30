@@ -1,0 +1,596 @@
+[
+  {
+    "id": "vietnam-street-sample",
+    "url": "https://tsang1.itch.io/psx-vietnam-street",
+    "access": "local",
+    "tags": [
+      "vietnam",
+      "street"
+    ],
+    "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training",
+    "status": "copied",
+    "local_path": "psx-vietnam-street-free-sample",
+    "model_file_count": 18,
+    "creator": "tsang1"
+  },
+  {
+    "id": "psx-vietnamese-countryside",
+    "url": "https://tsang1.itch.io/psx-vietnamese-countryside",
+    "access": "free-sample",
+    "tags": [
+      "vietnam",
+      "village"
+    ],
+    "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "20616895",
+        "title": "Free sample - 3 models in all three tiers",
+        "archive": "downloads/psx-vietnamese-countryside-20616895.zip",
+        "sha256": "8ce5dff76a7ff2a3b8cbbd2d16b4029d55d31402c192e909fda243c811e38783"
+      }
+    ],
+    "model_file_count": 18,
+    "creator": "tsang1"
+  },
+  {
+    "id": "psx-horror-interior",
+    "url": "https://tsang1.itch.io/psx-horror-interior",
+    "access": "free-sample",
+    "tags": [
+      "vietnam",
+      "interior"
+    ],
+    "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "20599275",
+        "title": "Free sample - 3 models in all three tiers",
+        "archive": "downloads/psx-horror-interior-20599275.zip",
+        "sha256": "12e6c9d5304823095762318c510f20c8b5469ac51cec5ed2b71bdbdf52bfc351"
+      }
+    ],
+    "model_file_count": 18,
+    "creator": "tsang1"
+  },
+  {
+    "id": "home-furniture-props",
+    "url": "https://tsang1.itch.io/home-furniture-props",
+    "access": "free-sample",
+    "tags": [
+      "furniture",
+      "shelter"
+    ],
+    "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "20767274",
+        "title": "Free sample - armchair, bookshelf and toilet in all three tiers",
+        "archive": "downloads/home-furniture-props-20767274.zip",
+        "sha256": "0bd37f96ef8293bdd55390b01badb91361102676fde253676bb80647b6a574fb"
+      }
+    ],
+    "model_file_count": 18,
+    "creator": "tsang1"
+  },
+  {
+    "id": "food-kitchen-props",
+    "url": "https://tsang1.itch.io/food-kitchen-props",
+    "access": "free-sample",
+    "tags": [
+      "food",
+      "kitchen"
+    ],
+    "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "20762617",
+        "title": "Free sample - 3 models in all three tiers",
+        "archive": "downloads/food-kitchen-props-20762617.zip",
+        "sha256": "2c5bb81fe96da1519648c8d5d814c3d5f2493532bf05cfbf8c1d6b38f77cda7c"
+      }
+    ],
+    "model_file_count": 18,
+    "creator": "tsang1"
+  },
+  {
+    "id": "psx-abandoned-school",
+    "url": "https://tsang1.itch.io/psx-abandoned-school",
+    "access": "free-sample",
+    "tags": [
+      "school",
+      "urban"
+    ],
+    "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "20654794",
+        "title": "Free sample - 3 models in all three tiers",
+        "archive": "downloads/psx-abandoned-school-20654794.zip",
+        "sha256": "7e6fc9ad569105ca89fd1633f9cd2f05d5cfe75a74417c0f106de785d1624b36"
+      }
+    ],
+    "model_file_count": 18,
+    "creator": "tsang1"
+  },
+  {
+    "id": "abandoned-office",
+    "url": "https://tsang1.itch.io/abandoned-office",
+    "access": "free-sample",
+    "tags": [
+      "office",
+      "urban"
+    ],
+    "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "20660166",
+        "title": "Free sample - 3 models in all three tiers",
+        "archive": "downloads/abandoned-office-20660166.zip",
+        "sha256": "79c20709c41e0818fd6c8fd040a0daf43e9770d7faa25f4da3982d11c373697b"
+      }
+    ],
+    "model_file_count": 18,
+    "creator": "tsang1"
+  },
+  {
+    "id": "free-misc-3d-props",
+    "url": "https://tsang1.itch.io/free-misc-3d-props",
+    "access": "free-pack",
+    "tags": [
+      "props",
+      "psx",
+      "supplementary"
+    ],
+    "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training",
+    "status": "downloaded",
+    "download_filter": "PSX",
+    "downloads": [
+      {
+        "upload_id": "20768719",
+        "title": "PSX tier - 117 models, PS1 look (GLB + FBX)",
+        "archive": "downloads/free-misc-3d-props-20768719.zip",
+        "sha256": "456a35a27976a5c2e81770611d2a9709418e02614df8fdf8af45fda644514214"
+      }
+    ],
+    "model_file_count": 234,
+    "creator": "tsang1"
+  },
+  {
+    "id": "south-asian-street-sample",
+    "url": "https://lowpolylanka.itch.io/psx-south-asian-street-free",
+    "access": "free-pack",
+    "tags": [
+      "street",
+      "supplementary"
+    ],
+    "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "19470265",
+        "title": "LowPolyLanka_PSX_South_Asian_Street_FREE_Sample_v1.0.zip",
+        "archive": "downloads/south-asian-street-sample-19470265.zip",
+        "sha256": "c596433d0a6ace21f65ff796ecc5c97387b4dcf2a8a6540e77490c55f857bcc1"
+      }
+    ],
+    "model_file_count": 33,
+    "creator": "LowPoly Lanka"
+  },
+  {
+    "id": "retro-street-props",
+    "url": "https://burakdd.itch.io/psx-retro-street-props-asset-pack-free",
+    "access": "free-pack",
+    "tags": [
+      "street",
+      "psx"
+    ],
+    "license": "Custom: personal/commercial games allowed; no standalone redistribution",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "20517207",
+        "title": "PSX_Retro_Street_Props_Asset_Pack.zip",
+        "archive": "downloads/retro-street-props-20517207.zip",
+        "sha256": "a08bc3e6d338181d65a97aa25e10497454f7a0e16090ec0f478c5f6716858401"
+      }
+    ],
+    "model_file_count": 15,
+    "creator": "burakdd"
+  },
+  {
+    "id": "psx-town-architecture-sample",
+    "url": "https://the-atr0city.itch.io/psx-town-architecture-free-sampler",
+    "access": "free-pack",
+    "tags": [
+      "architecture",
+      "modular",
+      "supplementary"
+    ],
+    "license": "Custom: free commercial projects; preserve LICENSE",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "20165826",
+        "title": "psx-town-architecture-free-sampler-psx-town-architecture-free-sampler.zip",
+        "archive": "downloads/psx-town-architecture-sample-20165826.zip",
+        "sha256": "655b2a222ff189b0d252a6441f9e0750e8f249e9ec74e18da9b9833427ac92a0"
+      }
+    ],
+    "model_file_count": 40,
+    "creator": "the_Atr0city"
+  },
+  {
+    "id": "psx-tree-pack",
+    "url": "https://elegantcrow.itch.io/psx-retro-style-tree-pack",
+    "access": "free-pack",
+    "tags": [
+      "nature",
+      "tree",
+      "psx"
+    ],
+    "license": "CC0 (models); preserve texture source notices",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "3796991",
+        "title": "Tree Pack Full",
+        "archive": "downloads/psx-tree-pack-3796991.zip",
+        "sha256": "d0fad700dd1a236cc72433487fd16895fb9a79e995ebd14c7774091d6aab0b0c"
+      }
+    ],
+    "model_file_count": 88,
+    "creator": "Elegant Crow"
+  },
+  {
+    "id": "psx-cars",
+    "url": "https://ggbot.itch.io/psx-style-cars",
+    "access": "free-pack",
+    "tags": [
+      "vehicle",
+      "psx"
+    ],
+    "license": "CC0",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "8565953",
+        "title": "PSX_Style_Cars_by_GGBot_(August2023).zip",
+        "archive": "downloads/psx-cars-8565953.zip",
+        "sha256": "db67b0b0fbaa02454a5d000dc9ec1cc53f360e8f41ab44f3fb1c7e8f71e699e4"
+      }
+    ],
+    "model_file_count": 24,
+    "creator": "GGBotNet"
+  },
+  {
+    "id": "psx-vehicles-sample",
+    "url": "https://heyheythere.itch.io/psx-vehicles-free",
+    "access": "free-pack",
+    "tags": [
+      "vehicle",
+      "street",
+      "supplementary"
+    ],
+    "license": "CC BY 4.0",
+    "status": "unavailable",
+    "error": "404 Client Error: Not Found for url: https://heyheythere.itch.io/psx-vehicles-free",
+    "model_file_count": 0,
+    "creator": "heyheythere"
+  },
+  {
+    "id": "buildings-facades",
+    "url": "https://mcpato.itch.io/buildings-facades-ps1-asset-packs",
+    "access": "free-pack",
+    "tags": [
+      "architecture",
+      "supplementary"
+    ],
+    "license": "CC BY 4.0",
+    "status": "downloaded",
+    "model_file_count": 31,
+    "downloads": [
+      {
+        "upload_id": "14219644",
+        "title": "DoriHome2.fbx",
+        "archive": "downloads/buildings-facades-14219644.fbx",
+        "sha256": "df9927e5811a919647bd310173ce4a25cbe23d3a72bd4a040a6b708ac4d4e233",
+        "actual_format": "fbx"
+      }
+    ],
+    "creator": "McPato"
+  },
+  {
+    "id": "streets-lima",
+    "url": "https://mcpato.itch.io/popular-streets-of-lima",
+    "access": "free-pack",
+    "tags": [
+      "environment",
+      "supplementary"
+    ],
+    "license": "CC BY 4.0",
+    "status": "downloaded",
+    "model_file_count": 183,
+    "downloads": [
+      {
+        "upload_id": "14924718",
+        "title": "Pisht_SC2_v2.fbx",
+        "archive": "downloads/streets-lima-14924718.fbx",
+        "sha256": "ac798445ed2b13f7fc57b2733cd30e039de23acefaa894baf73577ca232d11ad",
+        "actual_format": "fbx"
+      }
+    ],
+    "creator": "McPato"
+  },
+  {
+    "id": "psx-textures",
+    "url": "https://fcidade.itch.io/psx-textures-vol-1",
+    "access": "free-pack",
+    "tags": [
+      "texture",
+      "psx"
+    ],
+    "license": "CC0",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "19915773",
+        "title": "psx-textures-vol-1-textures.zip",
+        "archive": "downloads/psx-textures-19915773.zip",
+        "sha256": "3def16ef6ccc4d8ccc600603348383064783b875ab177943344f0965af0d1d0a"
+      }
+    ],
+    "model_file_count": 0,
+    "creator": "Francisco Cidade"
+  },
+  {
+    "id": "psx-textures-sample",
+    "url": "https://stumasondev.itch.io/psx-retro-textures-free",
+    "access": "free-pack",
+    "tags": [
+      "texture",
+      "psx"
+    ],
+    "license": "CC0",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "19900685",
+        "title": "psx-sample.zip",
+        "archive": "downloads/psx-textures-sample-19900685.zip",
+        "sha256": "40e09656b9669d1b93c712037e76134f1f95a6fcff5b34277341e23655a884ef"
+      },
+      {
+        "upload_id": "19901628",
+        "title": "psx-sample-normal-maps.zip",
+        "archive": "downloads/psx-textures-sample-19901628.zip",
+        "sha256": "54eda5845442aab44754b95a1e9876af5ea3b7f0931ffa7d787f5f8a6397c6ec"
+      }
+    ],
+    "model_file_count": 0,
+    "creator": "stumasondev"
+  },
+  {
+    "id": "psx-street-pack-sample",
+    "url": "https://near201.itch.io/psx-street-pack",
+    "access": "free-sample",
+    "tags": [
+      "street",
+      "trash",
+      "psx"
+    ],
+    "license": "Custom: preserve LICENSE; no standalone asset redistribution; no AI training",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "20449378",
+        "title": "PSX Street Pack Free.zip",
+        "archive": "downloads/psx-street-pack-sample-20449378.zip",
+        "sha256": "f03e46661b81dd4cb981dfc9f8ae8cbc05c325ee37a5d0c98b80948d8727c625"
+      }
+    ],
+    "model_file_count": 8,
+    "creator": "Goutrial"
+  },
+  {
+    "id": "vietnam-modular",
+    "url": "https://sketchfab.com/3d-models/modularkit-vietnam-40c57d9e7d944ee5a0524f0677349c04",
+    "access": "account-download",
+    "tags": [
+      "vietnam",
+      "modular",
+      "street"
+    ],
+    "license": "CC Attribution",
+    "status": "requires_login",
+    "error": "Sketchfab download API requires authenticated access. No archive downloaded.",
+    "model_file_count": 0,
+    "creator": "Khoa Nguyen"
+  },
+  {
+    "id": "vietnam-house",
+    "url": "https://sketchfab.com/3d-models/vietnamese-house-in-2000s-582936c8eac641a885343e91766e71b1",
+    "access": "account-download",
+    "tags": [
+      "vietnam",
+      "house"
+    ],
+    "license": "CC Attribution",
+    "status": "requires_login",
+    "error": "Sketchfab download API requires authenticated access. No archive downloaded.",
+    "model_file_count": 0,
+    "creator": "Khoa Nguyen"
+  },
+  {
+    "id": "vietnam-meat-market",
+    "url": "https://sketchfab.com/3d-models/vietnamese-meat-market-stall-0cd04f3c727347d9899b52b9b88be871",
+    "access": "account-download",
+    "tags": [
+      "vietnam",
+      "market",
+      "food"
+    ],
+    "license": "CC Attribution",
+    "status": "requires_login",
+    "error": "Sketchfab download API requires authenticated access. No archive downloaded.",
+    "model_file_count": 0,
+    "creator": "Khoa Nguyen"
+  },
+  {
+    "id": "vietnam-vegetable-market",
+    "url": "https://sketchfab.com/3d-models/vietnamese-vegetable-market-a3c935d758624c8f866bc27776f86712",
+    "access": "account-download",
+    "tags": [
+      "vietnam",
+      "market",
+      "food"
+    ],
+    "license": "CC Attribution",
+    "status": "requires_login",
+    "error": "Sketchfab download API requires authenticated access. No archive downloaded.",
+    "model_file_count": 0,
+    "creator": "Khoa Nguyen"
+  },
+  {
+    "id": "vietnam-electric-pole",
+    "url": "https://sketchfab.com/3d-models/vietnam-electric-pole-838358343f2a4a7e82cff10326207902",
+    "access": "account-download",
+    "tags": [
+      "vietnam",
+      "street"
+    ],
+    "license": "CC Attribution",
+    "status": "requires_login",
+    "error": "Sketchfab download API requires authenticated access. No archive downloaded.",
+    "model_file_count": 0,
+    "creator": "Khoa Nguyen"
+  },
+  {
+    "id": "banhmi-cart",
+    "url": "https://sketchfab.com/3d-models/banhmi-cart-f45b8dfd3a874779ac18323399a10258",
+    "access": "account-download",
+    "tags": [
+      "vietnam",
+      "food",
+      "street"
+    ],
+    "license": "CC Attribution",
+    "status": "requires_login",
+    "error": "Sketchfab download API requires authenticated access. No archive downloaded.",
+    "model_file_count": 0,
+    "creator": "Khoa Nguyen"
+  },
+  {
+    "id": "vietnam-streets",
+    "url": "https://sketchfab.com/3d-models/vietnamese-streets-e2ce91e4d7d349c7912a0ad065ceec56",
+    "access": "account-download",
+    "tags": [
+      "vietnam",
+      "environment"
+    ],
+    "license": "CC Attribution",
+    "status": "downloaded",
+    "model_file_count": 74,
+    "download_url": "https://drive.google.com/drive/folders/1ybLkV7nVF8Pgb7ReeQnf7am0BCcMWVaa",
+    "notes": "Public source folder linked in author description; main BLEND and textures downloaded. Duplicate .blend1 backup omitted.",
+    "creator": "NGUYENNGHIAKK"
+  },
+  {
+    "id": "vietnam-old-town",
+    "url": "https://sketchfab.com/3d-models/vietnams-old-town-c1251dd5edfb4f73ab6ac98ca3e3a188",
+    "access": "account-download",
+    "tags": [
+      "vietnam",
+      "environment"
+    ],
+    "license": "CC Attribution",
+    "status": "requires_login",
+    "error": "Sketchfab download API requires authenticated access. No archive downloaded.",
+    "model_file_count": 0,
+    "creator": "NGUYENNGHIAKK"
+  },
+  {
+    "id": "vietnam-conical-hat",
+    "url": "https://sketchfab.com/3d-models/vietnamese---non-la-abd86436d03344b9a40c82e127fb6252",
+    "access": "account-download",
+    "tags": [
+      "vietnam",
+      "props"
+    ],
+    "license": "CC Attribution",
+    "status": "requires_login",
+    "error": "Sketchfab download API requires authenticated access. No archive downloaded.",
+    "model_file_count": 0,
+    "creator": "NNgan"
+  },
+  {
+    "id": "dog-bowl",
+    "url": "https://sketchfab.com/3d-models/dog-bowl-3fc962f14b994f81a5924f9b100dcb2f",
+    "access": "account-download",
+    "tags": [
+      "survival",
+      "water"
+    ],
+    "license": "CC Attribution",
+    "status": "requires_login",
+    "error": "Sketchfab download API requires authenticated access. No archive downloaded.",
+    "model_file_count": 0,
+    "creator": "Zambur"
+  },
+  {
+    "id": "water-tap",
+    "url": "https://sketchfab.com/3d-models/low-poly-water-tap-6b991b85618d488f8f3165093e9759a4",
+    "access": "account-download",
+    "tags": [
+      "survival",
+      "water"
+    ],
+    "license": "CC Attribution",
+    "status": "requires_login",
+    "error": "Sketchfab download API requires authenticated access. No archive downloaded.",
+    "model_file_count": 0,
+    "creator": "AndrqwestUE5"
+  },
+  {
+    "id": "cage",
+    "url": "https://sketchfab.com/3d-models/lowpoly-cage-primitive-72f8e61418104968b01614f4cde955db",
+    "access": "account-download",
+    "tags": [
+      "survival",
+      "capture"
+    ],
+    "license": "CC Attribution",
+    "status": "requires_login",
+    "error": "Sketchfab download API requires authenticated access. No archive downloaded.",
+    "model_file_count": 0,
+    "creator": "mackatap"
+  },
+  {
+    "id": "kenney-food-kit",
+    "url": "https://kenney-assets.itch.io/food-kit",
+    "access": "free-pack",
+    "tags": [
+      "food",
+      "survival",
+      "supplementary"
+    ],
+    "license": "CC0",
+    "status": "downloaded",
+    "downloads": [
+      {
+        "upload_id": "10851905",
+        "title": "kenney_food-kit.zip",
+        "archive": "downloads/kenney-food-kit-10851905.zip",
+        "sha256": "cdad90853682499b94c9fda2f87678b24bfd8f3264e0ed323f6b6a27fd7c6f6f"
+      }
+    ],
+    "model_file_count": 600,
+    "creator": "Kenney"
+  }
+]

@@ -1,10 +1,9 @@
 **
 !package.json
 !package-lock.json
-!server.mjs
-!scripts/
-!scripts/**
-!web/
-!web/**
-!public/
-!public/**
+!backend/server.mjs
+!database/catalog.json
+!frontend/scripts/build-web.mjs
+!frontend/scripts/validate-web-assets.mjs
+!frontend/src/**
+!frontend/public/**
