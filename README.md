@@ -79,7 +79,7 @@ Import repository GitHub, dùng Root Directory mặc định và framework **Oth
 `vercel.json` cung cấp cấu hình build và cache. Vercel phục vụ game tĩnh từ `dist/`;
 Docker đóng gói cùng game đó để chạy local hoặc tự host. Không cần biến môi trường.
 
-Game dùng bản dựng Blender khớp với [mặt bằng Chợ Sài Gòn](docs/design/cho-sai-gon-v2/bo-tri.json). Sau khi sửa Blender, chạy `node frontend/scripts/prepare-market.mjs` để xuất lại GLB với Blender trên `PATH`, hoặc truyền đường dẫn đến Blender làm đối số. Vercel dùng bản GLB đã commit.
+Game dùng bản dựng `cho-sai-gon-nha-long.blend`, gồm các sạp trong nhà lồng và phố bao quanh. Sau khi sửa Blender, chạy `node frontend/scripts/prepare-market.mjs` để xuất lại GLB và JSON bố trí với Blender trên `PATH`, hoặc truyền đường dẫn đến Blender làm đối số. Vercel dùng hai tệp đã commit trong `frontend/public/maps/`.
 
 ## Cấu trúc thư mục
 

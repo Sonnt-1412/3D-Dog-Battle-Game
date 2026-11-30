@@ -41,8 +41,9 @@ function chooseDog(dog) {
 
 function drawMap(state, world) {
   const canvas = $('minimap'), context = canvas.getContext('2d');
-  const size = canvas.width, center = size / 2, scale = size / (Math.hypot(world.width, world.depth) + 2);
-  const x = value => center + value * scale, z = value => center + value * scale;
+  const { street } = world;
+  const size = canvas.width, center = size / 2, scale = size / (Math.hypot(street.width, street.depth) + 2);
+  const x = value => center + (value - street.x) * scale, z = value => center + (value - street.z) * scale;
   context.clearRect(0, 0, size, size);
   context.save(); context.beginPath(); context.arc(center, center, center - 4, 0, Math.PI * 2); context.clip();
   context.fillStyle = '#202c35'; context.fillRect(0, 0, size, size);

@@ -4,18 +4,19 @@ import test from 'node:test';
 import { marketLayout } from '../src/game/market-layout.mjs';
 import { blocked } from '../src/game/physics.mjs';
 
-const layout = JSON.parse(readFileSync(new URL('../../docs/design/cho-sai-gon-v2/bo-tri.json', import.meta.url)));
+const layout = JSON.parse(readFileSync(new URL('../public/maps/cho-sai-gon.json', import.meta.url)));
 const map = marketLayout(layout);
 
 test('the largest player collision radius can reach the market routes and all quest markers', () => {
   const tile = 0.25;
-  const columns = map.width / tile;
-  const rows = map.depth / tile;
-  const indexOf = ({ x, z }) => Math.floor((z + map.depth / 2) / tile) * columns +
-    Math.floor((x + map.width / 2) / tile);
+  const { street } = map;
+  const columns = street.width / tile;
+  const rows = street.depth / tile;
+  const west = street.x - street.width / 2, north = street.z - street.depth / 2;
+  const indexOf = ({ x, z }) => Math.floor((z - north) / tile) * columns + Math.floor((x - west) / tile);
   const pointAt = index => ({
-    x: (index % columns + 0.5) * tile - map.width / 2,
-    z: (Math.floor(index / columns) + 0.5) * tile - map.depth / 2,
+    x: west + (index % columns + 0.5) * tile,
+    z: north + (Math.floor(index / columns) + 0.5) * tile,
   });
   const seen = new Uint8Array(columns * rows);
   const queue = [indexOf(map.spawn)];
@@ -34,9 +35,12 @@ test('the largest player collision radius can reach the market routes and all qu
       queue.push(neighbor);
     }
   }
-  for (const route of layout.clear_routes) {
-    const [x, y, east, north] = route.rect_xyxy_m;
-    assert.ok(seen[indexOf(map.point([(x + east) / 2, (y + north) / 2]))], route.name);
+  for (const [name, position] of [
+    ['north gate', [26, 34.5]], ['west entry', [12, 24]], ['east entry', [40, 24]],
+    ['vegetable aisle', [18.8, 17]], ['fish aisle', [32.6, 17]], ['dry goods aisle', [32.6, 30]],
+    ['street south of the market', [26, -3]], ['street behind the market', [26, 48.5]],
+  ]) {
+    assert.ok(seen[indexOf(map.point(position))], name);
   }
   assert.equal(map.markers.filter(marker => marker.kind === 'forage').length, 3);
   for (const marker of map.markers) {

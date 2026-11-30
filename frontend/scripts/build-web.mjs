@@ -9,7 +9,6 @@ await mkdir(resolve(dist, 'vendor'), { recursive: true });
 await cp(resolve(root, 'frontend/src'), dist, { recursive: true });
 await cp(resolve(root, 'frontend/public'), dist, { recursive: true });
 await copyFile(resolve(root, 'database/catalog.json'), resolve(dist, 'catalog.json'));
-await copyFile(resolve(root, 'docs/design/cho-sai-gon-v2/bo-tri.json'), resolve(dist, 'maps/cho-sai-gon.json'));
 for (const filename of ['three.module.js', 'three.core.js']) {
   await copyFile(resolve(root, 'node_modules/three/build', filename), resolve(dist, 'vendor', filename));
 }

@@ -32,3 +32,5 @@ for (const dog of catalog.dogs) {
 console.log(`Web assets: ${ids.size} models, ${(total / 1e6).toFixed(1)} MB; all files present.`);
 const market = await stat(resolve(publicRoot, 'maps/cho-sai-gon.glb'));
 if (!market.size) throw new Error('The Chợ Sài Gòn model is empty');
+const layout = JSON.parse(await readFile(resolve(publicRoot, 'maps/cho-sai-gon.json'), 'utf8'));
+if (!layout.street_buildings_m?.length || !layout.instances?.length) throw new Error('The full Chợ Sài Gòn layout is missing');

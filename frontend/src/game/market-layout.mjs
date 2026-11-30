@@ -13,7 +13,10 @@ export function marketLayout(layout) {
   // Blender north (+Y) is Three.js north (-Z).
   const point = ([east, north]) => ({ x: east - width / 2, z: depth / 2 - north });
   const colliders = [];
-  const floors = [];
+  const rectangle = ([west, south, east, north]) => ({ type: 'box',
+    ...point([(west + east) / 2, (south + north) / 2]), width: east - west, depth: north - south });
+  const street = rectangle(layout.street_bounds_m);
+  const floors = [{ ...street, zone: 'DP' }];
   const buildingFootprints = [];
   for (const entry of layout.instances) {
     const [east, north, base] = entry.position_m;
@@ -51,17 +54,20 @@ export function marketLayout(layout) {
       colliders.push(box(0, 0, w, d));
     }
   }
+  const streetBuildings = layout.street_buildings_m.map(rectangle);
+  buildingFootprints.push(...streetBuildings);
+  colliders.push(...streetBuildings, ...layout.extra_colliders_m.map(rectangle));
   const markers = layout.gameplay_markers.map(marker => ({ ...point(marker.position_m), kind: marker.kind, name: marker.name }));
   const spawn = point([26, 6.5]);
   const refuges = [{ ...spawn, radius: 1.7, name: 'Cổng chợ' },
     ...markers.filter(marker => marker.kind === 'rest').map(marker => ({ ...marker, radius: 1.25 }))];
   const boundaries = [
-    { x: -width / 2 - 10, z: 0, width: 20, depth: depth + 40 },
-    { x: width / 2 + 10, z: 0, width: 20, depth: depth + 40 },
-    { x: 0, z: -depth / 2 - 10, width, depth: 20 },
-    { x: 0, z: depth / 2 + 10, width, depth: 20 },
+    { x: street.x - street.width / 2 - 10, z: street.z, width: 20, depth: street.depth + 40 },
+    { x: street.x + street.width / 2 + 10, z: street.z, width: 20, depth: street.depth + 40 },
+    { x: street.x, z: street.z - street.depth / 2 - 10, width: street.width, depth: 20 },
+    { x: street.x, z: street.z + street.depth / 2 + 10, width: street.width, depth: 20 },
   ].map(wall => ({ type: 'box', ...wall }));
 
-  return { width, depth, point, spawn, floors, buildingFootprints, refuges, markers,
+  return { width, depth, street, point, spawn, floors, buildingFootprints, refuges, markers,
     colliders, movementColliders: [...colliders, ...boundaries] };
 }

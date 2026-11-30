@@ -3,8 +3,7 @@
 ## Repository layout
 
 The browser entry point is `frontend/src/main.mjs`. The build combines
-`frontend/src/`, `frontend/public/`, `database/catalog.json`, and the Chợ Sài Gòn
-layout JSON into `dist/`.
+`frontend/src/`, `frontend/public/`, and `database/catalog.json` into `dist/`.
 The Node HTTP server in `backend/server.mjs` serves that directory. Vercel
 serves the same build directly. Both expose the playable roster at `/catalog.json`.
 
@@ -68,14 +67,15 @@ refuge, with a short rest cooldown. Attacks are non-graphic.
 
 ## Atmosphere and assets
 
-`world.mjs` loads the exported Chợ Sài Gòn scene and lights the market. The market
-layout JSON supplies the walls, doors, minimap floors, buildings, and quest markers.
+`world.mjs` lights the exported Chợ Sài Gòn nhà lồng scene. The web export updates
+the design layout with the authored stall transforms, outer streets, and quest
+markers from Blender. The runtime uses that data for collisions and the minimap.
 The market gate is the player spawn and serves as a refuge alongside the rest area
 behind the market. A moon directional light follows the player. Mobile uses a
 smaller shadow map. `weather.mjs` generates a small rain line buffer.
 
 `roster.mjs` and the asset validator enforce exactly ten playable IDs. Existing
-Meshopt GLBs, local Three.js and the decoder produce an approximately 45 MB build.
+Meshopt GLBs, local Three.js and the decoder produce an approximately 67 MB build.
 `assets.mjs` clones skin hierarchies, protects resources used by current/ambient
 dogs and evicts unused entries beyond a three-model cache. Selection tokens
 prevent late previous loads from replacing a newer choice.
