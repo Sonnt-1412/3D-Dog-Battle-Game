@@ -72,6 +72,7 @@ Biến `PORT` đổi cổng cho server chạy trực tiếp.
 
 Import repository GitHub, dùng Root Directory mặc định và framework **Other**:
 
+- Install Command: `npm ci --omit=dev`
 - Build Command: `npm run build`
 - Output Directory: `dist`
 
