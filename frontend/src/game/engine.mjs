@@ -4,15 +4,18 @@ import { createWorld } from './world.mjs';
 import { createResidents } from './residents.mjs';
 import { damping, integrateVelocity, movementIntent, moveWithCollisions,
   nearestResident, turnTo, updateStamina, blocked } from './physics.mjs';
-import { createThreat, lineOfSight, refugeAt, segmentHitsSphere } from './threats.mjs';
+import { createThreat, refugeAt, segmentHitsSphere } from './threats.mjs';
 import { createRain } from './weather.mjs';
 
 export class Pawtown {
-  constructor(canvas, callbacks = {}) {
+  constructor(canvas, market, callbacks = {}) {
     this.callbacks = callbacks;
     this.canvas = canvas;
     this.mode = 'choose'; this.elapsed = 0; this.lastTime = null;
-    this.position = new THREE.Vector3(0, 0, 7);
+    this.scene = new THREE.Scene();
+    this.world = createWorld(this.scene, market.model, market.layout);
+    const { x, z } = this.world.spawn;
+    this.position = new THREE.Vector3(x, 0, z);
     this.velocity = { x: 0, z: 0 }; this.heading = 0; this.verticalSpeed = 0;
     this.keys = new Set(); this.stick = { x: 0, z: 0 }; this.touchSprint = false;
     this.stamina = 1; this.exhausted = false; this.friends = new Set(); this.treats = 0;
@@ -30,15 +33,14 @@ export class Pawtown {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
-    this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#111b27');
     this.scene.fog = new THREE.Fog('#182430', 18, 76);
     this.camera = new THREE.PerspectiveCamera(50, 1, 0.08, 180);
-    this.camera.position.set(3.4, 2.7, 13);
+    this.camera.position.set(x + 1.7, 2, z + 3.5);
     this.scene.add(new THREE.HemisphereLight('#9db7d2', '#1d252d', 0.95));
     this.sun = new THREE.DirectionalLight('#abc7e1', 1.35);
     this.sun.position.set(-16, 25, 12); this.sun.castShadow = true;
@@ -48,11 +50,10 @@ export class Pawtown {
     this.sun.shadow.camera.updateProjectionMatrix();
     this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.04;
     this.scene.add(this.sun, this.sun.target);
-    this.world = createWorld(this.scene);
-    this.residentSystem = createResidents(this.scene, this.world.colliders);
+    this.residentSystem = createResidents(this.scene, this.world);
     this.hostiles = this.residentSystem.residents.filter(resident => resident.hostile);
     this.residentBodies = this.residentSystem.residents.map(resident => ({ type: 'circle', x: resident.x, z: resident.z, radius: 0.24 }));
-    this.collisionBodies = [...this.world.colliders, ...this.residentBodies];
+    this.collisionBodies = [...this.world.movementColliders, ...this.residentBodies];
     this.rain = createRain(this.scene, matchMedia('(pointer: coarse)').matches ? 260 : 420);
     const moon = new THREE.Mesh(new THREE.SphereGeometry(1.1, 12, 10), new THREE.MeshBasicMaterial({ color: '#a1b7c8', fog: false }));
     moon.position.set(-33, 39, -55); this.scene.add(moon);
@@ -112,17 +113,18 @@ export class Pawtown {
         actor.height *= 0.8; actor.animation.height *= 0.8;
         actor.root.traverse(node => { if (node.isMesh) node.castShadow = false; });
         this.scene.add(actor.root); actor.play('Walk');
-        this.ambient.push({ actor, index, x: index ? -11 : 10, z: index ? 11 : 3, heading: 0, fearUntil: 0 });
+        const center = this.world.point(index ? [10.2, 18] : [42, 20]);
+        actor.root.position.set(center.x, 0, center.z);
+        this.ambient.push({ actor, index, ...center, center, heading: 0, fearUntil: 0 });
       } catch (error) { console.warn('Ambient dog unavailable', error); }
     }
   }
 
   createTreats() {
-    const points = [[2, 12], [-3, 11], [-9, 5], [9, 4], [-9, -10], [11, -13],
-      [-12, 13], [8, 18], [-3, -15], [3, -15], [-14, -13], [14, 0]];
+    const points = this.world.markers.filter(marker => marker.kind === 'forage');
     const material = new THREE.MeshStandardMaterial({ color: '#a99470', emissive: '#3f3523', emissiveIntensity: 0.45, roughness: 0.9 });
     const joint = new THREE.SphereGeometry(0.09, 6, 5);
-    this.pickups = points.map(([x, z], index) => {
+    this.pickups = points.map(({ x, z }, index) => {
       const root = new THREE.Group(); root.position.set(x, 0.5, z); this.scene.add(root);
       const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.3, 6), material);
       bar.rotation.z = Math.PI / 2; root.add(bar);
@@ -138,7 +140,7 @@ export class Pawtown {
     this.completed = false; this.escapes = 0; this.noiseUntil = 0;
     this.invulnerableUntil = this.elapsed + 1.5; this.staggerUntil = 0;
     this.knockback.x = 0; this.knockback.z = 0; this.movementSpeed = 0;
-    this.position.set(0, 0, 7); this.previousPosition.copy(this.position); this.renderPosition.copy(this.position);
+    this.position.set(this.world.spawn.x, 0, this.world.spawn.z); this.previousPosition.copy(this.position); this.renderPosition.copy(this.position);
     this.verticalSpeed = 0; this.heading = 0; this.previousHeading = 0;
     for (const pickup of this.pickups) { pickup.collected = false; pickup.root.visible = true; }
     for (const projectile of this.projectiles) { projectile.active = false; projectile.mesh.visible = false; }
@@ -171,13 +173,22 @@ export class Pawtown {
     this.noiseUntil = this.elapsed + 1.2;
     this.callbacks.toast?.('Tiếng sủa có thể khiến người gác chú ý.');
   }
+  nearWater() {
+    return this.world.markers.some(marker => marker.kind === 'drink' &&
+      Math.hypot(this.position.x - marker.x, this.position.z - marker.z) < 0.75);
+  }
   interact() {
     if (this.mode !== 'playing') return;
-    if (refugeAt(this.position)) {
+    if (refugeAt(this.position, this.world.refuges)) {
       if (this.elapsed - this.lastRest < 8) { this.callbacks.toast?.(`Chờ ${Math.ceil(8 - (this.elapsed - this.lastRest))} giây để nghỉ lại. Bạn đang ở nơi an toàn.`); return; }
       this.health = 3; this.stamina = 1; this.lastRest = this.elapsed;
       this.actor.play('Lie_Idle');
-      this.callbacks.toast?.('Đã nghỉ dưới mái hiên. Thể lực và năng lượng được hồi phục.');
+      this.callbacks.toast?.('Đã nghỉ tại nơi trú. Thể lực và năng lượng được hồi phục.');
+      return;
+    }
+    if (this.nearWater()) {
+      this.stamina = 1;
+      this.callbacks.toast?.('Đã uống nước. Năng lượng được hồi phục.');
       return;
     }
     const resident = nearestResident(this.position, this.residentSystem.residents.filter(person => !person.hostile));
@@ -188,7 +199,7 @@ export class Pawtown {
   }
 
   damage(sourceX, sourceZ) {
-    if (this.mode !== 'playing' || this.elapsed < this.invulnerableUntil || refugeAt(this.position)) return false;
+    if (this.mode !== 'playing' || this.elapsed < this.invulnerableUntil || refugeAt(this.position, this.world.refuges)) return false;
     this.health = Math.max(0, this.health - 1);
     this.invulnerableUntil = this.elapsed + 1.8; this.staggerUntil = this.elapsed + 0.45;
     const dx = this.position.x - sourceX, dz = this.position.z - sourceZ;
@@ -319,8 +330,8 @@ export class Pawtown {
     if (this.mode === 'choose') {
       const height = this.actor?.height || 0.72;
       const framing = Math.sqrt(height / 0.72);
-      desired.set(1.7 * framing, 0.95 + height * 0.7, 7 + 3.5 * framing);
-      target.set(-0.1, height * 0.48, 6.8);
+      desired.set(this.position.x + 1.7 * framing, 0.95 + height * 0.7, this.position.z + 3.5 * framing);
+      target.set(this.position.x - 0.1, height * 0.48, this.position.z - 0.2);
     } else {
       desired.set(this.renderPosition.x + Math.sin(this.cameraYaw) * this.cameraDistance,
         1.05 + this.cameraDistance * Math.sin(this.cameraPitch),
@@ -351,7 +362,7 @@ export class Pawtown {
     this.previousPosition.copy(this.position);
     if (this.mode === 'playing' && this.actor) this.updatePlayer(dt);
     const events = this.residentSystem.tick(dt, this.elapsed, this.position, {
-      active: this.mode === 'playing', safe: Boolean(refugeAt(this.position)),
+      active: this.mode === 'playing', safe: Boolean(refugeAt(this.position, this.world.refuges)),
       sprinting: this.sprinting, noise: this.elapsed < this.noiseUntil,
     });
     for (const event of events) {
@@ -360,7 +371,7 @@ export class Pawtown {
     }
     if (this.mode === 'playing' && this.actor) {
       this.updateProjectiles(dt);
-      if (this.treats >= 3 && refugeAt(this.position) && !this.completed) {
+      if (this.treats >= 3 && refugeAt(this.position, this.world.refuges) && !this.completed) {
         this.completed = true; this.callbacks.toast?.('Đã mang đủ thức ăn về nơi trú. Bạn đã vượt qua đêm này.');
       }
     }
@@ -390,8 +401,7 @@ export class Pawtown {
       }
       for (const dog of this.ambient) {
         const t = this.elapsed * 0.13 + dog.index * 1.7;
-        const center = dog.index ? -11 : 10;
-        let targetX = center + Math.sin(t) * 1.8, targetZ = (dog.index ? 9 : 1) + Math.cos(t) * 2;
+        let targetX = dog.center.x + Math.sin(t) * 0.55, targetZ = dog.center.z + Math.cos(t) * 2;
         let nearest = null, nearestDistance = Infinity;
         for (const person of this.hostiles) {
           const distance = Math.hypot(person.x - dog.x, person.z - dog.z);
@@ -403,7 +413,7 @@ export class Pawtown {
         const dx = targetX - dog.x, dz = targetZ - dog.z, distance = Math.hypot(dx, dz);
         const speed = fleeing ? 2.7 : Math.min(0.85, distance * 2);
         const next = moveWithCollisions(dog, { x: dx / Math.max(0.01, distance) * speed * dt,
-          z: dz / Math.max(0.01, distance) * speed * dt }, this.world.colliders, 0.22);
+          z: dz / Math.max(0.01, distance) * speed * dt }, this.world.movementColliders, 0.22);
         const actualSpeed = Math.hypot(next.x - dog.x, next.z - dog.z) / Math.max(dt, 0.001);
         if (actualSpeed > 0.02) dog.heading = turnTo(dog.heading, Math.atan2(next.x - dog.x, next.z - dog.z), 8, dt);
         dog.x = next.x; dog.z = next.z;
@@ -422,7 +432,7 @@ export class Pawtown {
   }
 
   snapshot() {
-    const refuge = refugeAt(this.position);
+    const refuge = refugeAt(this.position, this.world.refuges);
     const near = this.mode === 'playing' ? nearestResident(this.position, this.residentSystem.residents.filter(person => !person.hostile)) : null;
     const threatening = this.residentSystem.residents.filter(person => person.hostile && ['chase', 'windup', 'recover'].includes(person.threat.state));
     const alert = Math.max(0, ...this.residentSystem.residents.filter(person => person.hostile).map(person => person.threat.awareness));
@@ -430,7 +440,7 @@ export class Pawtown {
     return { mode: this.mode, dog: this.dog?.id, x: this.position.x, y: this.position.y, z: this.position.z,
       heading: this.heading, stamina: this.stamina, treats: this.treats, friends: this.friends.size,
       health: this.health, alert, danger: !refuge && threatening.length > 0, windup: winding,
-      safe: Boolean(refuge), refuge: refuge?.name || '', escapes: this.escapes, completed: this.completed,
+      safe: Boolean(refuge), refuge: refuge?.name || '', water: this.nearWater(), escapes: this.escapes, completed: this.completed,
       activeProjectiles: this.projectiles.filter(item => item.active).length,
       weights: this.actor?.animation.weights || [1, 0, 0, 0],
       clip: this.actor?.clip(), ready: Boolean(this.actor), near: near?.name || '',

@@ -3,7 +3,8 @@
 ## Repository layout
 
 The browser entry point is `frontend/src/main.mjs`. The build combines
-`frontend/src/`, `frontend/public/`, and `database/catalog.json` into `dist/`.
+`frontend/src/`, `frontend/public/`, `database/catalog.json`, and the Chợ Sài Gòn
+layout JSON into `dist/`.
 The Node HTTP server in `backend/server.mjs` serves that directory. Vercel
 serves the same build directly. Both expose the playable roster at `/catalog.json`.
 
@@ -13,7 +14,7 @@ paths resolve relative to the desktop directory.
 
 ## Simulation and rendering
 
-The Three.js viewport is a rainy, foggy nighttime town. The ten-dog selection
+The Three.js viewport shows Chợ Sài Gòn on a rainy night. The ten-dog selection
 menu hands control to the selected animated model. `choose`, `playing`, `paused`
 and `caught` explicitly control input, simulation and overlays. NPCs are local;
 there are no fabricated online players or database requirements.
@@ -67,14 +68,14 @@ refuge, with a short rest cooldown. Attacks are non-graphic.
 
 ## Atmosphere and assets
 
-`world.mjs` retains the existing town geometry with a cold, desaturated palette,
-wet pavement, closed shops, sparse amber lamps and marked refuges. Point lights
-are bounded and do not cast additional shadows. A moon directional light follows
-the player; mobile uses a smaller shadow map. `weather.mjs` generates a small
-rain line buffer and procedural surface texture. No remote art or CDN is needed.
+`world.mjs` loads the exported Chợ Sài Gòn scene and lights the market. The market
+layout JSON supplies the walls, doors, minimap floors, buildings, and quest markers.
+The market gate is the player spawn and serves as a refuge alongside the rest area
+behind the market. A moon directional light follows the player. Mobile uses a
+smaller shadow map. `weather.mjs` generates a small rain line buffer.
 
 `roster.mjs` and the asset validator enforce exactly ten playable IDs. Existing
-Meshopt GLBs, local Three.js and the decoder produce an approximately 35 MB build.
+Meshopt GLBs, local Three.js and the decoder produce an approximately 45 MB build.
 `assets.mjs` clones skin hierarchies, protects resources used by current/ambient
 dogs and evicts unused entries beyond a three-model cache. Selection tokens
 prevent late previous loads from replacing a newer choice.

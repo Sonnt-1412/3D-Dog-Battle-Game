@@ -9,6 +9,7 @@ await mkdir(resolve(dist, 'vendor'), { recursive: true });
 await cp(resolve(root, 'frontend/src'), dist, { recursive: true });
 await cp(resolve(root, 'frontend/public'), dist, { recursive: true });
 await copyFile(resolve(root, 'database/catalog.json'), resolve(dist, 'catalog.json'));
+await copyFile(resolve(root, 'docs/design/cho-sai-gon-v2/bo-tri.json'), resolve(dist, 'maps/cho-sai-gon.json'));
 for (const filename of ['three.module.js', 'three.core.js']) {
   await copyFile(resolve(root, 'node_modules/three/build', filename), resolve(dist, 'vendor', filename));
 }
@@ -41,6 +42,7 @@ await writeFile(resolve(dist, 'licenses/index.html'), `<!doctype html>
 <ul><li><a href="LABRADOR_SOURCE.txt">Labrador source model usage notice</a></li>
 <li><a href="PUG_LICENSE.txt">Quaternius source notice</a></li>
 <li><a href="GOBKIT_LICENSE.txt">Gobkit source notice</a></li>
+<li><a href="CHO_SAI_GON.txt">Chợ Sài Gòn map asset credits</a></li>
 <li><a href="DEPENDENCIES.txt">Game engine and decoder dependencies</a></li></ul>
 <p>Models are included for use in this application. Source-model redistribution restrictions still apply.</p></body></html>`);
 await writeFile(resolve(dist, 'healthz'), 'ok\n');

@@ -1,12 +1,7 @@
 import { blocked } from './physics.mjs';
 
-export const REFUGES = [
-  { x: 0, z: 7, radius: 2.8, name: 'Mái hiên cũ' },
-  { x: -12, z: 12, radius: 2.5, name: 'Góc trú bên hồ' },
-];
-
-export function refugeAt(position) {
-  return REFUGES.find(zone => Math.hypot(position.x - zone.x, position.z - zone.z) < zone.radius) || null;
+export function refugeAt(position, refuges) {
+  return refuges.find(zone => Math.hypot(position.x - zone.x, position.z - zone.z) < zone.radius) || null;
 }
 
 export function lineOfSight(from, to, colliders) {

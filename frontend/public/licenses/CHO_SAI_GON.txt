@@ -1,0 +1,14 @@
+Chợ Sài Gòn map
+The following props are used within the complete market scene.
+
+PSX Vietnam Street, Free Misc 3D Props, and Food & Kitchen Props by tsang1.
+https://tsang1.itch.io/psx-vietnam-street
+https://tsang1.itch.io/free-misc-3d-props
+https://tsang1.itch.io/food-kitchen-props
+The source models are licensed for use in games and projects. The source
+licenses prohibit distribution as stand-alone assets or use for AI training.
+
+Retro PSX Style Tree Pack by Elegant Crow.
+https://elegantcrow.itch.io/psx-retro-style-tree-pack
+Tree models are CC0. Textures and source images come from CC0Textures.com
+and Pixabay, as credited by the original pack.

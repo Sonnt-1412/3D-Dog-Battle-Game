@@ -1,7 +1,7 @@
 # Pawtown — Sau nửa đêm
 
-Game sinh tồn 3D trên trình duyệt với **10 chó chơi được**. Khám phá một thị trấn
-mưa đêm, tìm thức ăn và trở về mái hiên. Trong 8 cư dân NPC có **3 người gác**:
+Game sinh tồn 3D trên trình duyệt với **10 chó chơi được**. Khám phá Chợ Sài Gòn
+trong mưa đêm, tìm thức ăn và trở về nơi trú. Trong 8 cư dân NPC có **3 người gác**:
 họ chú ý khi bạn đến gần hoặc gây tiếng động, truy đuổi và có thể ném đá hoặc
 xô bạn. Những cư dân còn lại có thể chỉ đường và đưa lời khuyên.
 
@@ -25,7 +25,7 @@ key. NPC được điều khiển cục bộ; chưa có kết nối người ch�
 | WASD / phím mũi tên | Di chuyển theo hướng camera |
 | Shift | Chạy nhanh, tiêu hao năng lượng |
 | Space | Nhảy; có thể tránh đòn thấp nếu đúng nhịp |
-| E | Nghỉ trong vùng trú / nghe cư dân thân thiện |
+| E | Nghỉ trong vùng trú / uống nước / nghe cư dân thân thiện |
 | B | Sủa; có thể thu hút người gác ở gần |
 | Kéo chuột | Xoay camera |
 | Cuộn chuột | Zoom camera |
@@ -78,6 +78,8 @@ Import repository GitHub, dùng Root Directory mặc định và framework **Oth
 
 `vercel.json` cung cấp cấu hình build và cache. Vercel phục vụ game tĩnh từ `dist/`;
 Docker đóng gói cùng game đó để chạy local hoặc tự host. Không cần biến môi trường.
+
+Game dùng bản dựng Blender khớp với [mặt bằng Chợ Sài Gòn](docs/design/cho-sai-gon-v2/bo-tri.json). Sau khi sửa Blender, chạy `node frontend/scripts/prepare-market.mjs` để xuất lại GLB với Blender trên `PATH`, hoặc truyền đường dẫn đến Blender làm đối số. Vercel dùng bản GLB đã commit.
 
 ## Cấu trúc thư mục
 

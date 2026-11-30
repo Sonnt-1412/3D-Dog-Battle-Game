@@ -6,6 +6,7 @@ COPY frontend/scripts/build-web.mjs frontend/scripts/validate-web-assets.mjs ./f
 COPY frontend/src ./frontend/src
 COPY frontend/public ./frontend/public
 COPY database/catalog.json ./database/catalog.json
+COPY docs/design/cho-sai-gon-v2/bo-tri.json ./docs/design/cho-sai-gon-v2/bo-tri.json
 RUN npm run build
 
 FROM node:24-alpine AS runtime

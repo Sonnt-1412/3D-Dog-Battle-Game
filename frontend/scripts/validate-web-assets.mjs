@@ -30,3 +30,5 @@ for (const dog of catalog.dogs) {
   total += info.size;
 }
 console.log(`Web assets: ${ids.size} models, ${(total / 1e6).toFixed(1)} MB; all files present.`);
+const market = await stat(resolve(publicRoot, 'maps/cho-sai-gon.glb'));
+if (!market.size) throw new Error('The Chợ Sài Gòn model is empty');

@@ -31,8 +31,9 @@ test('refuges and inactive gameplay cancel attack windups', () => {
     const result = stepThreat(threat, person, { x: 0, z: 1 }, 1 / 30, { ...context, ...variant });
     assert.equal(result.attack, null); assert.equal(threat.state, 'patrol');
   }
-  assert.ok(refugeAt({ x: 0, z: 7 }));
-  assert.equal(refugeAt({ x: 4, z: 7 }), null);
+  const refuges = [{ x: 0, z: 7, radius: 2.8 }];
+  assert.equal(refugeAt({ x: 0, z: 7 }, refuges), refuges[0]);
+  assert.equal(refugeAt({ x: 4, z: 7 }, refuges), null);
 });
 
 test('quiet dogs behind a patrol stay unnoticed; barking attracts attention', () => {

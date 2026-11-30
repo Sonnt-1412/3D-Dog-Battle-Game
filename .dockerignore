@@ -3,6 +3,7 @@
 !package-lock.json
 !backend/server.mjs
 !database/catalog.json
+!docs/design/cho-sai-gon-v2/bo-tri.json
 !frontend/scripts/build-web.mjs
 !frontend/scripts/validate-web-assets.mjs
 !frontend/src/**

@@ -1,3 +1,5 @@
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from '/vendor/meshopt_decoder.mjs';
 import { Pawtown } from './game/engine.mjs';
 import { ROSTER, initialDog, portrait, recall, remember } from './roster.mjs';
 
@@ -17,7 +19,7 @@ function modeChanged(mode) {
   $('joystick').classList.remove('active'); $('stick-knob').style.transform = '';
   $('pause-title').textContent = mode === 'caught' ? 'Bạn bị dồn vào góc' : 'Ẩn trong bóng tối';
   $('pause-description').textContent = mode === 'caught'
-    ? 'Thử lại từ mái hiên. Né vòng đỏ trước khi họ ném và giữ đủ sức để chạy.'
+    ? 'Thử lại từ cổng chợ. Né vòng đỏ trước khi họ ném và giữ đủ sức để chạy.'
     : 'Quan sát hướng tuần tra trước khi bước tiếp.';
   $('resume').innerHTML = (mode === 'caught' ? 'Về nơi trú' : 'Tiếp tục') + '<span>↗</span>';
   if (['paused', 'caught'].includes(mode)) $('resume').focus();
@@ -39,17 +41,20 @@ function chooseDog(dog) {
 
 function drawMap(state, world) {
   const canvas = $('minimap'), context = canvas.getContext('2d');
-  const size = canvas.width, center = size / 2, scale = size / 98;
+  const size = canvas.width, center = size / 2, scale = size / (Math.hypot(world.width, world.depth) + 2);
   const x = value => center + value * scale, z = value => center + value * scale;
   context.clearRect(0, 0, size, size);
   context.save(); context.beginPath(); context.arc(center, center, center - 4, 0, Math.PI * 2); context.clip();
   context.fillStyle = '#202c35'; context.fillRect(0, 0, size, size);
-  context.fillStyle = '#414e57'; context.fillRect(x(-6), 0, 12 * scale, size); context.fillRect(0, z(-4), size, 8 * scale);
-  context.beginPath(); context.arc(x(0), z(-3), 11 * scale, 0, Math.PI * 2); context.fill();
-  context.fillStyle = '#25414d'; context.beginPath(); context.ellipse(x(-26), z(5), 9 * scale, 12 * scale, 0, 0, Math.PI * 2); context.fill();
-  context.fillStyle = '#345361'; context.beginPath(); context.arc(x(0), z(-4), 3.4 * scale, 0, Math.PI * 2); context.fill();
-  context.fillStyle = '#59636b';
-  for (const house of world.buildingFootprints) context.fillRect(x(house.x - house.width / 2), z(house.z - house.depth / 2), house.width * scale, house.depth * scale);
+  const area = item => context.fillRect(x(item.x - item.width / 2), z(item.z - item.depth / 2),
+    item.width * scale, item.depth * scale);
+  const colors = { NC: '#705d4f', DP: '#363d43', HE: '#424c54', TR: '#445b52', SC: '#59636b' };
+  for (const floor of world.floors) {
+    context.fillStyle = colors[floor.zone] || '#50585d';
+    area(floor);
+  }
+  context.fillStyle = '#333e47';
+  for (const house of world.buildingFootprints) area(house);
   for (const resident of state.residents) {
     if (resident.hostile && resident.awareness > 0.15) {
       context.fillStyle = resident.state === 'windup' ? '#d37b5550' : '#ba6b5530';
@@ -84,10 +89,11 @@ function renderHUD(state, world) {
   document.body.dataset.safety = safety;
   $('danger-label').textContent = state.safe ? 'TRONG VÙNG TRÚ ẨN' : state.windup ? 'NÉ ĐÒN — RỜI VÒNG ĐỎ' : state.danger ? 'BỊ TRUY ĐUỔI' : state.alert > 0.15 ? 'ĐANG BỊ CHÚ Ý' : 'ẨN MÌNH TRONG ĐÊM';
   $('awareness-fill').style.transform = `scaleX(${state.safe ? 0 : state.alert})`;
-  $('interact').disabled = !state.near && !state.safe;
-  $('interact-label').textContent = state.safe ? 'Nghỉ' : state.near ? `Nghe ${state.near}` : 'Tương tác';
-  $('near-prompt').hidden = (!state.near && !state.safe) || state.talking;
-  $('near-label').textContent = state.safe ? 'Nghỉ dưới mái hiên' : state.near ? `Nghe ${state.near}` : '';
+  const action = state.safe ? 'Nghỉ' : state.water ? 'Uống nước' : state.near ? `Nghe ${state.near}` : '';
+  $('interact').disabled = !action;
+  $('interact-label').textContent = action || 'Tương tác';
+  $('near-prompt').hidden = !action || state.talking;
+  $('near-label').textContent = state.safe ? `Nghỉ tại ${state.refuge.toLocaleLowerCase('vi')}` : action;
   if (!state.talking) $('dialogue').hidden = true;
   drawMap(state, world);
 }
@@ -137,15 +143,24 @@ $('touch-sprint').addEventListener('pointerdown', event => {
 for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) $('touch-sprint').addEventListener(type, () => { if (game) game.touchSprint = false; });
 
 try {
-  const response = await fetch('/catalog.json');
-  if (!response.ok) throw new Error('Không tải được danh sách nhân vật. Kiểm tra kết nối và thử lại nhé.');
-  const catalog = await response.json();
+  const readJSON = async (url, message) => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(message);
+    return response.json();
+  };
+  const mapError = 'Không tải được bản đồ Chợ Sài Gòn. Kiểm tra kết nối và thử lại nhé.';
+  const [catalog, layout, model] = await Promise.all([
+    readJSON('/catalog.json', 'Không tải được danh sách nhân vật. Kiểm tra kết nối và thử lại nhé.'),
+    readJSON('/maps/cho-sai-gon.json', mapError),
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/maps/cho-sai-gon.glb')
+      .catch(cause => { throw new Error(mapError, { cause }); }),
+  ]);
   dogs = ROSTER.map(character => {
     const asset = catalog.dogs.find(dog => dog.id === character.id);
     if (!asset) throw new Error(`Thiếu nhân vật ${character.name}.`);
     return { ...asset, ...character };
   });
-  game = new Pawtown($('world'), {
+  game = new Pawtown($('world'), { layout, model: model.scene }, {
     mode: modeChanged, frame: renderHUD, toast,
     damage() {
       clearTimeout(hurtTimer); $('hit-overlay').classList.add('active');
