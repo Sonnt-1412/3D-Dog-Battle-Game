@@ -16,7 +16,7 @@ export async function validateConferenceAssets(root) {
   for (const path of conferenceAssets) {
     const info = await stat(new URL(path, root)).catch(error => {
       if (error.code !== 'ENOENT') throw error;
-      throw new Error(`Missing conference map asset: ${path}. The source checkout belongs in threejs-conference/.`, { cause: error });
+      throw new Error(`Missing conference map asset: ${path}. Run git submodule update --init --recursive before building.`, { cause: error });
     });
     if (!info.isFile() || info.size < 256) throw new Error(`Invalid conference map asset: ${path}`);
   }

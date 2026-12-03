@@ -74,10 +74,12 @@ filesystem chỉ đọc. Trên Mac dùng Colima, chạy `colima start` nếu Doc
 
 Node.js 24 LTS hoặc Node.js 22.12+:
 
-Lệnh build đọc map từ checkout `threejs-conference/` ở thư mục gốc. Cần có
-thư mục này trong máy local và trong môi trường build Docker hoặc Vercel.
+Lệnh build đọc map từ Git submodule `threejs-conference/`, được ghim tại một
+commit cụ thể. Chạy lệnh khởi tạo submodule sau khi clone, trước khi build local
+hoặc với Docker. Vercel tự lấy submodule công khai qua HTTPS khi build từ GitHub.
 
 ```sh
+git submodule update --init --recursive
 npm ci
 npm test
 npm run build
