@@ -73,11 +73,11 @@ export async function createWorld(scene, renderer) {
   const solids = [...collisionMeshes(city), ...collisionMeshes(car)];
   const navigation = streetGrid([...solids, ...collisionMeshes(boundary)], new THREE.Box3().setFromObject(boundary));
 
-  scene.background = new THREE.Color('#100d20');
-  scene.fog = new THREE.FogExp2('#201a31', 0.014);
+  scene.background = new THREE.Color('#110b24');
+  scene.fog = new THREE.FogExp2('#211534', 0.0165);
   environment.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = environment;
-  scene.environmentIntensity = 0.31;
+  scene.environmentIntensity = 0.27;
 
   map.colorSpace = THREE.SRGBColorSpace;
   for (const texture of [map, normalMap, roughnessMap]) {
@@ -92,8 +92,8 @@ export async function createWorld(scene, renderer) {
   scene.add(ground);
 
   for (const [east, north, height, color, intensity] of [
-    [-134, 32, 4.6, '#80ccff', 135], [-128, 35, 2.6, '#ff795e', 85],
-    [-122, 28, 5, '#f762ba', 155], [-112, 22, 4.5, '#6bd9ff', 139],
+    [-135, 30.5, 3.5, '#55d8ff', 190], [-128, 35.8, 3.0, '#ff4cb3', 155],
+    [-116.5, 28.7, 5.4, '#a75bff', 220], [-109, 19.0, 4.3, '#64e7ff', 165],
   ]) {
     const { x, z } = point([east, north]);
     const light = new THREE.PointLight(color, intensity, 26);

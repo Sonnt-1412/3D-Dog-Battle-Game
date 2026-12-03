@@ -1,6 +1,11 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
+const marketSign = {
+  label: 'CHỢ ĐÊM', detail: 'ẨM THỰC · MỞ ĐẾN SÁNG', at: [-116.35, 5.9, 31.1],
+  yaw: -Math.PI / 2, width: 7.4, height: 2.05, color: '#ff67c9',
+};
+
 const signs = [
   { label: 'CÀ PHÊ', detail: 'MỞ ĐÊM', at: [-127.2, 2.8, 40.72], yaw: 3.55, width: 2.6, color: '#ff9861' },
   { label: 'TIỆM TẠP HÓA', detail: 'ĐỒ ĂN · NƯỚC UỐNG', at: [-131, 3.36, 43.83], yaw: Math.PI, width: 3.15, color: '#ff6fac' },
@@ -16,6 +21,29 @@ const signs = [
     width: 1.12, height: 1.52, color: '#88f4f6', bracket: 1.31 },
   { label: 'PHỞ ĐÊM', detail: 'MỞ CỬA', at: [-112.9, 4.35, 38.37], yaw: -Math.PI / 2,
     width: 1.17, height: 1.67, color: '#ff82b4', bracket: 1.10 },
+  marketSign,
+  { label: 'TRẠM SẠC', detail: '24 GIỜ', at: [-110.7, 5.7, 13.65], yaw: -Math.PI / 2,
+    width: 1.75, height: 2.7, color: '#66f7ff', bracket: -3.35 },
+  { label: 'ĐIỆN TỬ', detail: 'LINH KIỆN · SỬA MÁY', at: [-104.9, 6.7, 11.65], yaw: -0.26,
+    width: 4.6, height: 1.4, color: '#a790ff' },
+  { label: 'LINH KIỆN', detail: 'MỞ KHUYA', at: [-116.8, 6.7, 40.83], yaw: -Math.PI / 2,
+    width: 1.37, height: 2.35, color: '#7d8eff', bracket: 1.64 },
+];
+
+const neonStrips = [
+  { at: [-116.2, 6.89, 18.65], yaw: -Math.PI / 2, length: 15.7, color: '#69eaff' },
+  { at: [-116.2, 6.89, marketSign.at[2]], yaw: -Math.PI / 2, length: 7.2, color: '#ff56c5' },
+  { at: [-116.2, 6.89, 38.55], yaw: -Math.PI / 2, length: 7.2, color: '#a17aff' },
+  { at: [-116.42, 5.04, marketSign.at[2]], yaw: -Math.PI / 2, length: 6.5, color: '#ff72d0' },
+  { at: [-109.9, 5.65, 11.15], yaw: 0, length: 4.2, color: '#5cf6ff', upright: true },
+  { at: [-106.3, 5.65, 11.15], yaw: 0, length: 4.2, color: '#a171ff', upright: true },
+  { at: [-109.7, 3.47, 11.05], yaw: 0, length: 6.2, color: '#45d9ff' },
+  { at: [-123.4, 3.51, 40.93], yaw: 3.26, length: 4.4, color: '#ff55ab' },
+  { at: [-127.1, 2.85, 40.76], yaw: -Math.PI / 2, length: 3.1, color: '#fa73bc', upright: true },
+  { at: [-121.25, 2.85, 40.39], yaw: -Math.PI / 2, length: 3.5, color: '#54ebff', upright: true },
+  { at: [-118.3, 4.64, 41.81], yaw: Math.PI, length: 4.9, color: '#ad86ff' },
+  { at: [-114.18, 2.81, 38.73], yaw: -Math.PI / 2, length: 3.1, color: '#ff56a4', upright: true },
+  { at: [-86.2, 7.95, 42.06], yaw: Math.PI, length: 6.8, color: '#788aff' },
 ];
 
 const puddleSpots = [
@@ -39,10 +67,10 @@ function canvasTexture(width, height, paint) {
 
 function signAtlas() {
   return canvasTexture(1024, 1024, context => {
-    for (const [index, { label, detail, color, height }] of signs.entries()) {
+    for (const [index, { label, detail, color, bracket }] of signs.entries()) {
       context.save();
       context.translate((index % 2) * 512, Math.floor(index / 2) * 128);
-      if (height) {
+      if (bracket) {
         context.scale(4, 1);
         context.fillStyle = '#25202b';
         context.beginPath();
@@ -89,13 +117,61 @@ function signAtlas() {
       context.textAlign = 'center';
       context.textBaseline = 'middle';
       context.fillStyle = color;
-      context.font = 'bold 49px sans-serif';
+      context.font = '900 49px sans-serif';
+      context.fillText(label, 256, 59, 430);
+      context.fillStyle = '#ffeafa';
+      context.font = '700 46px sans-serif';
       context.fillText(label, 256, 59, 430);
       context.shadowBlur = 3;
+      context.fillStyle = color;
       context.font = '600 16px sans-serif';
       context.fillText(detail, 256, 94, 420);
       context.restore();
     }
+  });
+}
+
+function neonAtlas() {
+  return canvasTexture(512, 512, context => {
+    const halo = context.createRadialGradient(128, 128, 0, 128, 128, 125);
+    halo.addColorStop(0, 'rgba(255,255,255,.42)');
+    halo.addColorStop(0.38, 'rgba(255,255,255,.25)');
+    halo.addColorStop(1, 'rgba(255,255,255,0)');
+    context.fillStyle = halo;
+    context.fillRect(0, 0, 256, 256);
+
+    context.save();
+    context.translate(256, 0);
+    const shine = context.createRadialGradient(128, 128, 0, 128, 128, 124);
+    shine.addColorStop(0, 'rgba(255,255,255,.47)');
+    shine.addColorStop(0.45, 'rgba(255,255,255,.23)');
+    shine.addColorStop(1, 'rgba(255,255,255,0)');
+    context.fillStyle = shine;
+    context.fillRect(0, 0, 256, 256);
+    // Break up the spill along the grain of the wet pavement.
+    context.fillStyle = 'rgba(255,255,255,.11)';
+    for (let index = 0; index < 24; index++) {
+      const y = 35 + index * 8;
+      const width = (25 + index * 29 % 53) * Math.sin(index * Math.PI / 24);
+      context.fillRect(128 - width / 2 + (index * 13 % 21) - 10, y, width, index % 3 + 1);
+    }
+    context.restore();
+
+    context.save();
+    context.translate(0, 256);
+    context.shadowColor = '#fff';
+    context.shadowBlur = 44;
+    context.strokeStyle = 'rgba(255,255,255,.8)';
+    context.lineWidth = 12;
+    context.lineCap = 'round';
+    context.beginPath();
+    context.moveTo(15, 128);
+    context.lineTo(241, 128);
+    context.stroke();
+    context.lineWidth = 4;
+    context.strokeStyle = '#fff';
+    context.stroke();
+    context.restore();
   });
 }
 
@@ -151,8 +227,9 @@ function groundAtlas() {
   });
 }
 
-function quad({ x, y, z, yaw, width, height, cell, ground, tint }) {
+function quad({ x, y, z, yaw, width, height, cell, ground, tint, roll = 0 }) {
   const geometry = new THREE.PlaneGeometry(width, height);
+  if (roll) geometry.rotateZ(roll);
   if (ground) geometry.rotateX(-Math.PI / 2);
   geometry.rotateY(yaw);
   geometry.translate(x, y, z);
@@ -180,7 +257,12 @@ function addBatch(scene, name, quads, material, order) {
 export function createStreetDetails(scene, point, navigation) {
   const signsGeometry = [];
   const brackets = [];
-  const reflections = [];
+  const lighting = [];
+  function reflect(x, z, yaw, width, length, color) {
+    lighting.push(quad({
+      x, y: 0.019, z, yaw, width, height: length, cell: [1, 0, 2, 2], ground: true, tint: color,
+    }));
+  }
   for (const [index, sign] of signs.entries()) {
     const [east, y, north] = sign.at;
     const { x, z } = point([east, north]);
@@ -190,15 +272,45 @@ export function createStreetDetails(scene, point, navigation) {
     }));
     if (sign.bracket) {
       for (const height of [-0.56, 0.56]) {
-        brackets.push(new THREE.BoxGeometry(0.065, 0.065, sign.bracket)
+        brackets.push(new THREE.BoxGeometry(0.065, 0.065, Math.abs(sign.bracket))
           .translate(x + 0.02, y + height, z + sign.bracket * 0.5));
       }
     }
-    const glowYaw = sign.bracket ? Math.PI : sign.yaw;
-    reflections.push(quad({
-      x: x + Math.sin(glowYaw) * 2.25, y: 0.019, z: z + Math.cos(glowYaw) * 2.25,
-      yaw: glowYaw, width: Math.max(2.5, sign.width * 1.25), height: 5.4, cell: [1, 0, 2, 2], ground: true, tint: sign.color,
+    const glowYaw = sign.bracket ? (sign.bracket > 0 ? Math.PI : 0) : sign.yaw;
+    reflect(x + Math.sin(glowYaw) * 2.7, z + Math.cos(glowYaw) * 2.7, glowYaw,
+      Math.max(2.7, sign.width * 0.95), 7.2, new THREE.Color(sign.color).multiplyScalar(0.54));
+    lighting.push(quad({
+      x: x + Math.sin(sign.yaw) * 0.035, y, z: z + Math.cos(sign.yaw) * 0.035,
+      yaw: sign.yaw, width: sign.width * 1.65, height: (sign.height ?? sign.width / 4) * 2.2,
+      cell: [0, 0, 2, 2], tint: new THREE.Color(sign.color).multiplyScalar(0.52),
     }));
+  }
+  const gantry = point([-116.06, 26.4]);
+  brackets.push(new THREE.BoxGeometry(0.24, 0.2, 32.4).translate(gantry.x, 6.89, gantry.z));
+  brackets.push(new THREE.BoxGeometry(0.16, 0.11, 32.4).translate(gantry.x, 7.29, gantry.z));
+  for (const north of [12, 16, 20, 24, 28, 32, 36, 40]) {
+    const position = point([-116.06, north]);
+    brackets.push(new THREE.BoxGeometry(0.12, 0.46, 0.10).translate(position.x, 7.09, position.z));
+  }
+  const [marketEast, marketHeight, marketNorth] = marketSign.at;
+  const market = point([marketEast, marketNorth]);
+  brackets.push(new THREE.BoxGeometry(0.14, marketSign.height * 0.89, marketSign.width * 0.94)
+    .translate(market.x + 0.09, marketHeight, market.z));
+  for (const side of [-1, 1]) {
+    brackets.push(new THREE.BoxGeometry(0.08, 0.5, 0.09)
+      .translate(market.x + 0.15, 6.66, market.z + side * 2.45));
+  }
+  for (const { at: [east, y, north], yaw, length, color, upright } of neonStrips) {
+    const { x, z } = point([east, north]);
+    const roll = upright ? Math.PI / 2 : 0;
+    lighting.push(quad({ x, y, z, yaw, roll, width: length, height: 1.35, cell: [0, 1, 2, 2], tint: color }));
+  }
+  for (const [east, north, color, width, length] of [
+    [-136.9, 31.0, '#2cbeff', 2.8, 8.6], [-132.3, 35.1, '#fd36b3', 2.8, 7.6],
+    [-125.8, 29.1, '#9b41ff', 2.3, 8.4], [-117.9, 35.5, '#454bff', 2.9, 8.9],
+  ]) {
+    const { x, z } = point([east, north]);
+    reflect(x, z, -Math.PI / 2, width, length, new THREE.Color(color).multiplyScalar(0.46));
   }
   const signsMaterial = new THREE.MeshBasicMaterial({ map: signAtlas(), alphaTest: 0.5, toneMapped: false });
   addBatch(scene, 'neon-storefront-signs', signsGeometry, signsMaterial, 0);
@@ -230,9 +342,9 @@ export function createStreetDetails(scene, point, navigation) {
   addBatch(scene, 'street-puddles-and-markings', decals, new THREE.MeshBasicMaterial({
     map: atlas, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, vertexColors: true,
   }), 1);
-  addBatch(scene, 'neon-reflections', reflections, new THREE.MeshBasicMaterial({
-    map: atlas, transparent: true, depthWrite: false, vertexColors: true,
-    blending: THREE.AdditiveBlending, opacity: 0.45, fog: false,
+  addBatch(scene, 'neon-tubes-and-spill', lighting, new THREE.MeshBasicMaterial({
+    map: neonAtlas(), transparent: true, depthWrite: false, vertexColors: true,
+    blending: THREE.AdditiveBlending, toneMapped: false, fog: false,
   }), 2);
 
   return function isPuddle(x, z) {
