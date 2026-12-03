@@ -1,15 +1,17 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { DogAssets } from './assets.mjs';
 import { createWorld } from './world.mjs';
-import { createResidents } from './residents.mjs';
 import { damping, integrateVelocity, movementIntent, moveWithCollisions,
-  nearestResident, turnTo, updateStamina, blocked } from './physics.mjs';
-import { createThreat, refugeAt, segmentHitsSphere } from './threats.mjs';
+  turnTo, updateStamina } from './physics.mjs';
+import { refugeAt } from './threats.mjs';
 import { createRain } from './weather.mjs';
+import { createPawEffects } from './paw-effects.mjs';
 
 export class Pawtown {
   static async create(canvas, callbacks) {
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    const compact = matchMedia('(pointer: coarse)').matches;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
     const scene = new THREE.Scene();
     let world;
     try {
@@ -18,10 +20,10 @@ export class Pawtown {
       renderer.dispose();
       throw new Error('Không tải được bản đồ Threejs-Punk. Kiểm tra kết nối và thử lại nhé.', { cause });
     }
-    return new Pawtown(canvas, renderer, scene, world, callbacks);
+    return new Pawtown(canvas, renderer, scene, world, callbacks, compact);
   }
 
-  constructor(canvas, renderer, scene, world, callbacks = {}) {
+  constructor(canvas, renderer, scene, world, callbacks = {}, compact = false) {
     this.callbacks = callbacks;
     this.canvas = canvas;
     this.mode = 'choose'; this.elapsed = 0; this.lastTime = null;
@@ -31,47 +33,38 @@ export class Pawtown {
     this.position = new THREE.Vector3(x, 0, z);
     this.velocity = { x: 0, z: 0 }; this.heading = world.cameraYaw; this.verticalSpeed = 0;
     this.keys = new Set(); this.stick = { x: 0, z: 0 }; this.touchSprint = false;
-    this.stamina = 1; this.exhausted = false; this.friends = new Set(); this.treats = 0;
+    this.stamina = 1; this.exhausted = false; this.treats = 0;
     this.cameraYaw = world.cameraYaw; this.cameraPitch = 0.2; this.cameraDistance = 7;
-    this.gestureUntil = 0; this.talkUntil = 0; this.selectionToken = 0;
+    this.gestureUntil = 0; this.selectionToken = 0;
     this.assets = new DogAssets(); this.ambient = [];
-    this.health = 3; this.invulnerableUntil = 0; this.staggerUntil = 0; this.noiseUntil = 0;
-    this.knockback = { x: 0, z: 0 }; this.movementSpeed = 0; this.sprinting = false;
-    this.escapes = 0; this.completed = false; this.accumulator = 0;
+    this.movementSpeed = 0; this.sprinting = false;
+    this.completed = false; this.accumulator = 0;
     this.previousPosition = this.position.clone(); this.renderPosition = this.position.clone();
     this.previousHeading = this.heading; this.turnRate = 0;
     this.lastHUDTime = -Infinity;
     this.lastRest = -Infinity;
     this._cameraTarget = new THREE.Vector3(); this._cameraDesired = new THREE.Vector3();
+    this.viewFrustum = new THREE.Frustum();
+    this.viewProjection = new THREE.Matrix4();
+    this.ambientBounds = new THREE.Sphere();
     this.renderer = renderer;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.maxPixelRatio = Math.min(window.devicePixelRatio, compact ? 1 : 1.2);
+    this.minPixelRatio = Math.min(this.maxPixelRatio, 0.75);
+    this.pixelRatio = this.maxPixelRatio;
+    this.averageFrameTime = 1 / 60;
+    this.resolutionFrames = 0;
+    this.renderer.setPixelRatio(this.pixelRatio);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
     this.camera = new THREE.PerspectiveCamera(55, 1, 0.08, 300);
     this.camera.position.set(x + 3.5 * Math.sin(this.cameraYaw), 1.55, z + 3.5 * Math.cos(this.cameraYaw));
     this.scene.add(new THREE.HemisphereLight('#c5cfff', '#423751', 1.05));
-    this.sun = new THREE.DirectionalLight('#abc7e1', 1.35);
-    this.sun.position.set(-16, 25, 12); this.sun.castShadow = true;
-    const shadowSize = matchMedia('(pointer: coarse)').matches ? 1024 : 2048;
-    this.sun.shadow.mapSize.set(shadowSize, shadowSize);
-    Object.assign(this.sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 80 });
-    this.sun.shadow.camera.updateProjectionMatrix();
-    this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.04;
-    this.scene.add(this.sun, this.sun.target);
-    this.residentSystem = createResidents(this.scene, this.world);
-    this.hostiles = this.residentSystem.residents.filter(resident => resident.hostile);
-    this.residentBodies = this.residentSystem.residents.map(resident => ({ type: 'circle', x: resident.x, z: resident.z, radius: 0.24 }));
-    this.collisionBodies = [...this.world.colliders, ...this.residentBodies];
-    this.rain = createRain(this.scene, matchMedia('(pointer: coarse)').matches ? 260 : 420);
-    const projectileMaterial = new THREE.MeshStandardMaterial({ color: '#8a939a', roughness: 1 });
-    const projectileGeometry = new THREE.IcosahedronGeometry(0.1, 0);
-    this.projectiles = Array.from({ length: 8 }, () => {
-      const mesh = new THREE.Mesh(projectileGeometry, projectileMaterial); mesh.visible = false; this.scene.add(mesh);
-      return { mesh, active: false, age: 0, duration: 0.7, from: new THREE.Vector3(), target: new THREE.Vector3(), previous: new THREE.Vector3() };
-    });
+    const moonlight = new THREE.DirectionalLight('#abc7e1', 1.35);
+    moonlight.position.set(-16, 25, 12);
+    this.scene.add(moonlight);
+    this.rain = createRain(this.scene, compact ? 250 : 420);
+    this.pawEffects = createPawEffects(this.scene, world.isPuddle, world.colliders, compact);
     this.player = new THREE.Group(); this.scene.add(this.player);
     this.player.position.copy(this.position);
     this.player.rotation.y = this.heading;
@@ -92,6 +85,20 @@ export class Pawtown {
     this.camera.aspect = width / Math.max(1, height); this.camera.updateProjectionMatrix();
   }
 
+  adjustResolution(dt) {
+    // Smooth frame times before resizing the drawing buffer.
+    this.averageFrameTime += (dt - this.averageFrameTime) * 0.07;
+    if (++this.resolutionFrames < 90) return;
+    this.resolutionFrames = 0;
+    const slow = this.averageFrameTime > 1 / 48;
+    const fast = this.averageFrameTime < 1 / 59;
+    const ratio = THREE.MathUtils.clamp(this.pixelRatio + (slow ? -0.15 : fast ? 0.075 : 0),
+      this.minPixelRatio, this.maxPixelRatio);
+    if (ratio === this.pixelRatio) return;
+    this.pixelRatio = ratio;
+    this.renderer.setPixelRatio(ratio);
+  }
+
   async select(dog) {
     const token = ++this.selectionToken;
     this.callbacks.loading?.(true);
@@ -101,6 +108,7 @@ export class Pawtown {
       this.actor?.release(); this.actor = actor; this.dog = dog;
       this.cameraDistance = THREE.MathUtils.clamp(actor.height * 7, 4.5, 7);
       this.player.add(actor.root);
+      this.pawEffects.sizeShadow(actor.height);
       this.gestureUntil = 0; this.actor.play('Idle');
       this.callbacks.loading?.(false);
       return true;
@@ -121,11 +129,11 @@ export class Pawtown {
         const actor = await this.assets.acquire(dog);
         actor.root.scale.multiplyScalar(0.8);
         actor.height *= 0.8; actor.animation.height *= 0.8;
-        actor.root.traverse(node => { if (node.isMesh) node.castShadow = false; });
         this.scene.add(actor.root); actor.play('Walk');
         const center = this.world.ambientSpawns[index];
         actor.root.position.set(center.x, 0, center.z);
-        this.ambient.push({ actor, index, ...center, center, heading: 0, fearUntil: 0 });
+        const shadow = this.pawEffects.makeShadow(actor.height);
+        this.ambient.push({ actor, shadow, index, ...center, center, heading: 0 });
       } catch (error) { console.warn('Ambient dog unavailable', error); }
     }
   }
@@ -133,31 +141,29 @@ export class Pawtown {
   createTreats() {
     const points = this.world.markers.filter(marker => marker.kind === 'forage');
     const material = new THREE.MeshStandardMaterial({ color: '#a99470', emissive: '#3f3523', emissiveIntensity: 0.45, roughness: 0.9 });
-    const joint = new THREE.SphereGeometry(0.09, 6, 5);
+    const pieces = [new THREE.CylinderGeometry(0.055, 0.055, 0.3, 6).rotateZ(Math.PI / 2)];
+    for (const side of [-1, 1]) for (const end of [-1, 1]) {
+      pieces.push(new THREE.SphereGeometry(0.09, 6, 5).translate(side * 0.17, 0, end * 0.065));
+    }
+    const shape = mergeGeometries(pieces);
+    for (const piece of pieces) piece.dispose();
     this.pickups = points.map(({ x, z }, index) => {
-      const root = new THREE.Group(); root.position.set(x, 0.5, z); this.scene.add(root);
-      const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.3, 6), material);
-      bar.rotation.z = Math.PI / 2; root.add(bar);
-      for (const side of [-1, 1]) for (const end of [-1, 1]) {
-        const ball = new THREE.Mesh(joint, material); ball.position.set(side * 0.17, 0, end * 0.065); root.add(ball);
-      }
+      const root = new THREE.Mesh(shape, material);
+      root.position.set(x, 0.5, z);
+      this.scene.add(root);
       return { root, x, z, index, collected: false };
     });
   }
 
   resetRun() {
-    this.health = 3; this.stamina = 1; this.exhausted = false; this.treats = 0;
-    this.completed = false; this.escapes = 0; this.noiseUntil = 0;
-    this.invulnerableUntil = this.elapsed + 1.5; this.staggerUntil = 0;
-    this.knockback.x = 0; this.knockback.z = 0; this.movementSpeed = 0;
+    this.stamina = 1; this.exhausted = false; this.treats = 0;
+    this.completed = false; this.movementSpeed = 0; this.gestureUntil = 0;
+    this.lastRest = -Infinity;
+    this.pawEffects.reset();
     this.position.set(this.world.spawn.x, 0, this.world.spawn.z); this.previousPosition.copy(this.position); this.renderPosition.copy(this.position);
     this.verticalSpeed = 0; this.heading = this.world.cameraYaw; this.previousHeading = this.heading;
     this.cameraYaw = this.world.cameraYaw; this.cameraPitch = 0.2;
     for (const pickup of this.pickups) { pickup.collected = false; pickup.root.visible = true; }
-    for (const projectile of this.projectiles) { projectile.active = false; projectile.mesh.visible = false; }
-    for (const resident of this.residentSystem.residents) {
-      Object.assign(resident.threat, createThreat()); resident.aim.visible = false; resident.marker.visible = false;
-    }
   }
 
   setMode(mode) {
@@ -169,20 +175,17 @@ export class Pawtown {
     if (mode === 'playing' && previousMode === 'choose') {
       this.heading = this.cameraYaw + Math.PI; this.previousHeading = this.heading;
     }
+    this.sprinting = false;
     this.player.position.copy(this.position); this.player.rotation.y = this.heading;
     this.callbacks.mode?.(mode);
   }
 
-  restart() { this.resetRun(); this.setMode('playing'); }
-
   jump() {
-    if (this.mode === 'playing' && this.position.y < 0.01 && this.elapsed > this.staggerUntil) this.verticalSpeed = 5.0;
+    if (this.mode === 'playing' && this.position.y < 0.01) this.verticalSpeed = 5.0;
   }
   bark() {
     if (this.mode !== 'playing' || !this.actor || this.gestureUntil > this.elapsed) return;
     this.actor.play('Bark'); this.gestureUntil = this.elapsed + 1;
-    this.noiseUntil = this.elapsed + 1.2;
-    this.callbacks.toast?.('Tiếng sủa có thể khiến người gác chú ý.');
   }
   nearWater() {
     return this.world.markers.some(marker => marker.kind === 'drink' &&
@@ -192,9 +195,9 @@ export class Pawtown {
     if (this.mode !== 'playing') return;
     if (refugeAt(this.position, this.world.refuges)) {
       if (this.elapsed - this.lastRest < 8) { this.callbacks.toast?.(`Chờ ${Math.ceil(8 - (this.elapsed - this.lastRest))} giây để nghỉ lại. Bạn đang ở nơi an toàn.`); return; }
-      this.health = 3; this.stamina = 1; this.lastRest = this.elapsed;
+      this.stamina = 1; this.lastRest = this.elapsed;
       this.actor.play('Lie_Idle');
-      this.callbacks.toast?.('Đã nghỉ tại nơi trú. Thể lực và năng lượng được hồi phục.');
+      this.callbacks.toast?.('Đã nghỉ tại nơi trú. Năng lượng được hồi phục.');
       return;
     }
     if (this.nearWater()) {
@@ -202,57 +205,7 @@ export class Pawtown {
       this.callbacks.toast?.('Đã uống nước. Năng lượng được hồi phục.');
       return;
     }
-    const resident = nearestResident(this.position, this.residentSystem.residents.filter(person => !person.hostile));
-    if (!resident) { this.callbacks.toast?.('Tìm người thân thiện hoặc trở về vùng đèn xanh để nghỉ.'); return; }
-    this.friends.add(resident.id); this.residentSystem.greet(resident, this.position);
-    this.talkUntil = this.elapsed + 6;
-    this.callbacks.dialogue?.(resident.name, resident.greeting);
-  }
-
-  damage(sourceX, sourceZ) {
-    if (this.mode !== 'playing' || this.elapsed < this.invulnerableUntil || refugeAt(this.position, this.world.refuges)) return false;
-    this.health = Math.max(0, this.health - 1);
-    this.invulnerableUntil = this.elapsed + 1.8; this.staggerUntil = this.elapsed + 0.45;
-    const dx = this.position.x - sourceX, dz = this.position.z - sourceZ;
-    const distance = Math.max(0.1, Math.hypot(dx, dz));
-    this.knockback.x = dx / distance * 3.2; this.knockback.z = dz / distance * 3.2;
-    this.callbacks.damage?.(this.health);
-    if (this.health === 0) this.setMode('caught');
-    else this.callbacks.toast?.('Bị trúng đòn — chạy về vùng đèn xanh để hồi phục!');
-    return true;
-  }
-
-  launchAttack(event) {
-    if (this.mode !== 'playing') return;
-    if (event.kind === 'shove') {
-      if (Math.hypot(this.position.x - event.x, this.position.z - event.z) < 1.65 && this.position.y < 0.65)
-        this.damage(event.x, event.z);
-      return;
-    }
-    const projectile = this.projectiles.find(item => !item.active);
-    if (!projectile) return;
-    projectile.active = true; projectile.age = 0;
-    projectile.from.set(event.x, 1.4, event.z);
-    projectile.target.set(event.aimX, Math.min(0.45, (this.actor?.height || 0.7) * 0.45), event.aimZ);
-    projectile.duration = Math.max(0.5, Math.hypot(event.aimX - event.x, event.aimZ - event.z) / 9);
-    projectile.mesh.position.copy(projectile.from); projectile.previous.copy(projectile.from); projectile.mesh.visible = true;
-  }
-
-  updateProjectiles(dt) {
-    for (const projectile of this.projectiles) {
-      if (!projectile.active) continue;
-      projectile.age += dt;
-      const t = Math.min(1, projectile.age / projectile.duration);
-      projectile.previous.copy(projectile.mesh.position);
-      projectile.mesh.position.lerpVectors(projectile.from, projectile.target, t);
-      projectile.mesh.position.y += Math.sin(t * Math.PI) * 1.25;
-      projectile.mesh.rotation.x += dt * 7; projectile.mesh.rotation.z += dt * 5;
-      const center = { x: this.position.x, y: this.position.y + this.actor.height * 0.45, z: this.position.z };
-      const hit = segmentHitsSphere(projectile.previous, projectile.mesh.position, center, Math.max(0.24, this.actor.height * 0.34));
-      const obstacle = projectile.mesh.position.y < 1.6 && blocked(projectile.mesh.position.x, projectile.mesh.position.z, 0.05, this.world.colliders);
-      if (hit) this.damage(projectile.from.x, projectile.from.z);
-      if (hit || obstacle || t === 1) { projectile.active = false; projectile.mesh.visible = false; }
-    }
+    this.callbacks.toast?.('Tìm bát nước hoặc trở về vùng đèn xanh để nghỉ.');
   }
 
   bindInput() {
@@ -305,17 +258,11 @@ export class Pawtown {
     if (this.stamina > 0.28) this.exhausted = false;
     const sprint = (key('ShiftLeft', 'ShiftRight') || this.touchSprint) && !this.exhausted;
     this.sprinting = Boolean(sprint && intent.strength > 0.1);
-    const speed = this.dog.speed * (sprint ? 1.65 : 1) * intent.strength * (this.elapsed < this.staggerUntil ? 0.35 : 1);
+    const speed = this.dog.speed * (sprint ? 1.65 : 1) * intent.strength;
     const x = integrateVelocity(this.velocity.x, intent.x * speed, 10, dt);
     const z = integrateVelocity(this.velocity.z, intent.z * speed, 10, dt);
     this.velocity.x = x.value; this.velocity.z = z.value;
-    for (const [index, resident] of this.residentSystem.residents.entries()) {
-      this.residentBodies[index].x = resident.x; this.residentBodies[index].z = resident.z;
-    }
-    const next = moveWithCollisions(this.position, {
-      x: x.distance + this.knockback.x * dt, z: z.distance + this.knockback.z * dt,
-    }, this.collisionBodies, 0.32, Infinity);
-    this.knockback.x *= Math.exp(-7 * dt); this.knockback.z *= Math.exp(-7 * dt);
+    const next = moveWithCollisions(this.position, { x: x.distance, z: z.distance }, this.world.colliders, 0.32, Infinity);
     const actualSpeed = Math.hypot(next.x - this.position.x, next.z - this.position.z) / Math.max(dt, 0.001);
     this.position.x = next.x; this.position.z = next.z;
     this.previousHeading = this.heading;
@@ -326,6 +273,7 @@ export class Pawtown {
     if (!this.position.y) this.verticalSpeed = 0;
     this.stamina = updateStamina(this.stamina, Boolean(sprint), actualSpeed > 0.15, dt, this.dog.stamina);
     this.movementSpeed += (actualSpeed - this.movementSpeed) * damping(10, dt);
+    this.pawEffects.step(this.previousPosition, this.position, this.heading, this.actor.height, this.elapsed);
     for (const pickup of this.pickups) {
       if (!pickup.collected && Math.hypot(pickup.x - this.position.x, pickup.z - this.position.z) < 0.75) {
         pickup.collected = true; pickup.root.visible = false; this.treats++;
@@ -356,28 +304,16 @@ export class Pawtown {
     this.camera.lookAt(target);
     const desiredFov = this.sprinting && this.mode === 'playing' ? 58 : 55;
     this.camera.fov += (desiredFov - this.camera.fov) * damping(5, dt); this.camera.updateProjectionMatrix();
-    this.sun.position.set(this.position.x - 16, 25, this.position.z + 12);
-    this.sun.target.position.set(this.position.x, 0, this.position.z);
-    this.sun.target.updateMatrixWorld();
   }
 
   simulate(dt) {
     this.elapsed += dt;
     this.previousPosition.copy(this.position);
-    if (this.mode === 'playing' && this.actor) this.updatePlayer(dt);
-    const events = this.residentSystem.tick(dt, this.elapsed, this.position, {
-      active: this.mode === 'playing', safe: Boolean(refugeAt(this.position, this.world.refuges)),
-      sprinting: this.sprinting, noise: this.elapsed < this.noiseUntil,
-    });
-    for (const event of events) {
-      if (event.type === 'attack') this.launchAttack(event);
-      if (event.type === 'escaped') this.escapes++;
-    }
-    if (this.mode === 'playing' && this.actor) {
-      this.updateProjectiles(dt);
-      if (this.treats >= 3 && refugeAt(this.position, this.world.refuges) && !this.completed) {
-        this.completed = true; this.callbacks.toast?.('Đã mang đủ thức ăn về nơi trú. Bạn đã vượt qua đêm này.');
-      }
+    if (this.mode !== 'playing' || !this.actor) return;
+    this.updatePlayer(dt);
+    if (this.treats >= 3 && refugeAt(this.position, this.world.refuges) && !this.completed) {
+      this.completed = true;
+      this.callbacks.toast?.('Đã mang đủ thức ăn về nơi trú.');
     }
   }
 
@@ -387,41 +323,47 @@ export class Pawtown {
     const active = this.mode === 'playing' || this.mode === 'choose';
     const step = 1 / 60;
     if (active) {
+      this.adjustResolution(dt);
       this.accumulator = Math.min(0.15, this.accumulator + dt);
       while (this.accumulator >= step) {
         this.simulate(step); this.accumulator -= step;
-        if (!['playing', 'choose'].includes(this.mode)) { this.accumulator = 0; break; }
       }
     }
     if (this.mode === 'playing') this.renderPosition.lerpVectors(this.previousPosition, this.position, this.accumulator / step);
     else this.renderPosition.copy(this.position);
     this.player.position.copy(this.renderPosition); this.player.rotation.y = this.heading;
+    this.updateCamera(dt);
     if (active) {
-      this.world.tick(this.elapsed, dt); this.rain.update(this.elapsed, this.position);
+      this.world.tick(this.elapsed); this.rain.update(this.elapsed, this.position);
+      this.pawEffects.update(this.elapsed, this.renderPosition, this.heading);
       this.actor?.animate(dt, this.mode === 'playing' ? this.movementSpeed : 0);
       if (this.actor) {
-        const hurt = this.elapsed < this.staggerUntil;
-        this.actor.root.rotation.z += ((hurt ? Math.sin(this.elapsed * 35) * 0.09 : -Math.max(-2, Math.min(2, this.turnRate)) * 0.025) - this.actor.root.rotation.z) * damping(12, dt);
+        const lean = -THREE.MathUtils.clamp(this.turnRate, -2, 2) * 0.025;
+        this.actor.root.rotation.z += (lean - this.actor.root.rotation.z) * damping(12, dt);
       }
+      this.camera.updateMatrixWorld();
+      this.viewProjection.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse);
+      this.viewFrustum.setFromProjectionMatrix(this.viewProjection);
       for (const dog of this.ambient) {
         const t = this.elapsed * 0.13 + dog.index * 1.7;
-        let targetX = dog.center.x + Math.sin(t) * 0.55, targetZ = dog.center.z + Math.cos(t) * 2;
-        let nearest = null, nearestDistance = Infinity;
-        for (const person of this.hostiles) {
-          const distance = Math.hypot(person.x - dog.x, person.z - dog.z);
-          if (distance < nearestDistance) { nearestDistance = distance; nearest = person; }
-        }
-        if (this.mode === 'playing' && nearestDistance < (nearest?.threat.state === 'patrol' ? 3.4 : 7)) dog.fearUntil = this.elapsed + 1.5;
-        const fleeing = this.mode === 'playing' && dog.fearUntil > this.elapsed;
-        if (fleeing && nearest) { targetX = dog.x + (dog.x - nearest.x); targetZ = dog.z + (dog.z - nearest.z); }
+        const targetX = dog.center.x + Math.sin(t) * 0.55;
+        const targetZ = dog.center.z + Math.cos(t) * 2;
         const dx = targetX - dog.x, dz = targetZ - dog.z, distance = Math.hypot(dx, dz);
-        const speed = fleeing ? 2.7 : Math.min(0.85, distance * 2);
+        const speed = Math.min(0.85, distance * 2);
         const next = moveWithCollisions(dog, { x: dx / Math.max(0.01, distance) * speed * dt,
           z: dz / Math.max(0.01, distance) * speed * dt }, this.world.colliders, 0.22, Infinity);
         const actualSpeed = Math.hypot(next.x - dog.x, next.z - dog.z) / Math.max(dt, 0.001);
         if (actualSpeed > 0.02) dog.heading = turnTo(dog.heading, Math.atan2(next.x - dog.x, next.z - dog.z), 8, dt);
         dog.x = next.x; dog.z = next.z;
-        dog.actor.root.position.set(dog.x, 0, dog.z); dog.actor.root.rotation.y = dog.heading;
+        this.ambientBounds.center.set(dog.x, dog.actor.height * 0.5, dog.z);
+        this.ambientBounds.radius = dog.actor.height * 1.35;
+        const visible = this.viewFrustum.intersectsSphere(this.ambientBounds);
+        dog.actor.root.visible = visible;
+        dog.shadow.setVisible(visible);
+        if (!visible) continue;
+        dog.actor.root.position.set(dog.x, 0, dog.z);
+        dog.actor.root.rotation.y = dog.heading;
+        dog.shadow.place(dog.x, 0, dog.z, dog.heading);
         dog.actor.animate(dt, actualSpeed);
       }
       for (const pickup of this.pickups) if (!pickup.collected) {
@@ -429,7 +371,7 @@ export class Pawtown {
         pickup.root.position.y = 0.35 + Math.sin(this.elapsed * 1.5 + pickup.index) * 0.025;
       }
     }
-    this.updateCamera(dt); this.renderer.render(this.scene, this.camera);
+    this.renderer.render(this.scene, this.camera);
     if (time - this.lastHUDTime >= 80) {
       this.lastHUDTime = time; this.callbacks.frame?.(this.snapshot(), this.world);
     }
@@ -437,21 +379,12 @@ export class Pawtown {
 
   snapshot() {
     const refuge = refugeAt(this.position, this.world.refuges);
-    const near = this.mode === 'playing' ? nearestResident(this.position, this.residentSystem.residents.filter(person => !person.hostile)) : null;
-    const threatening = this.residentSystem.residents.filter(person => person.hostile && ['chase', 'windup', 'recover'].includes(person.threat.state));
-    const alert = Math.max(0, ...this.residentSystem.residents.filter(person => person.hostile).map(person => person.threat.awareness));
-    const winding = threatening.some(person => person.threat.state === 'windup');
     return { mode: this.mode, dog: this.dog?.id, x: this.position.x, y: this.position.y, z: this.position.z,
-      heading: this.heading, stamina: this.stamina, treats: this.treats, friends: this.friends.size,
-      health: this.health, alert, danger: !refuge && threatening.length > 0, windup: winding,
-      safe: Boolean(refuge), refuge: refuge?.name || '', water: this.nearWater(), escapes: this.escapes, completed: this.completed,
-      activeProjectiles: this.projectiles.filter(item => item.active).length,
+      heading: this.heading, stamina: this.stamina, treats: this.treats, completed: this.completed,
+      safe: Boolean(refuge), refuge: refuge?.name || '', water: this.nearWater(),
       supplies: this.pickups.filter(item => !item.collected).map(({ x, z }) => ({ x, z })),
       weights: this.actor?.animation.weights || [1, 0, 0, 0],
-      clip: this.actor?.clip(), ready: Boolean(this.actor), near: near?.name || '',
-      talking: this.talkUntil > this.elapsed, elapsed: this.elapsed,
-      residents: this.residentSystem.residents.map(person => ({ name: person.name, x: person.x, z: person.z,
-        greeted: this.friends.has(person.id), hostile: Boolean(person.hostile), state: person.threat.state,
-        awareness: person.threat.awareness, heading: person.heading })) };
+      clip: this.actor?.clip(), ready: Boolean(this.actor), elapsed: this.elapsed, residents: [],
+    };
   }
 }

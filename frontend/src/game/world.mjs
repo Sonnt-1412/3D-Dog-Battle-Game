@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { cameraObstruction, collisionMeshes, streetGrid } from './conference-collision.mjs';
+import { createStreetDetails } from './street-details.mjs';
 
 // The conference street level is -5.4 m. Place its original camera start at game (0, 0).
 const originX = -138.564, originZ = 34.181;
@@ -68,14 +69,7 @@ export async function createWorld(scene, renderer) {
   car.position.set(-128 - originX, -5.47 - streetLevel, 33 - originZ);
   car.rotation.y = Math.PI / 2 + 0.6;
   car.scale.setScalar(1.1);
-  for (const root of [city, car]) {
-    root.traverse(node => {
-      if (!node.isMesh) return;
-      node.receiveShadow = true;
-      node.castShadow = root === car && !node.material.transparent;
-    });
-    scene.add(root);
-  }
+  scene.add(city, car);
   const solids = [...collisionMeshes(city), ...collisionMeshes(car)];
   const navigation = streetGrid([...solids, ...collisionMeshes(boundary)], new THREE.Box3().setFromObject(boundary));
 
@@ -83,25 +77,23 @@ export async function createWorld(scene, renderer) {
   scene.fog = new THREE.FogExp2('#201a31', 0.014);
   environment.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = environment;
-  scene.environmentIntensity = 0.38;
+  scene.environmentIntensity = 0.31;
 
   map.colorSpace = THREE.SRGBColorSpace;
   for (const texture of [map, normalMap, roughnessMap]) {
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
     texture.repeat.setScalar(14.9);
-    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   }
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400),
-    new THREE.MeshStandardMaterial({ map, normalMap, roughnessMap, roughness: 0.6, metalness: 0.24 }));
+    new THREE.MeshStandardMaterial({ map, normalMap, roughnessMap, roughness: 0.71, metalness: 0.17 }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(-originX, 0, -originZ);
-  ground.receiveShadow = true;
   scene.add(ground);
 
   for (const [east, north, height, color, intensity] of [
-    [-143, 37, 3.5, '#bd77ff', 115], [-134, 32, 4.6, '#97e3ff', 135],
-    [-128, 35, 2.6, '#ff6751', 75], [-122, 28, 5, '#ff73b8', 145],
-    [-112, 22, 4.5, '#6bd9ff', 139], [-151, 27, 4, '#ffba71', 105],
+    [-134, 32, 4.6, '#80ccff', 135], [-128, 35, 2.6, '#ff795e', 85],
+    [-122, 28, 5, '#f762ba', 155], [-112, 22, 4.5, '#6bd9ff', 139],
   ]) {
     const { x, z } = point([east, north]);
     const light = new THREE.PointLight(color, intensity, 26);
@@ -109,15 +101,13 @@ export async function createWorld(scene, renderer) {
     scene.add(light);
   }
 
+  const isPuddle = createStreetDetails(scene, point, navigation);
   const rings = refuges.map(zone => {
     const ring = new THREE.Mesh(new THREE.RingGeometry(zone.radius - 0.05, zone.radius, 48),
       new THREE.MeshBasicMaterial({ color: '#86b7ae', transparent: true, opacity: 0.35, depthWrite: false }));
     ring.position.set(zone.x, 0.035, zone.z);
     ring.rotation.x = -Math.PI / 2;
     scene.add(ring);
-    const light = new THREE.PointLight('#9bffe0', 6, 5);
-    light.position.set(zone.x, 1.6, zone.z);
-    scene.add(light);
     return ring;
   });
 
@@ -132,7 +122,7 @@ export async function createWorld(scene, renderer) {
   bowl.add(surface);
   scene.add(bowl);
 
-  return { spawn, point, refuges, markers, ambientSpawns, navigation, colliders: [navigation],
+  return { spawn, point, refuges, markers, ambientSpawns, navigation, isPuddle, colliders: [navigation],
     clearCamera: cameraObstruction(solids), cameraYaw: -1.4, tick(time) {
     for (const ring of rings) ring.material.opacity = 0.32 + Math.sin(time * 1.4) * 0.05;
   } };

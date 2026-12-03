@@ -2,7 +2,7 @@ import { Pawtown } from './game/engine.mjs';
 import { ROSTER, initialDog, portrait, recall, remember } from './roster.mjs';
 
 const $ = id => document.getElementById(id);
-let game, dogs = [], selected, storage, toastTimer, hurtTimer;
+let game, dogs = [], selected, storage, toastTimer;
 try { storage = window.localStorage; } catch { /* Selection works without storage. */ }
 
 function toast(message) {
@@ -13,14 +13,9 @@ function toast(message) {
 function modeChanged(mode) {
   document.body.dataset.mode = mode;
   $('choose-title').hidden = mode !== 'choose'; $('picker').hidden = mode !== 'choose';
-  $('hud').hidden = mode === 'choose'; $('pause-screen').hidden = !['paused', 'caught'].includes(mode);
+  $('hud').hidden = mode === 'choose'; $('pause-screen').hidden = mode !== 'paused';
   $('joystick').classList.remove('active'); $('stick-knob').style.transform = '';
-  $('pause-title').textContent = mode === 'caught' ? 'Bạn bị dồn vào góc' : 'Ẩn trong bóng tối';
-  $('pause-description').textContent = mode === 'caught'
-    ? 'Thử lại từ đầu hẻm. Né vòng đỏ trước khi họ ném và giữ đủ sức để chạy.'
-    : 'Quan sát hướng tuần tra trước khi bước tiếp.';
-  $('resume').innerHTML = (mode === 'caught' ? 'Về nơi trú' : 'Tiếp tục') + '<span>↗</span>';
-  if (['paused', 'caught'].includes(mode)) $('resume').focus();
+  if (mode === 'paused') $('resume').focus();
 }
 
 function chooseDog(dog) {
@@ -63,16 +58,6 @@ function drawMap(state, world) {
     context.fillStyle = '#f0c578';
     context.beginPath(); context.arc(x(supply.x), z(supply.z), 3.2, 0, Math.PI * 2); context.fill();
   }
-  for (const resident of state.residents) {
-    if (resident.hostile && resident.awareness > 0.15) {
-      context.fillStyle = resident.state === 'windup' ? '#d37b5550' : '#ba6b5530';
-      const angle = Math.PI / 2 - resident.heading;
-      context.beginPath(); context.moveTo(x(resident.x), z(resident.z));
-      context.arc(x(resident.x), z(resident.z), 8 * scale, angle - 1.05, angle + 1.05); context.closePath(); context.fill();
-    }
-    context.fillStyle = resident.hostile ? '#c8836c' : '#9bacb5';
-    context.beginPath(); context.arc(x(resident.x), z(resident.z), resident.hostile ? 3.5 : 2.7, 0, Math.PI * 2); context.fill();
-  }
   for (const refuge of world.refuges) {
     context.strokeStyle = '#86b4ae'; context.lineWidth = 2;
     const dx = x(refuge.x) - center, dz = z(refuge.z) - center;
@@ -95,20 +80,13 @@ function renderHUD(state, world) {
   $('treat-count').textContent = state.treats;
   $('quest-count').textContent = `${Math.min(3, state.treats)}/3`;
   $('quest-title').textContent = state.completed ? 'Đã trở về an toàn' : state.treats >= 3 ? 'Quay về nơi trú' : 'Tìm 3 phần thức ăn';
-  $('quest-hint').textContent = state.completed ? 'Bạn có thể tiếp tục khám phá hoặc nghỉ lại.' : state.treats >= 3 ? 'Tìm vòng đèn xanh trên bản đồ.' : 'Tránh người gác. Giữ sức để chạy.';
+  $('quest-hint').textContent = state.completed ? 'Bạn có thể tiếp tục khám phá hoặc nghỉ lại.' : state.treats >= 3 ? 'Tìm vòng đèn xanh trên bản đồ.' : 'Tìm các chấm vàng trên bản đồ.';
   document.querySelector('.quest').classList.toggle('complete', state.completed);
-  $('health-status').setAttribute('aria-label', `Thể lực ${state.health} trên 3`);
-  for (const [index, pip] of [...$('health-status').querySelectorAll('i')].entries()) pip.classList.toggle('lost', index >= state.health);
-  const safety = state.safe ? 'safe' : state.windup ? 'windup' : state.danger ? 'chase' : state.alert > 0.15 ? 'alert' : 'quiet';
-  document.body.dataset.safety = safety;
-  $('danger-label').textContent = state.safe ? 'TRONG VÙNG TRÚ ẨN' : state.windup ? 'NÉ ĐÒN — RỜI VÒNG ĐỎ' : state.danger ? 'BỊ TRUY ĐUỔI' : state.alert > 0.15 ? 'ĐANG BỊ CHÚ Ý' : 'ẨN MÌNH TRONG ĐÊM';
-  $('awareness-fill').style.transform = `scaleX(${state.safe ? 0 : state.alert})`;
-  const action = state.safe ? 'Nghỉ' : state.water ? 'Uống nước' : state.near ? `Nghe ${state.near}` : '';
+  const action = state.safe ? 'Nghỉ' : state.water ? 'Uống nước' : '';
   $('interact').disabled = !action;
   $('interact-label').textContent = action || 'Tương tác';
-  $('near-prompt').hidden = !action || state.talking;
+  $('near-prompt').hidden = !action;
   $('near-label').textContent = state.safe ? `Nghỉ tại ${state.refuge.toLocaleLowerCase('vi')}` : action;
-  if (!state.talking) $('dialogue').hidden = true;
   drawMap(state, world);
 }
 
@@ -118,7 +96,7 @@ function play() {
 }
 $('start').addEventListener('click', play);
 $('pause').addEventListener('click', () => game?.setMode('paused'));
-$('resume').addEventListener('click', () => { if (game?.mode === 'caught') game.restart(); else game?.setMode('playing'); $('world').focus({ preventScroll: true }); });
+$('resume').addEventListener('click', () => { game?.setMode('playing'); $('world').focus({ preventScroll: true }); });
 $('change-dog').addEventListener('click', () => game?.setMode('choose'));
 $('bark').addEventListener('click', () => game?.bark());
 $('jump').addEventListener('click', () => game?.jump());
@@ -167,10 +145,6 @@ try {
   });
   game = await Pawtown.create($('world'), {
     mode: modeChanged, frame: renderHUD, toast,
-    damage() {
-      clearTimeout(hurtTimer); $('hit-overlay').classList.add('active');
-      hurtTimer = setTimeout(() => $('hit-overlay').classList.remove('active'), 450);
-    },
     loading(loading) {
       $('start').disabled = loading;
       $('start-label').textContent = loading ? 'Đang chuẩn bị…' : 'Bước vào đêm';
@@ -179,9 +153,6 @@ try {
     error(message) {
       $('model-error').textContent = message; $('model-error').hidden = false;
       $('start').disabled = true; $('start-label').textContent = 'Hãy chọn lại bạn chó';
-    },
-    dialogue(name, text) {
-      $('speaker').textContent = name; $('speech').textContent = text; $('dialogue').hidden = false;
     },
   });
   for (const [index, dog] of dogs.entries()) {

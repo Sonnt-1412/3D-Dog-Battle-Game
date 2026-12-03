@@ -16,41 +16,31 @@ Texture và ánh sáng CC0 của workspace gồm [Fine Grained Wood](https://pol
 [Studio Small 08](https://polyhaven.com/a/studio_small_08), [Plastic 013 B](https://ambientcg.com/view?id=Plastic013B)
 và [Metal 060 B](https://ambientcg.com/view?id=Metal060B). Bản GLB nhúng các texture PBR.
 
-Game sinh tồn 3D trên trình duyệt với **10 chó chơi được**. Khám phá hẻm neon Threejs-Punk
-trong mưa đêm, tìm thức ăn và trở về nơi trú. Trong 8 cư dân NPC có **3 người gác**:
-họ chú ý khi bạn đến gần hoặc gây tiếng động, truy đuổi và có thể ném đá hoặc
-xô bạn. Những cư dân còn lại có thể chỉ đường và đưa lời khuyên.
+Game 3D một người chơi trên trình duyệt với **10 chú chó chơi được**. Khám phá
+hẻm Threejs-Punk trong mưa đêm, tìm thức ăn và trở về nơi trú. Bản đồ nhỏ đánh
+dấu thức ăn màu vàng và vùng trú màu xanh. Hai chú chó khác đi quanh khu phố.
 
-Đòn đánh có động tác chuẩn bị và vòng báo trên đất. Rời vòng đó, né quanh vật
-cản, nhảy đúng lúc hoặc chạy khỏi tầm nhìn. Bản đồ đánh dấu người gác và các
-vùng trú màu xanh. Trong vùng trú, truy đuổi dừng lại và **E** hồi thể lực.
-Không có hình ảnh máu hay thương tích trực diện.
-
-Bản hiện tại là mô phỏng một người chơi, không cần database, tài khoản hay API
-key. NPC được điều khiển cục bộ; chưa có kết nối người chơi trực tuyến.
+Đường ướt phản chiếu đèn neon. Chó để lại dấu chân khi chạy và làm nước gợn sóng
+khi bước qua vũng. Game tự điều chỉnh độ phân giải dựng hình theo tốc độ khung hình.
 
 ## Chơi
 
 1. Chọn Phú Quốc, H’Mông cộc, Corgi, Shiba, Golden, Husky, Labrador, Pug,
    Chihuahua hoặc Bắc Hà, rồi bấm **Bước vào đêm**.
 2. Thu thập **3 phần thức ăn** và mang về một trong hai vùng trú.
-3. Quan sát người gác. Tiếng sủa và chạy nhanh làm bạn dễ bị phát hiện hơn.
 
 | Điều khiển | Hành động |
 | --- | --- |
 | WASD / phím mũi tên | Di chuyển theo hướng camera |
 | Shift | Chạy nhanh, tiêu hao năng lượng |
-| Space | Nhảy; có thể tránh đòn thấp nếu đúng nhịp |
-| E | Nghỉ trong vùng trú / uống nước / nghe cư dân thân thiện |
-| B | Sủa; có thể thu hút người gác ở gần |
+| Space | Nhảy |
+| E | Nghỉ trong vùng trú / uống nước |
+| B | Sủa |
 | Kéo chuột | Xoay camera |
 | Cuộn chuột | Zoom camera |
 | Esc | Tạm dừng / tiếp tục |
 
-Có 3 mức thể lực, khoảng miễn sát thương ngắn sau khi trúng đòn và nút thử lại
-khi bị dồn vào góc. Thử lại đưa chó về mái hiên, hồi thể lực và xóa các đòn ném
-cũ. Có thể nghỉ lại sau 8 giây. Màn hình cảnh báo giúp phân biệt đang bị chú ý,
-bị truy đuổi và chuẩn bị trúng đòn.
+Nghỉ ở vùng trú hoặc uống nước để hồi năng lượng chạy. Có thể nghỉ lại sau 8 giây.
 
 Điện thoại có joystick và các nút chạy, nhảy, sủa, tương tác. Menu tạm dừng cho
 phép đổi chó. Lựa chọn được nhớ bằng localStorage nếu trình duyệt cho phép;

@@ -106,15 +106,6 @@ h1 {
   letter-spacing:.1px;
   margin:0 0 20px;
 }
-.world-note {
-  font-size:10px;
-  letter-spacing:.7px;
-  border:1px solid #8b9aa94d;
-  border-radius:20px;
-  padding:7px 11px;
-  background:#0a142b55;
-  backdrop-filter:blur(5px);
-}
 .picker {
   position:absolute;
   left:50%;
@@ -598,43 +589,6 @@ kbd {
   padding:6px 8px;
   font-size:11px;
 }
-.dialogue {
-  position:absolute;
-  left:50%;
-  bottom:112px;
-  transform:translateX(-50%);
-  display:flex;
-  align-items:center;
-  gap:14px;
-  background:#152532f5;
-  border:1px solid #4d6372;
-  border-radius:18px;
-  padding:16px 22px;
-  box-shadow:0 8px 30px #00000065;
-  max-width:570px;
-  width:max-content;
-}
-.dialogue-avatar {
-  width:38px;
-  height:38px;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  background:#3b505c;
-  border-radius:12px;
-  color:#b4c2c9;
-  font-size:26px;
-}
-.dialogue strong {
-  font-size:12px;
-  color:#c0aa8b;
-}
-.dialogue p {
-  font-size:12px;
-  line-height:1.7;
-  margin:5px 0 0;
-  max-width:440px;
-}
 .pause-screen {
   position:absolute;
   inset:0;
@@ -837,10 +791,6 @@ noscript {
     font-size:13px;
     line-height:1.6;
     margin-bottom:14px;
-  }
-  .world-note {
-    font-size:8px;
-    padding:5px 8px;
   }
   .picker {
     width:calc(100% - 28px);
@@ -1055,15 +1005,6 @@ noscript {
     bottom:91px;
     font-size:7px;
   }
-  .dialogue {
-    max-width:calc(100% - 35px);
-    bottom:135px;
-    padding:13px 16px;
-  }
-  .dialogue p {
-    font-size:11px;
-    max-width:300px;
-  }
   .near-prompt {
     bottom:125px;
     font-size:10px;
@@ -1201,18 +1142,6 @@ noscript {
     width:105px;
     bottom:35px;
   }
-  .dialogue {
-    bottom:160px;
-    gap:9px;
-  }
-  .dialogue-avatar {
-    width:30px;
-    height:30px;
-    font-size:23px;
-  }
-  .dialogue p {
-    font-size:10px;
-  }
   .near-prompt {
     bottom:150px;
     font-size:9px;
@@ -1302,9 +1231,6 @@ noscript {
     font-size:10px;
     touch-action:none;
   }
-  .dialogue {
-    bottom:175px;
-  }
   .near-prompt {
     bottom:178px;
   }
@@ -1318,9 +1244,6 @@ noscript {
   }
   .choose-title>p {
     font-size:12px;
-  }
-  .world-note {
-    display:none;
   }
   h1 {
     font-size:70px;
@@ -1375,26 +1298,4 @@ noscript {
   }
 }
 
-/* Nightfall: threat and condition are readable without brightening the world. */
 .dog-card svg { filter: grayscale(.3) brightness(.88); }
-.health-status { position:absolute; top:119px; left:33px; display:flex; align-items:center; gap:5px; }
-.health-status>span { font-size:7px; letter-spacing:1px; color:#a3b1bc; margin-right:6px; }
-.health-status i { display:block; height:5px; width:27px; background:#bd9b7c; border-radius:2px; border:1px solid #d0b29750; }
-.health-status i.lost { background:#26313b; border-color:#596d7a60; }
-.quest { top:151px; }
-.danger-indicator { position:absolute; top:96px; left:50%; transform:translateX(-50%); text-align:center; color:#a4b6c1; min-width:190px; }
-.danger-indicator>span { font-size:8px; font-weight:700; letter-spacing:1.5px; text-shadow:0 2px 5px #000; }
-.danger-indicator>div { height:3px; margin-top:9px; background:#19283580; border-radius:4px; overflow:hidden; }
-.danger-indicator i { height:100%; display:block; width:100%; transform-origin:left; background:#b38b6f; }
-body[data-safety=safe] .danger-indicator { color:#90b8ad; }
-body[data-safety=alert] .danger-indicator { color:#ceae80; }
-body[data-safety=chase] .danger-indicator,body[data-safety=windup] .danger-indicator { color:#e0a48b; }
-body[data-safety=chase] .danger-indicator i,body[data-safety=windup] .danger-indicator i { background:#c47b64; }
-body[data-safety=windup] .danger-indicator>span { border-bottom:1px solid #bd7b61; padding-bottom:3px; }
-body[data-mode=caught] .pause-card { border-color:#926554; }
-.hit-overlay { position:absolute; inset:0; pointer-events:none; z-index:4; opacity:0; background:radial-gradient(ellipse at center,transparent 35%,#993e346b); transition:opacity .25s; }
-.hit-overlay.active { opacity:1; }
-@media(max-width:1200px) { .health-status { top:111px;left:23px; } .quest { top:143px; } .danger-indicator { top:92px; } }
-@media(max-width:780px) { .health-status { top:87px;left:16px; } .quest { top:119px; } .health-status i { width:23px; } .danger-indicator { top:79px; left:50%; min-width:150px; } .danger-indicator>span { font-size:6px;letter-spacing:1px; } .toast { top:198px; } }
-@media(max-width:480px) { .health-status { top:112px; } .quest { top:141px;max-width:245px; } .danger-indicator { left:16px;transform:none;top:210px;min-width:170px;text-align:left; } .danger-indicator>span { font-size:6px; } .danger-indicator>div { margin-top:7px; } .toast { top:251px; } .health-status>span { font-size:6px; } }
-@media(prefers-reduced-motion:reduce) { .hit-overlay { transition:none; background:none; border:3px solid #b77d63; } }
