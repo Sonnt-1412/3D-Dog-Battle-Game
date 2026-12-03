@@ -25,6 +25,7 @@ export function movementIntent(input, cameraYaw) {
 
 export function blocked(x, z, radius, colliders) {
   return colliders.some(item => {
+    if (item.intersectsCircle) return item.intersectsCircle(x, z, radius);
     if (item.type === 'circle') return Math.hypot(x - item.x, z - item.z) < radius + item.radius;
     const nearestX = Math.max(item.x - item.width / 2, Math.min(x, item.x + item.width / 2));
     const nearestZ = Math.max(item.z - item.depth / 2, Math.min(z, item.z + item.depth / 2));
@@ -32,14 +33,14 @@ export function blocked(x, z, radius, colliders) {
   });
 }
 
-export function moveWithCollisions(position, delta, colliders, radius = 0.32) {
+export function moveWithCollisions(position, delta, colliders, radius = 0.32, limit = WORLD_LIMIT) {
   let { x, z } = position;
   // Substeps prevent sprinting or a slow frame from tunnelling through a tree.
   const steps = Math.max(1, Math.ceil(Math.hypot(delta.x, delta.z) / (radius * 0.5)));
   for (let step = 0; step < steps; step++) {
-    const nextX = Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, x + delta.x / steps));
+    const nextX = Math.max(-limit, Math.min(limit, x + delta.x / steps));
     if (!blocked(nextX, z, radius, colliders)) x = nextX;
-    const nextZ = Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, z + delta.z / steps));
+    const nextZ = Math.max(-limit, Math.min(limit, z + delta.z / steps));
     if (!blocked(x, nextZ, radius, colliders)) z = nextZ;
   }
   return { x, z };

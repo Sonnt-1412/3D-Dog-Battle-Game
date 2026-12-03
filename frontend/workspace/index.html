@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Workspace local để xem, đối chiếu và tải đạo cụ 3D của Pawtown.">
+  <title>Pawtown Asset Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/addons/"}}</script>
+  <script type="module" src="/studio.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><strong>Pawtown</strong><span>Asset Studio</span></div></div>
+    <div class="local-status"><i></i> Workspace local</div>
+  </header>
+  <main class="workspace">
+    <aside class="library" aria-label="Thư viện asset">
+      <div class="library-title"><h1>Thư viện</h1><span id="total" class="count"></span></div>
+      <label class="search"><span aria-hidden="true"></span><input id="search" type="search" placeholder="Tìm asset..." aria-label="Tìm asset"></label>
+      <nav id="categories" class="filters" aria-label="Nhóm asset"></nav>
+      <ul id="assets" class="asset-list" aria-label="Danh sách asset"></ul>
+    </aside>
+    <section class="center" aria-label="Xem mô hình">
+      <div class="heading">
+        <div class="breadcrumbs">Đạo cụ 3D <span>/</span> <span id="section"></span></div>
+        <div class="title-line"><h2 id="asset-title">Đang tải asset…</h2><span id="asset-id" class="asset-id"></span></div>
+        <p id="asset-note"></p>
+      </div>
+      <div class="viewport" id="viewport">
+        <div class="tools" aria-label="Công cụ xem 3D">
+          <button id="solid" type="button" aria-pressed="true">Vật liệu</button>
+          <button id="wire" type="button" aria-pressed="false">Lưới</button>
+        </div>
+        <button id="reset" class="reset" type="button">Đặt lại góc</button>
+        <canvas id="model" aria-label="Mô hình 3D. Kéo để xoay và cuộn để phóng to." tabindex="0"></canvas>
+        <p id="status" role="status"></p>
+        <div class="viewport-hint">Kéo để xoay <i></i> Cuộn để thu phóng</div>
+      </div>
+      <div class="metadata">
+        <div><span>Kích thước R × C × S</span><strong id="dimensions"></strong></div>
+        <div><span>Tam giác</span><strong id="triangles"></strong></div>
+        <div><span>Dung lượng</span><strong id="filesize"></strong></div>
+      </div>
+    </section>
+    <aside class="details" aria-label="Chi tiết asset">
+      <section>
+        <h2>Ảnh tham chiếu</h2>
+        <figure>
+          <a id="photo-link" target="_blank" rel="noreferrer" aria-label="Mở ảnh tham chiếu gốc">
+            <img id="reference-image" alt="">
+          </a>
+          <figcaption id="credit"></figcaption>
+        </figure>
+        <p id="reference-note" class="reference-note"></p>
+      </section>
+      <section class="specs">
+        <h2>Thông tin asset</h2>
+        <dl><div><dt>Vật liệu</dt><dd id="material"></dd></div><div><dt>Định dạng</dt><dd>GLB</dd></div><div><dt>Đơn vị gốc</dt><dd>Mét</dd></div></dl>
+        <a class="download" id="download" download>Tải GLB</a>
+      </section>
+    </aside>
+  </main>
+  <footer><span>Pawtown Asset Studio</span><span>Mô hình 3D dựng từ ảnh tham chiếu</span></footer>
+</body>
+</html>

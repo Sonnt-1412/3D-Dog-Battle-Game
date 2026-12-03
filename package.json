@@ -12,11 +12,14 @@
     "preview": "node backend/server.mjs",
     "start": "node backend/server.mjs",
     "test": "node --test frontend/tests/*.test.mjs backend/tests/*.test.mjs",
-    "models:prepare": "node frontend/scripts/prepare-web-models.mjs"
+    "models:prepare": "node frontend/scripts/prepare-web-models.mjs",
+    "workspace": "npm run workspace:build && node frontend/scripts/serve-workspace.mjs",
+    "workspace:build": "node frontend/scripts/build-workspace.mjs"
   },
   "dependencies": {
     "meshoptimizer": "1.3.0",
-    "three": "0.183.2"
+    "three": "0.183.2",
+    "three-mesh-bvh": "^0.9.13"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",

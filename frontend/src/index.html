@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#121b25">
   <meta name="description" content="Sống sót trong đêm: tìm thức ăn, tránh người gác và đưa bạn chó trở về nơi trú.">
-  <title>Pawtown — Chợ Sài Gòn</title>
+  <title>Pawtown — Threejs-Punk</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
-  <script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/addons/"}}</script>
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/addons/","three-mesh-bvh":"/vendor/three-mesh-bvh.mjs"}}</script>
   <script type="module" src="/main.mjs"></script>
 </head>
 <body data-mode="choose">
-  <canvas id="world" tabindex="0" aria-label="Chợ Sài Gòn trong Pawtown. Dùng WASD để di chuyển, Shift để chạy, Space để nhảy, E để chào hỏi."></canvas>
+  <canvas id="world" tabindex="0" aria-label="Hẻm neon trong Pawtown. Dùng WASD để di chuyển, Shift để chạy, Space để nhảy, E để tương tác."></canvas>
   <div class="vignette" aria-hidden="true"></div>
 
   <section id="choose-title" class="choose-title" aria-label="Pawtown">
-    <div class="overline"><span class="sun-dot"></span> CHỢ SÀI GÒN SAU NỬA ĐÊM</div>
+    <div class="overline"><span class="sun-dot"></span> THREEJS-PUNK · HẺM NEON</div>
     <h1>pawtown<span class="paw-logo">✦</span></h1>
     <p>Không phải ai cũng muốn bạn ở đây.<br>Tìm thức ăn. Giữ khoảng cách. Trở về nơi trú.</p>
     <span class="world-note">Mưa đêm · Tuần tra NPC · Sinh tồn</span>
@@ -29,7 +29,7 @@
     </div>
     <div id="roster" class="roster" aria-label="Chọn một trong 10 loại chó"></div>
     <div class="picker-bottom">
-      <div class="selected-copy"><div class="selected-title"><strong id="selected-name">Phú Quốc</strong><span id="selected-tag"></span></div><p id="selected-description">Đang chuẩn bị Chợ Sài Gòn…</p></div>
+      <div class="selected-copy"><div class="selected-title"><strong id="selected-name">Phú Quốc</strong><span id="selected-tag"></span></div><p id="selected-description">Đang tải hẻm neon…</p></div>
       <button id="start" class="start-button" disabled><span id="start-label">Đang chuẩn bị…</span><span aria-hidden="true">↗</span></button>
     </div>
     <p id="model-error" class="model-error" role="alert" hidden></p>
@@ -39,10 +39,10 @@
     <div class="player-card"><div id="player-portrait" class="player-portrait"></div><div><span class="tiny-label">BẠN ĐANG LÀ</span><strong id="player-name">Phú Quốc</strong><span class="player-level">Một mình trong đêm</span></div></div>
     <div id="health-status" class="health-status" role="img" aria-label="Thể lực 3 trên 3"><span>THỂ LỰC</span><i></i><i></i><i></i></div>
     <div id="danger-indicator" class="danger-indicator" role="status"><span id="danger-label">DƯỚI MÁI HIÊN</span><div><i id="awareness-fill"></i></div></div>
-    <div class="location"><span class="location-icon">⌂</span><div><span class="tiny-label">PAWTOWN</span><strong>Chợ Sài Gòn</strong></div><span class="weather">☾</span></div>
+    <div class="location"><span class="location-icon">⌂</span><div><span class="tiny-label">THREEJS-PUNK</span><strong>Hẻm neon</strong></div><span class="weather">☾</span></div>
     <button id="pause" class="pause-button" aria-label="Tạm dừng game">Ⅱ</button>
     <div class="quest"><span class="quest-star">✦</span><div><span class="tiny-label">MANG THỨC ĂN VỀ NƠI TRÚ</span><strong id="quest-title">Tìm 3 phần thức ăn</strong><p id="quest-hint">Tránh người gác. Trở về vùng đèn xanh.</p></div><span id="quest-count">0/3</span></div>
-    <div class="map-panel"><canvas id="minimap" width="260" height="260" aria-label="Bản đồ Chợ Sài Gòn"></canvas><span>BẢN ĐỒ CHỢ</span></div>
+    <div class="map-panel"><canvas id="minimap" width="260" height="260" aria-label="Bản đồ hẻm neon"></canvas><span>BẢN ĐỒ KHU PHỐ</span></div>
     <div class="treat-counter"><span aria-hidden="true">✦</span><strong id="treat-count">0</strong><span>thức ăn</span></div>
     <div class="stamina"><span>NĂNG LƯỢNG</span><div id="stamina-track" role="progressbar" aria-label="Năng lượng chạy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="stamina-fill"></i></div><small><kbd>Shift</kbd> Giữ để chạy</small></div>
     <div class="keyboard-hints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Di chuyển</span><span>Kéo chuột để nhìn quanh</span><span><kbd>Esc</kbd> Tạm dừng</span></div>

@@ -8,18 +8,31 @@ import { createThreat, refugeAt, segmentHitsSphere } from './threats.mjs';
 import { createRain } from './weather.mjs';
 
 export class Pawtown {
-  constructor(canvas, market, callbacks = {}) {
+  static async create(canvas, callbacks) {
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    const scene = new THREE.Scene();
+    let world;
+    try {
+      world = await createWorld(scene, renderer);
+    } catch (cause) {
+      renderer.dispose();
+      throw new Error('Không tải được bản đồ Threejs-Punk. Kiểm tra kết nối và thử lại nhé.', { cause });
+    }
+    return new Pawtown(canvas, renderer, scene, world, callbacks);
+  }
+
+  constructor(canvas, renderer, scene, world, callbacks = {}) {
     this.callbacks = callbacks;
     this.canvas = canvas;
     this.mode = 'choose'; this.elapsed = 0; this.lastTime = null;
-    this.scene = new THREE.Scene();
-    this.world = createWorld(this.scene, market.model, market.layout);
+    this.scene = scene;
+    this.world = world;
     const { x, z } = this.world.spawn;
     this.position = new THREE.Vector3(x, 0, z);
-    this.velocity = { x: 0, z: 0 }; this.heading = 0; this.verticalSpeed = 0;
+    this.velocity = { x: 0, z: 0 }; this.heading = world.cameraYaw; this.verticalSpeed = 0;
     this.keys = new Set(); this.stick = { x: 0, z: 0 }; this.touchSprint = false;
     this.stamina = 1; this.exhausted = false; this.friends = new Set(); this.treats = 0;
-    this.cameraYaw = 0; this.cameraPitch = 0.35; this.cameraDistance = 7;
+    this.cameraYaw = world.cameraYaw; this.cameraPitch = 0.2; this.cameraDistance = 7;
     this.gestureUntil = 0; this.talkUntil = 0; this.selectionToken = 0;
     this.assets = new DogAssets(); this.ambient = [];
     this.health = 3; this.invulnerableUntil = 0; this.staggerUntil = 0; this.noiseUntil = 0;
@@ -30,18 +43,16 @@ export class Pawtown {
     this.lastHUDTime = -Infinity;
     this.lastRest = -Infinity;
     this._cameraTarget = new THREE.Vector3(); this._cameraDesired = new THREE.Vector3();
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    this.renderer = renderer;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
-    this.scene.background = new THREE.Color('#111b27');
-    this.scene.fog = new THREE.Fog('#182430', 18, 76);
-    this.camera = new THREE.PerspectiveCamera(50, 1, 0.08, 180);
-    this.camera.position.set(x + 1.7, 2, z + 3.5);
-    this.scene.add(new THREE.HemisphereLight('#9db7d2', '#1d252d', 0.95));
+    this.camera = new THREE.PerspectiveCamera(55, 1, 0.08, 300);
+    this.camera.position.set(x + 3.5 * Math.sin(this.cameraYaw), 1.55, z + 3.5 * Math.cos(this.cameraYaw));
+    this.scene.add(new THREE.HemisphereLight('#c5cfff', '#423751', 1.05));
     this.sun = new THREE.DirectionalLight('#abc7e1', 1.35);
     this.sun.position.set(-16, 25, 12); this.sun.castShadow = true;
     const shadowSize = matchMedia('(pointer: coarse)').matches ? 1024 : 2048;
@@ -53,10 +64,8 @@ export class Pawtown {
     this.residentSystem = createResidents(this.scene, this.world);
     this.hostiles = this.residentSystem.residents.filter(resident => resident.hostile);
     this.residentBodies = this.residentSystem.residents.map(resident => ({ type: 'circle', x: resident.x, z: resident.z, radius: 0.24 }));
-    this.collisionBodies = [...this.world.movementColliders, ...this.residentBodies];
+    this.collisionBodies = [...this.world.colliders, ...this.residentBodies];
     this.rain = createRain(this.scene, matchMedia('(pointer: coarse)').matches ? 260 : 420);
-    const moon = new THREE.Mesh(new THREE.SphereGeometry(1.1, 12, 10), new THREE.MeshBasicMaterial({ color: '#a1b7c8', fog: false }));
-    moon.position.set(-33, 39, -55); this.scene.add(moon);
     const projectileMaterial = new THREE.MeshStandardMaterial({ color: '#8a939a', roughness: 1 });
     const projectileGeometry = new THREE.IcosahedronGeometry(0.1, 0);
     this.projectiles = Array.from({ length: 8 }, () => {
@@ -65,6 +74,7 @@ export class Pawtown {
     });
     this.player = new THREE.Group(); this.scene.add(this.player);
     this.player.position.copy(this.position);
+    this.player.rotation.y = this.heading;
     this.createTreats(); this.bindInput();
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(canvas);
@@ -113,7 +123,7 @@ export class Pawtown {
         actor.height *= 0.8; actor.animation.height *= 0.8;
         actor.root.traverse(node => { if (node.isMesh) node.castShadow = false; });
         this.scene.add(actor.root); actor.play('Walk');
-        const center = this.world.point(index ? [10.2, 18] : [42, 20]);
+        const center = this.world.ambientSpawns[index];
         actor.root.position.set(center.x, 0, center.z);
         this.ambient.push({ actor, index, ...center, center, heading: 0, fearUntil: 0 });
       } catch (error) { console.warn('Ambient dog unavailable', error); }
@@ -141,7 +151,8 @@ export class Pawtown {
     this.invulnerableUntil = this.elapsed + 1.5; this.staggerUntil = 0;
     this.knockback.x = 0; this.knockback.z = 0; this.movementSpeed = 0;
     this.position.set(this.world.spawn.x, 0, this.world.spawn.z); this.previousPosition.copy(this.position); this.renderPosition.copy(this.position);
-    this.verticalSpeed = 0; this.heading = 0; this.previousHeading = 0;
+    this.verticalSpeed = 0; this.heading = this.world.cameraYaw; this.previousHeading = this.heading;
+    this.cameraYaw = this.world.cameraYaw; this.cameraPitch = 0.2;
     for (const pickup of this.pickups) { pickup.collected = false; pickup.root.visible = true; }
     for (const projectile of this.projectiles) { projectile.active = false; projectile.mesh.visible = false; }
     for (const resident of this.residentSystem.residents) {
@@ -303,7 +314,7 @@ export class Pawtown {
     }
     const next = moveWithCollisions(this.position, {
       x: x.distance + this.knockback.x * dt, z: z.distance + this.knockback.z * dt,
-    }, this.collisionBodies);
+    }, this.collisionBodies, 0.32, Infinity);
     this.knockback.x *= Math.exp(-7 * dt); this.knockback.z *= Math.exp(-7 * dt);
     const actualSpeed = Math.hypot(next.x - this.position.x, next.z - this.position.z) / Math.max(dt, 0.001);
     this.position.x = next.x; this.position.z = next.z;
@@ -330,27 +341,20 @@ export class Pawtown {
     if (this.mode === 'choose') {
       const height = this.actor?.height || 0.72;
       const framing = Math.sqrt(height / 0.72);
-      desired.set(this.position.x + 1.7 * framing, 0.95 + height * 0.7, this.position.z + 3.5 * framing);
-      target.set(this.position.x - 0.1, height * 0.48, this.position.z - 0.2);
+      desired.set(this.position.x + 3.6 * framing * Math.sin(this.cameraYaw), 0.88 + height * 0.65,
+        this.position.z + 3.6 * framing * Math.cos(this.cameraYaw));
+      target.set(this.position.x, height * 0.54, this.position.z);
     } else {
       desired.set(this.renderPosition.x + Math.sin(this.cameraYaw) * this.cameraDistance,
         1.05 + this.cameraDistance * Math.sin(this.cameraPitch),
         this.renderPosition.z + Math.cos(this.cameraYaw) * this.cameraDistance);
       target.set(this.renderPosition.x, 0.75 + (this.actor?.height || 0.7) * 0.3, this.renderPosition.z);
-      const dx = desired.x - target.x, dz = desired.z - target.z;
-      const distance = Math.hypot(dx, dz);
-      for (let step = 0.8; step < distance; step += 0.25) {
-        const t = step / distance;
-        if (blocked(target.x + dx * t, target.z + dz * t, 0.15, this.world.colliders)) {
-          const fraction = Math.max(0.17, (step - 0.3) / distance);
-          desired.x = target.x + dx * fraction; desired.z = target.z + dz * fraction;
-          desired.y = target.y + (desired.y - target.y) * Math.max(0.5, fraction); break;
-        }
-      }
     }
-    this.camera.position.lerp(desired, damping(6, dt));
+    desired.lerpVectors(this.camera.position, desired, damping(6, dt));
+    this.world.clearCamera(target, desired);
+    this.camera.position.copy(desired);
     this.camera.lookAt(target);
-    const desiredFov = this.sprinting && this.mode === 'playing' ? 54 : 50;
+    const desiredFov = this.sprinting && this.mode === 'playing' ? 58 : 55;
     this.camera.fov += (desiredFov - this.camera.fov) * damping(5, dt); this.camera.updateProjectionMatrix();
     this.sun.position.set(this.position.x - 16, 25, this.position.z + 12);
     this.sun.target.position.set(this.position.x, 0, this.position.z);
@@ -413,7 +417,7 @@ export class Pawtown {
         const dx = targetX - dog.x, dz = targetZ - dog.z, distance = Math.hypot(dx, dz);
         const speed = fleeing ? 2.7 : Math.min(0.85, distance * 2);
         const next = moveWithCollisions(dog, { x: dx / Math.max(0.01, distance) * speed * dt,
-          z: dz / Math.max(0.01, distance) * speed * dt }, this.world.movementColliders, 0.22);
+          z: dz / Math.max(0.01, distance) * speed * dt }, this.world.colliders, 0.22, Infinity);
         const actualSpeed = Math.hypot(next.x - dog.x, next.z - dog.z) / Math.max(dt, 0.001);
         if (actualSpeed > 0.02) dog.heading = turnTo(dog.heading, Math.atan2(next.x - dog.x, next.z - dog.z), 8, dt);
         dog.x = next.x; dog.z = next.z;
@@ -442,6 +446,7 @@ export class Pawtown {
       health: this.health, alert, danger: !refuge && threatening.length > 0, windup: winding,
       safe: Boolean(refuge), refuge: refuge?.name || '', water: this.nearWater(), escapes: this.escapes, completed: this.completed,
       activeProjectiles: this.projectiles.filter(item => item.active).length,
+      supplies: this.pickups.filter(item => !item.collected).map(({ x, z }) => ({ x, z })),
       weights: this.actor?.animation.weights || [1, 0, 0, 0],
       clip: this.actor?.clip(), ready: Boolean(this.actor), near: near?.name || '',
       talking: this.talkUntil > this.elapsed, elapsed: this.elapsed,

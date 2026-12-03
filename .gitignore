@@ -13,6 +13,8 @@ frontend/desktop/assets/_fur_atlas_*.png
 !.env.example
 node_modules/
 dist/
+dist-workspace/
+*.blend1
 .vercel/
 .npm-cache/
 # Downloaded third-party map references stay local. Catalog and source notices are tracked.

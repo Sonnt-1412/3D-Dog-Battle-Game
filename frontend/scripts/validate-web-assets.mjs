@@ -1,7 +1,8 @@
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PLAYABLE_IDS } from '../src/roster.mjs';
+import { conferenceRoot, validateConferenceAssets } from './conference-assets.mjs';
 
 const publicRoot = process.argv[2] ? resolve(process.argv[2])
   : fileURLToPath(new URL('../public/', import.meta.url));
@@ -30,7 +31,6 @@ for (const dog of catalog.dogs) {
   total += info.size;
 }
 console.log(`Web assets: ${ids.size} models, ${(total / 1e6).toFixed(1)} MB; all files present.`);
-const market = await stat(resolve(publicRoot, 'maps/cho-sai-gon.glb'));
-if (!market.size) throw new Error('The Chợ Sài Gòn model is empty');
-const layout = JSON.parse(await readFile(resolve(publicRoot, 'maps/cho-sai-gon.json'), 'utf8'));
-if (!layout.street_buildings_m?.length || !layout.instances?.length) throw new Error('The full Chợ Sài Gòn layout is missing');
+await validateConferenceAssets(process.argv[2]
+  ? pathToFileURL(resolve(publicRoot, 'conference') + sep)
+  : conferenceRoot);

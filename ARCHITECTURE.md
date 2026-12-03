@@ -3,7 +3,8 @@
 ## Repository layout
 
 The browser entry point is `frontend/src/main.mjs`. The build combines
-`frontend/src/`, `frontend/public/`, and `database/catalog.json` into `dist/`.
+`frontend/src/`, game assets, the local Threejs-Punk map, and
+`database/catalog.json` into `dist/`.
 The Node HTTP server in `backend/server.mjs` serves that directory. Vercel
 serves the same build directly. Both expose the playable roster at `/catalog.json`.
 
@@ -13,7 +14,7 @@ paths resolve relative to the desktop directory.
 
 ## Simulation and rendering
 
-The Three.js viewport shows Chợ Sài Gòn on a rainy night. The ten-dog selection
+The Three.js viewport shows the rainy Threejs-Punk alley. The ten-dog selection
 menu hands control to the selected animated model. `choose`, `playing`, `paused`
 and `caught` explicitly control input, simulation and overlays. NPCs are local;
 there are no fabricated online players or database requirements.
@@ -67,15 +68,15 @@ refuge, with a short rest cooldown. Attacks are non-graphic.
 
 ## Atmosphere and assets
 
-`world.mjs` lights the exported Chợ Sài Gòn nhà lồng scene. The web export updates
-the design layout with the authored stall transforms, outer streets, and quest
-markers from Blender. The runtime uses that data for collisions and the minimap.
-The market gate is the player spawn and serves as a refuge alongside the rest area
-behind the market. A moon directional light follows the player. Mobile uses a
-smaller shadow map. `weather.mjs` generates a small rain line buffer.
+`world.mjs` loads and lights the city, boundary mesh, and car from the local
+`threejs-conference/` checkout. The alley entrance is the player spawn and
+one of two refuges. The street grid samples the original geometry at gameplay
+heights for movement, sight, and the minimap. The orbit camera tests the city
+and car meshes directly. A directional light follows the player. Mobile uses
+a smaller shadow map. `weather.mjs` generates a small rain line buffer.
 
 `roster.mjs` and the asset validator enforce exactly ten playable IDs. Existing
-Meshopt GLBs, local Three.js and the decoder produce an approximately 67 MB build.
+Dog meshes use Meshopt. The conference map uses Draco and KTX2, decoded locally.
 `assets.mjs` clones skin hierarchies, protects resources used by current/ambient
 dogs and evicts unused entries beyond a three-model cache. Selection tokens
 prevent late previous loads from replacing a newer choice.

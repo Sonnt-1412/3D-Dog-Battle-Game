@@ -2,9 +2,11 @@ FROM node:24-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
-COPY frontend/scripts/build-web.mjs frontend/scripts/validate-web-assets.mjs ./frontend/scripts/
+COPY frontend/scripts/build-web.mjs frontend/scripts/validate-web-assets.mjs frontend/scripts/conference-assets.mjs ./frontend/scripts/
 COPY frontend/src ./frontend/src
 COPY frontend/public ./frontend/public
+COPY threejs-conference/LICENSE ./threejs-conference/
+COPY threejs-conference/public ./threejs-conference/public
 COPY database/catalog.json ./database/catalog.json
 RUN npm run build
 

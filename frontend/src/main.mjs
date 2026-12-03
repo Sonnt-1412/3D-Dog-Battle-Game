@@ -1,5 +1,3 @@
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from '/vendor/meshopt_decoder.mjs';
 import { Pawtown } from './game/engine.mjs';
 import { ROSTER, initialDog, portrait, recall, remember } from './roster.mjs';
 
@@ -19,7 +17,7 @@ function modeChanged(mode) {
   $('joystick').classList.remove('active'); $('stick-knob').style.transform = '';
   $('pause-title').textContent = mode === 'caught' ? 'Bạn bị dồn vào góc' : 'Ẩn trong bóng tối';
   $('pause-description').textContent = mode === 'caught'
-    ? 'Thử lại từ cổng chợ. Né vòng đỏ trước khi họ ném và giữ đủ sức để chạy.'
+    ? 'Thử lại từ đầu hẻm. Né vòng đỏ trước khi họ ném và giữ đủ sức để chạy.'
     : 'Quan sát hướng tuần tra trước khi bước tiếp.';
   $('resume').innerHTML = (mode === 'caught' ? 'Về nơi trú' : 'Tiếp tục') + '<span>↗</span>';
   if (['paused', 'caught'].includes(mode)) $('resume').focus();
@@ -39,23 +37,32 @@ function chooseDog(dog) {
   game.select(dog);
 }
 
+let streetLayer;
 function drawMap(state, world) {
   const canvas = $('minimap'), context = canvas.getContext('2d');
-  const { street } = world;
-  const size = canvas.width, center = size / 2, scale = size / (Math.hypot(street.width, street.depth) + 2);
-  const x = value => center + (value - street.x) * scale, z = value => center + (value - street.z) * scale;
+  const { columns, rows, walls, west, north, tile } = world.navigation;
+  if (!streetLayer) {
+    streetLayer = document.createElement('canvas');
+    streetLayer.width = columns;
+    streetLayer.height = rows;
+    const layer = streetLayer.getContext('2d');
+    const pixels = layer.createImageData(columns, rows);
+    for (let index = 0; index < walls.length; index++) {
+      const color = walls[index] ? [118, 103, 151, 255] : [39, 33, 58, 255];
+      pixels.data.set(color, index * 4);
+    }
+    layer.putImageData(pixels, 0, 0);
+  }
+  const size = canvas.width, center = size / 2, scale = size / 62;
+  const x = value => center + (value - state.x) * scale, z = value => center + (value - state.z) * scale;
   context.clearRect(0, 0, size, size);
   context.save(); context.beginPath(); context.arc(center, center, center - 4, 0, Math.PI * 2); context.clip();
-  context.fillStyle = '#202c35'; context.fillRect(0, 0, size, size);
-  const area = item => context.fillRect(x(item.x - item.width / 2), z(item.z - item.depth / 2),
-    item.width * scale, item.depth * scale);
-  const colors = { NC: '#705d4f', DP: '#363d43', HE: '#424c54', TR: '#445b52', SC: '#59636b' };
-  for (const floor of world.floors) {
-    context.fillStyle = colors[floor.zone] || '#50585d';
-    area(floor);
+  context.fillStyle = '#161222'; context.fillRect(0, 0, size, size);
+  context.drawImage(streetLayer, x(west), z(north), columns * tile * scale, rows * tile * scale);
+  for (const supply of state.supplies) {
+    context.fillStyle = '#f0c578';
+    context.beginPath(); context.arc(x(supply.x), z(supply.z), 3.2, 0, Math.PI * 2); context.fill();
   }
-  context.fillStyle = '#333e47';
-  for (const house of world.buildingFootprints) area(house);
   for (const resident of state.residents) {
     if (resident.hostile && resident.awareness > 0.15) {
       context.fillStyle = resident.state === 'windup' ? '#d37b5550' : '#ba6b5530';
@@ -68,7 +75,13 @@ function drawMap(state, world) {
   }
   for (const refuge of world.refuges) {
     context.strokeStyle = '#86b4ae'; context.lineWidth = 2;
-    context.beginPath(); context.arc(x(refuge.x), z(refuge.z), refuge.radius * scale, 0, Math.PI * 2); context.stroke();
+    const dx = x(refuge.x) - center, dz = z(refuge.z) - center;
+    const distance = Math.hypot(dx, dz);
+    const edge = center - 16;
+    const fit = Math.min(1, edge / Math.max(1, distance));
+    context.beginPath();
+    context.arc(center + dx * fit, center + dz * fit, fit < 1 ? 3.5 : refuge.radius * scale, 0, Math.PI * 2);
+    context.stroke();
   }
   context.translate(x(state.x), z(state.z)); context.rotate(Math.PI - state.heading);
   context.fillStyle = '#cbd9dc'; context.strokeStyle = '#62828c'; context.lineWidth = 2;
@@ -144,24 +157,15 @@ $('touch-sprint').addEventListener('pointerdown', event => {
 for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) $('touch-sprint').addEventListener(type, () => { if (game) game.touchSprint = false; });
 
 try {
-  const readJSON = async (url, message) => {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(message);
-    return response.json();
-  };
-  const mapError = 'Không tải được bản đồ Chợ Sài Gòn. Kiểm tra kết nối và thử lại nhé.';
-  const [catalog, layout, model] = await Promise.all([
-    readJSON('/catalog.json', 'Không tải được danh sách nhân vật. Kiểm tra kết nối và thử lại nhé.'),
-    readJSON('/maps/cho-sai-gon.json', mapError),
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/maps/cho-sai-gon.glb')
-      .catch(cause => { throw new Error(mapError, { cause }); }),
-  ]);
+  const response = await fetch('/catalog.json');
+  if (!response.ok) throw new Error('Không tải được danh sách nhân vật. Kiểm tra kết nối và thử lại nhé.');
+  const catalog = await response.json();
   dogs = ROSTER.map(character => {
     const asset = catalog.dogs.find(dog => dog.id === character.id);
     if (!asset) throw new Error(`Thiếu nhân vật ${character.name}.`);
     return { ...asset, ...character };
   });
-  game = new Pawtown($('world'), { layout, model: model.scene }, {
+  game = await Pawtown.create($('world'), {
     mode: modeChanged, frame: renderHUD, toast,
     damage() {
       clearTimeout(hurtTimer); $('hit-overlay').classList.add('active');

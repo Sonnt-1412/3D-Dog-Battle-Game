@@ -1,6 +1,22 @@
 # Pawtown — Sau nửa đêm
 
-Game sinh tồn 3D trên trình duyệt với **10 chó chơi được**. Khám phá Chợ Sài Gòn
+## Workspace asset 3D
+
+`npm run workspace` dựng GLB và mở [Asset Studio](http://localhost:4173/). Thư viện
+local cho phép lọc đạo cụ, xem vật liệu hoặc lưới, đối chiếu ảnh gốc và tải từng
+GLB theo đơn vị mét. `npm run workspace:build` tạo bản tĩnh trong `dist-workspace/`.
+
+Danh mục và nguồn ảnh nằm trong `frontend/workspace/catalog.mjs`. Mô hình được
+dựng bằng mã trong `frontend/workspace/lib/models.mjs`. Khi thêm mẫu, khai báo cùng
+ID ở hai tệp và gắn ảnh tham chiếu có nguồn. Bản build workspace chỉ chứa thư viện
+asset, độc lập với lệnh build game bên dưới.
+
+Texture và ánh sáng CC0 của workspace gồm [Fine Grained Wood](https://polyhaven.com/a/fine_grained_wood),
+[Hessian 380](https://polyhaven.com/a/hessian_380), [Tatami Mat](https://polyhaven.com/a/tatami_mat),
+[Studio Small 08](https://polyhaven.com/a/studio_small_08), [Plastic 013 B](https://ambientcg.com/view?id=Plastic013B)
+và [Metal 060 B](https://ambientcg.com/view?id=Metal060B). Bản GLB nhúng các texture PBR.
+
+Game sinh tồn 3D trên trình duyệt với **10 chó chơi được**. Khám phá hẻm neon Threejs-Punk
 trong mưa đêm, tìm thức ăn và trở về nơi trú. Trong 8 cư dân NPC có **3 người gác**:
 họ chú ý khi bạn đến gần hoặc gây tiếng động, truy đuổi và có thể ném đá hoặc
 xô bạn. Những cư dân còn lại có thể chỉ đường và đưa lời khuyên.
@@ -58,6 +74,9 @@ filesystem chỉ đọc. Trên Mac dùng Colima, chạy `colima start` nếu Doc
 
 Node.js 24 LTS hoặc Node.js 22.12+:
 
+Lệnh build đọc map từ checkout `threejs-conference/` ở thư mục gốc. Cần có
+thư mục này trong máy local và trong môi trường build Docker hoặc Vercel.
+
 ```sh
 npm ci
 npm test
@@ -79,7 +98,10 @@ Import repository GitHub, dùng Root Directory mặc định và framework **Oth
 `vercel.json` cung cấp cấu hình build và cache. Vercel phục vụ game tĩnh từ `dist/`;
 Docker đóng gói cùng game đó để chạy local hoặc tự host. Không cần biến môi trường.
 
-Game dùng bản dựng `cho-sai-gon-nha-long.blend`, gồm các sạp trong nhà lồng và phố bao quanh. Sau khi sửa Blender, chạy `node frontend/scripts/prepare-market.mjs` để xuất lại GLB và JSON bố trí với Blender trên `PATH`, hoặc truyền đường dẫn đến Blender làm đối số. Vercel dùng hai tệp đã commit trong `frontend/public/maps/`.
+Map sử dụng mô hình thành phố, xe, lưới giới hạn đi bộ và vật liệu mặt đường
+của Threejs-Punk (Anderson Mancini và Sunag). Bản build chép những tệp được dùng
+từ `threejs-conference/public/` vào `dist/conference/`. Xem mục **License and assets**
+trong `threejs-conference/README.md` để kiểm tra quyền sử dụng từng asset khi phân phối.
 
 ## Cấu trúc thư mục
 
@@ -99,7 +121,7 @@ Chạy các lệnh npm, Docker và Vercel từ thư mục gốc. Khi build, ch�
 ## Model và dữ liệu cũ
 
 10 model web sử dụng Meshopt, hoạt ảnh đã tối ưu và texture WebP 1024px; tổng
-khoảng **34 MB**, cả bản build khoảng **35 MB**. Game tải chó đang chọn và hai
+khoảng **34 MB**. Game tải chó đang chọn và hai
 chó đi dạo, thay vì tải cả bộ sưu tập. Gait được blend theo tốc độ và chiều cao,
 cùng pha bước chân; các clip không dùng được tắt để giảm việc cập nhật skeleton.
 Mô phỏng chạy ở 60 Hz, còn render và animation theo nhịp màn hình. HUD cập nhật

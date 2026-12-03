@@ -5,5 +5,13 @@
 !database/catalog.json
 !frontend/scripts/build-web.mjs
 !frontend/scripts/validate-web-assets.mjs
+!frontend/scripts/conference-assets.mjs
 !frontend/src/**
 !frontend/public/**
+frontend/public/maps/
+!threejs-conference/LICENSE
+!threejs-conference/public/models/cyberpunk_compressed.glb
+!threejs-conference/public/models/colider.glb
+!threejs-conference/public/models/quadra.glb
+!threejs-conference/public/textures/wet-puddles-*.jpg
+!threejs-conference/public/hdri/sunflowers_puresky_1k.hdr

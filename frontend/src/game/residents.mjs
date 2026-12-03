@@ -4,17 +4,17 @@ import { damping, moveWithCollisions, turnTo } from './physics.mjs';
 import { createThreat, lineOfSight, stepThreat } from './threats.mjs';
 
 const RESIDENTS = [
-  { name: 'Mai', color: '#c48972', hair: '#524438', path: [[20, 12.6], [23, 12.6], [23, 6], [20, 6]], greeting: 'Ở dưới mái hiên có ánh đèn, họ sẽ không đuổi theo. Nhớ quay về trước khi kiệt sức.', skin: '#dfb794' },
-  { name: 'An', hostile: true, color: '#789d9c', hair: '#443d35', path: [[26, 15], [26, 22], [26, 29], [26, 33]], greeting: 'Ôi, một người bạn bốn chân mới! Rất vui được gặp cậu.', skin: '#cfa480' },
-  { name: 'Bảo', color: '#a3a677', hair: '#725742', path: [[10.2, 15], [10.2, 21], [10.2, 28], [10.2, 34]], greeting: 'Tôi nghe tiếng chân trong nhà lồng. Đi vòng xa một chút sẽ an toàn hơn.', skin: '#e4c1a0' },
-  { name: 'Linh', color: '#bca4b4', hair: '#3c3932', path: [[42, 15], [42, 21], [42, 28], [42, 34]], greeting: 'Có thức ăn gần các sạp. Nhưng đừng chạy ồn ào qua người gác.', skin: '#dcb28b' },
-  { name: 'Minh', color: '#7893a4', hair: '#544536', path: [[8.8, 36], [12, 36], [16, 36], [19, 36]], greeting: 'Góc đèn sau chợ là chỗ trú. Nếu bị thương, quay lại đó rồi nhấn E để nghỉ.', skin: '#be8f6d' },
-  { name: 'Chi', color: '#cfb06f', hair: '#6d4e38', path: [[32, 12.6], [29, 12.6], [29, 6], [32, 6]], greeting: 'Đừng chờ đến khi họ giơ tay. Khi thấy vòng đỏ trên đất, chạy ra khỏi đó ngay.', skin: '#e4be9d' },
-  { name: 'Nam', hostile: true, color: '#8caa89', hair: '#454039', path: [[28, 24], [32, 24], [37, 24], [39, 24]], greeting: 'Tôi đang trông sạp hàng trong chợ.', skin: '#d0a17d' },
-  { name: 'Tú', hostile: true, color: '#b9957c', hair: '#5b4232', path: [[25, 36], [31, 36], [37, 36], [42, 36]], greeting: 'Khu giao hàng đã đóng cửa.', skin: '#dfb18a' },
+  { name: 'Mai', color: '#c48972', hair: '#524438', path: [[-144, 34], [-145, 29], [-148, 30]], greeting: 'Vòng đèn xanh ở đầu hẻm là nơi trú. Nhớ quay về trước khi kiệt sức.', skin: '#dfb794' },
+  { name: 'An', hostile: true, color: '#789d9c', hair: '#443d35', path: [[-133, 24], [-126, 24], [-126, 28], [-133, 28]], skin: '#cfa480' },
+  { name: 'Bảo', color: '#a3a677', hair: '#725742', path: [[-154, 31], [-156, 33], [-152, 35]], greeting: 'Có một bát nước gần lối vào hẻm. Uống một ngụm nếu cần lấy lại sức.', skin: '#e4c1a0' },
+  { name: 'Linh', color: '#bca4b4', hair: '#3c3932', path: [[-126, 29], [-122, 29], [-120, 26]], greeting: 'Có thức ăn ở gần xe và dọc con đường đèn neon.', skin: '#dcb28b' },
+  { name: 'Minh', color: '#7893a4', hair: '#544536', path: [[-121, 19], [-119, 19], [-117, 21]], greeting: 'Nếu bị thương, đứng trong vòng đèn xanh rồi nhấn E để nghỉ.', skin: '#be8f6d' },
+  { name: 'Chi', color: '#cfb06f', hair: '#6d4e38', path: [[-134, 36], [-136, 36], [-139, 36]], greeting: 'Khi thấy vòng đỏ trên đất, chạy ra khỏi đó ngay.', skin: '#e4be9d' },
+  { name: 'Nam', hostile: true, color: '#8caa89', hair: '#454039', path: [[-120, 33], [-115, 33], [-113, 29], [-119, 29]], skin: '#d0a17d' },
+  { name: 'Tú', hostile: true, color: '#b9957c', hair: '#5b4232', path: [[-108, 25], [-103, 25], [-103, 30], [-108, 30]], skin: '#dfb18a' },
 ];
 
-export function createResidents(scene, { point, colliders, movementColliders }) {
+export function createResidents(scene, { point, colliders }) {
   const materialCache = new Map();
   const mat = color => {
     if (!materialCache.has(color)) materialCache.set(color, new THREE.MeshStandardMaterial({ color: new THREE.Color(color).lerp(new THREE.Color('#37434e'), 0.48), roughness: 1 }));
@@ -114,10 +114,10 @@ export function createResidents(scene, { point, colliders, movementColliders }) 
           const dx = target.x - resident.x, dz = target.z - resident.z;
           const distance = Math.max(0.001, Math.hypot(dx, dz));
           const delta = { x: dx / distance * speed * dt, z: dz / distance * speed * dt };
-          let next = moveWithCollisions(resident, delta, movementColliders, 0.25);
+          let next = moveWithCollisions(resident, delta, colliders, 0.25, Infinity);
           if (Math.hypot(next.x - resident.x, next.z - resident.z) < speed * dt * 0.1 && !patrolling) {
-            const left = moveWithCollisions(resident, { x: -delta.z, z: delta.x }, movementColliders, 0.25);
-            const right = moveWithCollisions(resident, { x: delta.z, z: -delta.x }, movementColliders, 0.25);
+            const left = moveWithCollisions(resident, { x: -delta.z, z: delta.x }, colliders, 0.25, Infinity);
+            const right = moveWithCollisions(resident, { x: delta.z, z: -delta.x }, colliders, 0.25, Infinity);
             next = Math.hypot(left.x - target.x, left.z - target.z) < Math.hypot(right.x - target.x, right.z - target.z) ? left : right;
           }
           distanceMoved = Math.hypot(next.x - resident.x, next.z - resident.z);
