@@ -15,12 +15,7 @@ const refuges = [
   { ...spawn, radius: 1.9, name: 'Lối vào hẻm' },
   { ...point([-121, 21]), radius: 1.45, name: 'Góc đèn xanh' },
 ];
-const markers = [
-  { ...point([-141, 27]), kind: 'forage' },
-  { ...point([-123, 36]), kind: 'forage' },
-  { ...point([-111, 27]), kind: 'forage' },
-  { ...point([-142, 37]), kind: 'drink' },
-];
+const water = point([-142, 37]);
 const ambientSpawns = [[-147, 33], [-119, 25]].map(point);
 
 async function loadConference(renderer) {
@@ -111,7 +106,6 @@ export async function createWorld(scene, renderer) {
     return ring;
   });
 
-  const water = markers.find(marker => marker.kind === 'drink');
   const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.09, 20),
     new THREE.MeshStandardMaterial({ color: '#4b7bc1', metalness: 0.4, roughness: 0.4 }));
   bowl.position.set(water.x, 0.05, water.z);
@@ -122,7 +116,7 @@ export async function createWorld(scene, renderer) {
   bowl.add(surface);
   scene.add(bowl);
 
-  return { spawn, point, refuges, markers, ambientSpawns, navigation, isPuddle, colliders: [navigation],
+  return { spawn, point, refuges, water, ambientSpawns, navigation, isPuddle, colliders: [navigation],
     clearCamera: cameraObstruction(solids), cameraYaw: -1.4, tick(time) {
     for (const ring of rings) ring.material.opacity = 0.32 + Math.sin(time * 1.4) * 0.05;
   } };

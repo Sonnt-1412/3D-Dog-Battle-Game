@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { DogAssets } from './assets.mjs';
 import { createWorld } from './world.mjs';
 import { damping, integrateVelocity, movementIntent, moveWithCollisions,
@@ -33,12 +32,12 @@ export class Pawtown {
     this.position = new THREE.Vector3(x, 0, z);
     this.velocity = { x: 0, z: 0 }; this.heading = world.cameraYaw; this.verticalSpeed = 0;
     this.keys = new Set(); this.stick = { x: 0, z: 0 }; this.touchSprint = false;
-    this.stamina = 1; this.exhausted = false; this.treats = 0;
+    this.stamina = 1; this.exhausted = false;
     this.cameraYaw = world.cameraYaw; this.cameraPitch = 0.2; this.cameraDistance = 7;
     this.gestureUntil = 0; this.selectionToken = 0;
     this.assets = new DogAssets(); this.ambient = [];
     this.movementSpeed = 0; this.sprinting = false;
-    this.completed = false; this.accumulator = 0;
+    this.accumulator = 0;
     this.previousPosition = this.position.clone(); this.renderPosition = this.position.clone();
     this.previousHeading = this.heading; this.turnRate = 0;
     this.lastHUDTime = -Infinity;
@@ -68,7 +67,7 @@ export class Pawtown {
     this.player = new THREE.Group(); this.scene.add(this.player);
     this.player.position.copy(this.position);
     this.player.rotation.y = this.heading;
-    this.createTreats(); this.bindInput();
+    this.bindInput();
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(canvas);
     this.resize();
@@ -138,32 +137,14 @@ export class Pawtown {
     }
   }
 
-  createTreats() {
-    const points = this.world.markers.filter(marker => marker.kind === 'forage');
-    const material = new THREE.MeshStandardMaterial({ color: '#a99470', emissive: '#3f3523', emissiveIntensity: 0.45, roughness: 0.9 });
-    const pieces = [new THREE.CylinderGeometry(0.055, 0.055, 0.3, 6).rotateZ(Math.PI / 2)];
-    for (const side of [-1, 1]) for (const end of [-1, 1]) {
-      pieces.push(new THREE.SphereGeometry(0.09, 6, 5).translate(side * 0.17, 0, end * 0.065));
-    }
-    const shape = mergeGeometries(pieces);
-    for (const piece of pieces) piece.dispose();
-    this.pickups = points.map(({ x, z }, index) => {
-      const root = new THREE.Mesh(shape, material);
-      root.position.set(x, 0.5, z);
-      this.scene.add(root);
-      return { root, x, z, index, collected: false };
-    });
-  }
-
   resetRun() {
-    this.stamina = 1; this.exhausted = false; this.treats = 0;
-    this.completed = false; this.movementSpeed = 0; this.gestureUntil = 0;
+    this.stamina = 1; this.exhausted = false;
+    this.movementSpeed = 0; this.gestureUntil = 0;
     this.lastRest = -Infinity;
     this.pawEffects.reset();
     this.position.set(this.world.spawn.x, 0, this.world.spawn.z); this.previousPosition.copy(this.position); this.renderPosition.copy(this.position);
     this.verticalSpeed = 0; this.heading = this.world.cameraYaw; this.previousHeading = this.heading;
     this.cameraYaw = this.world.cameraYaw; this.cameraPitch = 0.2;
-    for (const pickup of this.pickups) { pickup.collected = false; pickup.root.visible = true; }
   }
 
   setMode(mode) {
@@ -188,8 +169,8 @@ export class Pawtown {
     this.actor.play('Bark'); this.gestureUntil = this.elapsed + 1;
   }
   nearWater() {
-    return this.world.markers.some(marker => marker.kind === 'drink' &&
-      Math.hypot(this.position.x - marker.x, this.position.z - marker.z) < 0.75);
+    const { x, z } = this.world.water;
+    return Math.hypot(this.position.x - x, this.position.z - z) < 0.75;
   }
   interact() {
     if (this.mode !== 'playing') return;
@@ -205,7 +186,6 @@ export class Pawtown {
       this.callbacks.toast?.('Đã uống nước. Năng lượng được hồi phục.');
       return;
     }
-    this.callbacks.toast?.('Tìm bát nước hoặc trở về vùng đèn xanh để nghỉ.');
   }
 
   bindInput() {
@@ -274,13 +254,6 @@ export class Pawtown {
     this.stamina = updateStamina(this.stamina, Boolean(sprint), actualSpeed > 0.15, dt, this.dog.stamina);
     this.movementSpeed += (actualSpeed - this.movementSpeed) * damping(10, dt);
     this.pawEffects.step(this.previousPosition, this.position, this.heading, this.actor.height, this.elapsed);
-    for (const pickup of this.pickups) {
-      if (!pickup.collected && Math.hypot(pickup.x - this.position.x, pickup.z - this.position.z) < 0.75) {
-        pickup.collected = true; pickup.root.visible = false; this.treats++;
-        this.callbacks.toast?.(`Đã nhặt thức ăn · ${Math.min(3, this.treats)}/3`);
-        this.stamina = Math.min(1, this.stamina + 0.13);
-      }
-    }
   }
 
   updateCamera(dt) {
@@ -309,12 +282,7 @@ export class Pawtown {
   simulate(dt) {
     this.elapsed += dt;
     this.previousPosition.copy(this.position);
-    if (this.mode !== 'playing' || !this.actor) return;
-    this.updatePlayer(dt);
-    if (this.treats >= 3 && refugeAt(this.position, this.world.refuges) && !this.completed) {
-      this.completed = true;
-      this.callbacks.toast?.('Đã mang đủ thức ăn về nơi trú.');
-    }
+    if (this.mode === 'playing' && this.actor) this.updatePlayer(dt);
   }
 
   frame(time) {
@@ -366,10 +334,6 @@ export class Pawtown {
         dog.shadow.place(dog.x, 0, dog.z, dog.heading);
         dog.actor.animate(dt, actualSpeed);
       }
-      for (const pickup of this.pickups) if (!pickup.collected) {
-        pickup.root.rotation.y = this.elapsed * 0.35;
-        pickup.root.position.y = 0.35 + Math.sin(this.elapsed * 1.5 + pickup.index) * 0.025;
-      }
     }
     this.renderer.render(this.scene, this.camera);
     if (time - this.lastHUDTime >= 80) {
@@ -380,9 +344,8 @@ export class Pawtown {
   snapshot() {
     const refuge = refugeAt(this.position, this.world.refuges);
     return { mode: this.mode, dog: this.dog?.id, x: this.position.x, y: this.position.y, z: this.position.z,
-      heading: this.heading, stamina: this.stamina, treats: this.treats, completed: this.completed,
+      heading: this.heading, stamina: this.stamina,
       safe: Boolean(refuge), refuge: refuge?.name || '', water: this.nearWater(),
-      supplies: this.pickups.filter(item => !item.collected).map(({ x, z }) => ({ x, z })),
       weights: this.actor?.animation.weights || [1, 0, 0, 0],
       clip: this.actor?.clip(), ready: Boolean(this.actor), elapsed: this.elapsed, residents: [],
     };

@@ -2,7 +2,7 @@ import { Pawtown } from './game/engine.mjs';
 import { ROSTER, initialDog, portrait, recall, remember } from './roster.mjs';
 
 const $ = id => document.getElementById(id);
-let game, dogs = [], selected, storage, toastTimer;
+let game, dogs = [], storage, toastTimer;
 try { storage = window.localStorage; } catch { /* Selection works without storage. */ }
 
 function toast(message) {
@@ -14,12 +14,12 @@ function modeChanged(mode) {
   document.body.dataset.mode = mode;
   $('choose-title').hidden = mode !== 'choose'; $('picker').hidden = mode !== 'choose';
   $('hud').hidden = mode === 'choose'; $('pause-screen').hidden = mode !== 'paused';
+  $('hud').inert = mode !== 'playing';
   $('joystick').classList.remove('active'); $('stick-knob').style.transform = '';
   if (mode === 'paused') $('resume').focus();
 }
 
 function chooseDog(dog) {
-  selected = dog;
   remember(storage, dog.id);
   const url = new URL(location.href); url.searchParams.set('dog', dog.id); history.replaceState(null, '', url);
   $('selected-name').textContent = dog.name;
@@ -43,7 +43,7 @@ function drawMap(state, world) {
     const layer = streetLayer.getContext('2d');
     const pixels = layer.createImageData(columns, rows);
     for (let index = 0; index < walls.length; index++) {
-      const color = walls[index] ? [118, 103, 151, 255] : [39, 33, 58, 255];
+      const color = walls[index] ? [108, 92, 68, 255] : [34, 30, 26, 255];
       pixels.data.set(color, index * 4);
     }
     layer.putImageData(pixels, 0, 0);
@@ -52,14 +52,10 @@ function drawMap(state, world) {
   const x = value => center + (value - state.x) * scale, z = value => center + (value - state.z) * scale;
   context.clearRect(0, 0, size, size);
   context.save(); context.beginPath(); context.arc(center, center, center - 4, 0, Math.PI * 2); context.clip();
-  context.fillStyle = '#161222'; context.fillRect(0, 0, size, size);
+  context.fillStyle = '#1b1714'; context.fillRect(0, 0, size, size);
   context.drawImage(streetLayer, x(west), z(north), columns * tile * scale, rows * tile * scale);
-  for (const supply of state.supplies) {
-    context.fillStyle = '#f0c578';
-    context.beginPath(); context.arc(x(supply.x), z(supply.z), 3.2, 0, Math.PI * 2); context.fill();
-  }
   for (const refuge of world.refuges) {
-    context.strokeStyle = '#86b4ae'; context.lineWidth = 2;
+    context.strokeStyle = '#9dbb93'; context.lineWidth = 2;
     const dx = x(refuge.x) - center, dz = z(refuge.z) - center;
     const distance = Math.hypot(dx, dz);
     const edge = center - 16;
@@ -69,24 +65,18 @@ function drawMap(state, world) {
     context.stroke();
   }
   context.translate(x(state.x), z(state.z)); context.rotate(Math.PI - state.heading);
-  context.fillStyle = '#cbd9dc'; context.strokeStyle = '#62828c'; context.lineWidth = 2;
+  context.fillStyle = '#f4dfad'; context.strokeStyle = '#916d3b'; context.lineWidth = 2;
   context.beginPath(); context.moveTo(0, -8); context.lineTo(-5.5, 5); context.lineTo(0, 2); context.lineTo(5.5, 5); context.closePath(); context.fill(); context.stroke();
   context.restore();
 }
 
 function renderHUD(state, world) {
+  if (state.mode === 'choose') return;
   $('stamina-fill').style.transform = `scaleX(${state.stamina})`;
   $('stamina-track').setAttribute('aria-valuenow', Math.round(state.stamina * 100));
-  $('treat-count').textContent = state.treats;
-  $('quest-count').textContent = `${Math.min(3, state.treats)}/3`;
-  $('quest-title').textContent = state.completed ? 'Đã trở về an toàn' : state.treats >= 3 ? 'Quay về nơi trú' : 'Tìm 3 phần thức ăn';
-  $('quest-hint').textContent = state.completed ? 'Bạn có thể tiếp tục khám phá hoặc nghỉ lại.' : state.treats >= 3 ? 'Tìm vòng đèn xanh trên bản đồ.' : 'Tìm các chấm vàng trên bản đồ.';
-  document.querySelector('.quest').classList.toggle('complete', state.completed);
-  const action = state.safe ? 'Nghỉ' : state.water ? 'Uống nước' : '';
-  $('interact').disabled = !action;
-  $('interact-label').textContent = action || 'Tương tác';
-  $('near-prompt').hidden = !action;
-  $('near-label').textContent = state.safe ? `Nghỉ tại ${state.refuge.toLocaleLowerCase('vi')}` : action;
+  const action = state.safe ? `Nghỉ tại ${state.refuge.toLocaleLowerCase('vi')}` : state.water ? 'Uống nước' : '';
+  $('interact').hidden = !action;
+  $('interact-label').textContent = action;
   drawMap(state, world);
 }
 
@@ -98,8 +88,6 @@ $('start').addEventListener('click', play);
 $('pause').addEventListener('click', () => game?.setMode('paused'));
 $('resume').addEventListener('click', () => { game?.setMode('playing'); $('world').focus({ preventScroll: true }); });
 $('change-dog').addEventListener('click', () => game?.setMode('choose'));
-$('bark').addEventListener('click', () => game?.bark());
-$('jump').addEventListener('click', () => game?.jump());
 $('interact').addEventListener('click', () => game?.interact());
 window.addEventListener('keydown', event => {
   if (game?.mode !== 'choose' || event.repeat) return;

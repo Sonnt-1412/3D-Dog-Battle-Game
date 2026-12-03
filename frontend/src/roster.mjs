@@ -1,12 +1,12 @@
 // These are game tuning values and personalities, rather than breed standards.
 export const ROSTER = [
-  { id: 'phu_quoc', name: 'Phú Quốc', tag: 'Nhanh chân', description: 'Nhanh chân qua những con hẻm dài để mang thức ăn về mái hiên.', color: '#bb8556', ears: 'up', speed: 4.4, stamina: 1.05 },
+  { id: 'phu_quoc', name: 'Phú Quốc', tag: 'Nhanh chân', description: 'Nhanh chân qua những con hẻm dài.', color: '#bb8556', ears: 'up', speed: 4.4, stamina: 1.05 },
   { id: 'hmong_bobtail', name: 'H’Mông cộc', tag: 'Bền bỉ', description: 'Đi đều bước và giữ sức cho chặng về.', color: '#57514c', ears: 'up', speed: 3.9, stamina: 1.2 },
   { id: 'corgi', name: 'Corgi', tag: 'Không bỏ cuộc', description: 'Bước chân ngắn giữa một thị trấn quá rộng. Ánh đèn là nơi để quay về.', color: '#c58c55', ears: 'up', speed: 3.5, stamina: 1.05 },
   { id: 'shiba', name: 'Shiba Inu', tag: 'Lặng lẽ', description: 'Men theo hàng hiên và lắng nghe tiếng mưa trên mái.', color: '#ce8d4d', ears: 'up', speed: 4.1, stamina: 1.05 },
-  { id: 'golden_retriever', name: 'Golden', tag: 'Giữ sức', description: 'Tìm bát nước khi cần lấy lại sức trên đường kiếm ăn.', color: '#d7b269', ears: 'down', speed: 4.0, stamina: 1.15 },
+  { id: 'golden_retriever', name: 'Golden', tag: 'Giữ sức', description: 'Đi thong thả dưới những mái hiên ngày mưa.', color: '#d7b269', ears: 'down', speed: 4.0, stamina: 1.15 },
   { id: 'husky', name: 'Husky', tag: 'Chạy đường dài', description: 'Khi khoảng cách là tất cả, hãy biết lúc nào cần bứt tốc.', color: '#8a949a', ears: 'up', speed: 4.6, stamina: 1.2 },
-  { id: 'labrador', name: 'Labrador', tag: 'Kiên trì', description: 'Một chuyến đi kiếm ăn, một lối về an toàn. Chỉ cần qua được đêm nay.', color: '#c7a46d', ears: 'down', speed: 4.0, stamina: 1.2 },
+  { id: 'labrador', name: 'Labrador', tag: 'Kiên trì', description: 'Bền sức trên những chuyến đi dài qua khu phố.', color: '#c7a46d', ears: 'down', speed: 4.0, stamina: 1.2 },
   { id: 'pug', name: 'Pug', tag: 'Chọn đường kỹ', description: 'Đừng tiêu hết năng lượng ở đầu đường. Nghỉ dưới vùng đèn xanh khi cần.', color: '#bba283', ears: 'down', speed: 3.2, stamina: 0.95 },
   { id: 'chihuahua', name: 'Chihuahua', tag: 'Cảnh giác', description: 'Linh hoạt qua những lối nhỏ và góc phố hẹp.', color: '#a36b4a', ears: 'up', speed: 3.4, stamina: 0.95 },
   { id: 'bac_ha', name: 'Bắc Hà', tag: 'Vượt mưa', description: 'Băng qua đường mưa và lần theo ánh đèn để tìm nơi trú.', color: '#b3a094', ears: 'up', speed: 3.8, stamina: 1.15 },

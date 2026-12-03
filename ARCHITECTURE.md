@@ -37,11 +37,11 @@ while idle breathing and one-shot gestures use time normally.
 Only four gaits plus Bark and Lie_Idle get mixer actions. Ambient dogs also use
 measured travel speed to select their gaits as they walk around the alley.
 
-## Food and refuge
+## Free exploration
 
-Three food pickups followed by a return to either refuge complete the run.
-The interaction control restores sprint stamina at a refuge or at the water
-bowl. Resting at a refuge has an eight-second cooldown.
+Players can explore the alley freely. The interaction control appears at a
+refuge or the water bowl and restores sprint stamina. Resting at a refuge has
+an eight-second cooldown.
 
 ## Atmosphere and assets
 

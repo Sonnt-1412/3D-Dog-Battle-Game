@@ -16,18 +16,17 @@ Texture và ánh sáng CC0 của workspace gồm [Fine Grained Wood](https://pol
 [Studio Small 08](https://polyhaven.com/a/studio_small_08), [Plastic 013 B](https://ambientcg.com/view?id=Plastic013B)
 và [Metal 060 B](https://ambientcg.com/view?id=Metal060B). Bản GLB nhúng các texture PBR.
 
-Game 3D một người chơi trên trình duyệt với **10 chú chó chơi được**. Khám phá
-hẻm Threejs-Punk trong mưa đêm, tìm thức ăn và trở về nơi trú. Bản đồ nhỏ đánh
-dấu thức ăn màu vàng và vùng trú màu xanh. Hai chú chó khác đi quanh khu phố.
+Game 3D một người chơi trên trình duyệt với **10 chú chó chơi được**. Tự do khám
+phá hẻm Threejs-Punk trong mưa đêm. Bản đồ nhỏ đánh dấu hai vùng trú màu xanh.
+Hai chú chó khác đi quanh khu phố.
 
 Đường ướt phản chiếu đèn neon. Chó để lại dấu chân khi chạy và làm nước gợn sóng
 khi bước qua vũng. Game tự điều chỉnh độ phân giải dựng hình theo tốc độ khung hình.
 
 ## Chơi
 
-1. Chọn Phú Quốc, H’Mông cộc, Corgi, Shiba, Golden, Husky, Labrador, Pug,
-   Chihuahua hoặc Bắc Hà, rồi bấm **Bước vào đêm**.
-2. Thu thập **3 phần thức ăn** và mang về một trong hai vùng trú.
+Chọn Phú Quốc, H’Mông cộc, Corgi, Shiba, Golden, Husky, Labrador, Pug,
+Chihuahua hoặc Bắc Hà, rồi bấm **Bước vào đêm**.
 
 | Điều khiển | Hành động |
 | --- | --- |
@@ -42,9 +41,9 @@ khi bước qua vũng. Game tự điều chỉnh độ phân giải dựng hình
 
 Nghỉ ở vùng trú hoặc uống nước để hồi năng lượng chạy. Có thể nghỉ lại sau 8 giây.
 
-Điện thoại có joystick và các nút chạy, nhảy, sủa, tương tác. Menu tạm dừng cho
-phép đổi chó. Lựa chọn được nhớ bằng localStorage nếu trình duyệt cho phép;
-URL `?dog=corgi` mở Corgi được chọn sẵn.
+Điện thoại có joystick, nút chạy và nút tương tác khi ở gần nơi trú hoặc bát
+nước. Menu tạm dừng cho phép đổi chó. Lựa chọn được nhớ bằng localStorage nếu
+trình duyệt cho phép. URL `?dog=corgi` mở Corgi được chọn sẵn.
 
 ## Docker
 
