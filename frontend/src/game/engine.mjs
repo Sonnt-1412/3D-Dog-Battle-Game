@@ -63,7 +63,7 @@ export class Pawtown {
     moonlight.position.set(-16, 25, 12);
     this.scene.add(moonlight);
     this.rain = createRain(this.scene, compact ? 250 : 420);
-    this.pawEffects = createPawEffects(this.scene, world.isPuddle, world.colliders, compact);
+    this.pawEffects = createPawEffects(this.scene, world.streetWater, world.lighting, world.colliders, compact);
     this.player = new THREE.Group(); this.scene.add(this.player);
     this.player.position.copy(this.position);
     this.player.rotation.y = this.heading;
@@ -108,6 +108,7 @@ export class Pawtown {
       this.cameraDistance = THREE.MathUtils.clamp(actor.height * 7, 4.5, 7);
       this.player.add(actor.root);
       this.pawEffects.sizeShadow(actor.height);
+      this.pawEffects.attach(actor.root);
       this.gestureUntil = 0; this.actor.play('Idle');
       this.callbacks.loading?.(false);
       return true;
@@ -253,7 +254,6 @@ export class Pawtown {
     if (!this.position.y) this.verticalSpeed = 0;
     this.stamina = updateStamina(this.stamina, Boolean(sprint), actualSpeed > 0.15, dt, this.dog.stamina);
     this.movementSpeed += (actualSpeed - this.movementSpeed) * damping(10, dt);
-    this.pawEffects.step(this.previousPosition, this.position, this.heading, this.actor.height, this.elapsed);
   }
 
   updateCamera(dt) {
@@ -302,12 +302,13 @@ export class Pawtown {
     this.player.position.copy(this.renderPosition); this.player.rotation.y = this.heading;
     this.updateCamera(dt);
     if (active) {
-      this.world.tick(this.elapsed); this.rain.update(this.elapsed, this.position);
-      this.pawEffects.update(this.elapsed, this.renderPosition, this.heading);
+      this.world.tick(this.elapsed, this.position); this.rain.update(this.elapsed, this.position);
       this.actor?.animate(dt, this.mode === 'playing' ? this.movementSpeed : 0);
       if (this.actor) {
         const lean = -THREE.MathUtils.clamp(this.turnRate, -2, 2) * 0.025;
         this.actor.root.rotation.z += (lean - this.actor.root.rotation.z) * damping(12, dt);
+        this.pawEffects.update(this.elapsed, this.renderPosition, this.heading, this.actor.height,
+          this.mode === 'playing' ? this.movementSpeed : 0);
       }
       this.camera.updateMatrixWorld();
       this.viewProjection.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse);

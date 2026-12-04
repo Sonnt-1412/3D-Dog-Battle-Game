@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { blocked } from './physics.mjs';
+import { waterEdge } from './street-water.mjs';
 
-const footprintLifetime = 2.5;
-const rippleLifetime = 0.58;
+const footprintLifetime = 1.8;
+const rippleLifetime = 0.78;
 
 function effectTexture(width, height, draw) {
   const canvas = document.createElement('canvas');
@@ -13,7 +14,7 @@ function effectTexture(width, height, draw) {
 }
 
 function stampAtlas() {
-  return effectTexture(256, 128, context => {
+  return effectTexture(128, 128, context => {
     context.fillStyle = '#fff';
     context.beginPath();
     context.moveTo(40, 84);
@@ -28,74 +29,110 @@ function stampAtlas() {
       context.fill();
     }
 
-    const ring = context.createRadialGradient(192, 64, 0, 192, 64, 60);
-    ring.addColorStop(0, 'rgba(255,255,255,0)');
-    ring.addColorStop(0.48, 'rgba(255,255,255,0)');
-    ring.addColorStop(0.56, 'rgba(255,255,255,.29)');
-    ring.addColorStop(0.62, 'rgba(255,255,255,0)');
-    ring.addColorStop(0.76, 'rgba(255,255,255,0)');
-    ring.addColorStop(0.81, 'rgba(255,255,255,.85)');
-    ring.addColorStop(0.86, 'rgba(255,255,255,.32)');
-    ring.addColorStop(0.94, 'rgba(255,255,255,0)');
-    context.fillStyle = ring;
-    context.fillRect(128, 0, 128, 128);
   });
 }
 
-function createStamps(scene, capacity) {
-  const plane = new THREE.PlaneGeometry(1, 1);
-  const geometry = new THREE.InstancedBufferGeometry().copy(plane);
-  plane.dispose();
+function createStamps(scene, surface, capacity) {
+  const geometry = new THREE.InstancedBufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute([
+    -0.5, -0.5, 0, 0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0,
+    -0.5, 0, 1, 0.5, 0, 1, -0.5, 1, 1, 0.5, 1, 1,
+  ], 3));
+  geometry.setIndex([0, 1, 2, 1, 3, 2, 4, 5, 6, 5, 7, 6]);
   geometry.instanceCount = capacity;
   const stamps = new THREE.InstancedBufferAttribute(new Float32Array(capacity * 4), 4);
-  const births = new THREE.InstancedBufferAttribute(new Float32Array(capacity).fill(-10), 1);
+  const impacts = new THREE.InstancedBufferAttribute(new Float32Array(capacity * 4), 4);
   stamps.setUsage(THREE.DynamicDrawUsage);
-  births.setUsage(THREE.DynamicDrawUsage);
+  impacts.setUsage(THREE.DynamicDrawUsage);
   geometry.setAttribute('stamp', stamps);
-  geometry.setAttribute('born', births);
+  geometry.setAttribute('impact', impacts);
 
   const uniforms = {
     ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
     atlas: { value: stampAtlas() }, elapsed: { value: 0 },
-    markColor: { value: new THREE.Color('#79a5b5') },
-    waterColor: { value: new THREE.Color('#bef0ff') },
+    wetMask: { value: surface.texture },
+    wetScale: { value: surface.scale },
+    wetOffset: { value: surface.offset },
   };
   const material = new THREE.ShaderMaterial({
     uniforms, fog: true, transparent: true, depthWrite: false,
     vertexShader: `
       uniform float elapsed;
       attribute vec4 stamp;
-      attribute float born;
-      varying vec2 stampUv;
-      varying float opacity;
+      attribute vec4 impact;
+      varying vec2 local;
+      varying vec2 world;
+      varying vec3 tint;
+      varying float age;
       varying float water;
+      varying float spray;
       #include <fog_pars_vertex>
       void main() {
-        water = 1.0 - step(0.0, stamp.w);
-        float age = max(0.0, elapsed - born);
-        float progress = clamp(age / mix(${footprintLifetime.toFixed(2)}, ${rippleLifetime.toFixed(2)}, water), 0.0, 1.0);
-        opacity = mix(0.69, 0.88, water) * (1.0 - progress) * (1.0 - progress);
-        float size = abs(stamp.w) * mix(1.0, 0.25 + progress, water);
-        vec2 local = vec2(position.x, position.y) * size;
+        spray = position.z;
+        age = max(0.0, elapsed - impact.w);
+        water = float(stamp.w < 0.0);
+        if (stamp.w == 0.0 || age >= mix(${footprintLifetime}, ${rippleLifetime}, water)
+            || (spray > 0.5 && (water < 0.5 || age >= 0.3))) {
+          gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+          return;
+        }
+        local = position.xy;
+        tint = impact.rgb;
+        float progress = min(age / ${rippleLifetime}, 1.0);
+        vec2 offset = local * abs(stamp.w) * mix(1.0, 0.20 + progress, water);
         float c = cos(stamp.z), s = sin(stamp.z);
-        vec2 world = stamp.xy + vec2(c * local.x + s * local.y, -s * local.x + c * local.y);
-        vec4 mvPosition = modelViewMatrix * vec4(world.x, 0.034, world.y, 1.0);
+        world = stamp.xy + vec2(c * offset.x + s * offset.y, -s * offset.x + c * offset.y);
+        vec4 mvPosition = modelViewMatrix * vec4(world.x, 0.023, world.y, 1.0);
+        if (spray > 0.5) {
+          mvPosition = modelViewMatrix * vec4(stamp.x, 0.023, stamp.y, 1.0);
+          mvPosition.xy += local * abs(stamp.w) * vec2(0.64, 0.33);
+        }
         gl_Position = projectionMatrix * mvPosition;
-        stampUv = vec2((uv.x + water) * 0.5, uv.y);
         #include <fog_vertex>
       }`,
     fragmentShader: `
       uniform sampler2D atlas;
-      uniform vec3 markColor;
-      uniform vec3 waterColor;
-      varying vec2 stampUv;
-      varying float opacity;
+      uniform sampler2D wetMask;
+      uniform float wetScale;
+      uniform vec2 wetOffset;
+      varying vec2 local;
+      varying vec2 world;
+      varying vec3 tint;
+      varying float age;
       varying float water;
+      varying float spray;
       #include <fog_pars_fragment>
       void main() {
-        float alpha = texture2D(atlas, stampUv).a * opacity;
+        float alpha;
+        vec3 color = tint;
+        if (spray > 0.5) {
+          float t = age / 0.3;
+          float droplets = 0.0;
+          for (int i = 0; i < 5; i++) {
+            float seed = float(i) - 2.0;
+            vec2 center = vec2(seed * (0.045 + t * 0.145), t * (1.0 - t) * (3.15 - abs(seed) * 0.45));
+            float distanceToDrop = length((local - center) * vec2(1.45, 1.0));
+            droplets = max(droplets, 1.0 - smoothstep(0.012, 0.036, distanceToDrop));
+          }
+          alpha = droplets * (1.0 - t) * 0.85;
+        } else {
+          float wet = 1.0 - smoothstep(${waterEdge - 0.055}, ${waterEdge}, texture2D(wetMask, world * wetScale + wetOffset).r);
+          if (water > 0.5) {
+            float radius = length(local);
+            float crest = 1.0 - smoothstep(0.009, 0.044, abs(radius - 0.37));
+            float inner = 1.0 - smoothstep(0.011, 0.043, abs(radius - 0.245));
+            float trough = 1.0 - smoothstep(0.009, 0.039, abs(radius - 0.304));
+            float facing = 0.57 + 0.43 * abs(local.x) / max(0.04, radius);
+            float fade = 1.0 - age / ${rippleLifetime};
+            float highlight = (crest + inner * 0.46) * facing;
+            color = mix(tint * 0.09, tint, clamp(highlight * 1.5, 0.0, 1.0));
+            alpha = wet * (highlight * 0.85 + trough * 0.48) * fade * sqrt(fade);
+          } else {
+            alpha = (1.0 - wet) * texture2D(atlas, local + 0.5).a * (1.0 - age / ${footprintLifetime});
+          }
+        }
         if (alpha < 0.008) discard;
-        gl_FragColor = vec4(mix(markColor, waterColor, water), alpha);
+        gl_FragColor = vec4(color, alpha);
         #include <fog_fragment>
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -108,32 +145,37 @@ function createStamps(scene, capacity) {
   mesh.renderOrder = 4;
   mesh.visible = false;
   scene.add(mesh);
-  let next = 0, lastStamp = -10;
+  let next = 0, visibleUntil = -Infinity;
+  let dirty = false;
   return {
-    add(x, z, angle, size, time) {
+    add(x, z, angle, size, tint, time) {
       stamps.setXYZW(next, x, z, angle, size);
-      births.setX(next, time);
-      stamps.needsUpdate = true;
-      births.needsUpdate = true;
+      impacts.setXYZW(next, tint.r, tint.g, tint.b, time);
+      dirty = true;
       next = (next + 1) % capacity;
-      lastStamp = time;
+      visibleUntil = Math.max(visibleUntil, time + (size < 0 ? rippleLifetime : footprintLifetime));
     },
     update(time) {
+      if (dirty) {
+        stamps.needsUpdate = true;
+        impacts.needsUpdate = true;
+        dirty = false;
+      }
       uniforms.elapsed.value = time;
-      mesh.visible = time - lastStamp < footprintLifetime;
+      mesh.visible = time < visibleUntil;
     },
     reset() {
       next = 0;
-      lastStamp = -10;
-      births.array.fill(-10);
-      births.needsUpdate = true;
+      visibleUntil = -Infinity;
+      stamps.array.fill(0);
+      dirty = true;
       mesh.visible = false;
     },
   };
 }
 
-export function createPawEffects(scene, isPuddle, colliders, compact) {
-  const stamps = createStamps(scene, compact ? 36 : 60);
+export function createPawEffects(scene, surface, lighting, colliders, compact) {
+  const stamps = createStamps(scene, surface, compact ? 36 : 60);
   const shadowGeometry = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
   const shadowMap = effectTexture(64, 64, context => {
     const falloff = context.createRadialGradient(32, 32, 2, 32, 32, 31);
@@ -162,13 +204,12 @@ export function createPawEffects(scene, isPuddle, colliders, compact) {
   }
 
   const playerShadow = createShadow();
-  let distance = 0, left = true;
-
-  function stampPaw(x, z, angle, size, time) {
-    if (blocked(x, z, 0.055, colliders)) return;
-    if (isPuddle(x, z)) stamps.add(x, z, angle, -size * 3.6, time);
-    else stamps.add(x, z, angle, size, time);
-  }
+  const contact = new THREE.Vector3();
+  const rippleTint = new THREE.Color();
+  const dampPrint = new THREE.Color('#486472').multiplyScalar(0.84);
+  const dryPrint = new THREE.Color('#242936');
+  let paws = [];
+  let airborne = false;
 
   return {
     makeShadow(height) {
@@ -177,32 +218,47 @@ export function createPawEffects(scene, isPuddle, colliders, compact) {
       return shadow;
     },
     sizeShadow: playerShadow.setSize,
-    step(previous, position, heading, height, time) {
-      if (position.y > 0) { distance = 0; return; }
-      if (previous.y > 0.01 && isPuddle(position.x, position.z)) {
-        stamps.add(position.x, position.z, heading, -Math.max(0.33, height * 0.92), time);
-      }
-      const travelled = Math.hypot(position.x - previous.x, position.z - previous.z);
-      distance += travelled;
-      const stride = Math.max(0.23, height * 0.54);
-      if (distance < stride) return;
-      distance %= stride;
-      const size = Math.max(0.15, height * 0.31);
-      const sin = Math.sin(heading), cos = Math.cos(heading);
-      const side = height * (left ? 0.25 : -0.25);
-      const front = height * 0.43;
-      const back = height * 0.49;
-      stampPaw(position.x + cos * side + sin * front, position.z - sin * side + cos * front, heading, size, time);
-      stampPaw(position.x - cos * side - sin * back, position.z + sin * side - cos * back, heading, size * 0.88, time);
-      left = !left;
+    attach(root) {
+      const rootY = root.getWorldPosition(contact).y;
+      paws = ['frontpaw.L', 'frontpaw.R', 'hindpaw.L', 'hindpaw.R']
+        .map(name => root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(`${name}.toe2.tip`))).filter(Boolean)
+        .map(bone => ({ bone, floor: bone.getWorldPosition(contact).y - rootY,
+          planted: true, wetUntil: -Infinity }));
     },
-    update(time, position, heading) {
+    update(time, position, heading, height, speed) {
+      const landing = airborne && position.y <= 0.015;
+      airborne = position.y > 0.015;
+      if (airborne || speed > 0.16 || landing) {
+        for (const paw of paws) {
+          paw.bone.getWorldPosition(contact);
+          const aboveFloor = contact.y - position.y - paw.floor;
+          if (airborne || aboveFloor > Math.max(0.018, height * 0.05)) {
+            paw.planted = false;
+          } else if (!paw.planted && aboveFloor < Math.max(0.013, height * 0.032)) {
+            paw.planted = true;
+            const { x, z } = contact;
+            if (blocked(x, z, 0.04, colliders)) continue;
+            if (surface.isWet(x, z)) {
+              paw.wetUntil = time + 1.1;
+              lighting.rippleColor(x, z, rippleTint);
+              const spread = Math.max(0.51, height * 1.02) * (landing ? 1.28 : 1 + Math.min(speed, 6) * 0.045);
+              stamps.add(x, z, heading, -spread, rippleTint, time);
+            } else {
+              stamps.add(x, z, heading, Math.max(0.085, height * 0.22),
+                time < paw.wetUntil ? dampPrint : dryPrint, time);
+            }
+          }
+        }
+      }
       stamps.update(time);
       playerShadow.place(position.x, position.y, position.z, heading);
     },
     reset() {
-      distance = 0;
-      left = true;
+      airborne = false;
+      for (const paw of paws) {
+        paw.planted = true;
+        paw.wetUntil = -Infinity;
+      }
       stamps.reset();
     },
   };

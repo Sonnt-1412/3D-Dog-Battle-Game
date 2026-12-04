@@ -5,6 +5,7 @@ import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { cameraObstruction, collisionMeshes, streetGrid } from './conference-collision.mjs';
 import { createStreetDetails } from './street-details.mjs';
+import { createStreetWater } from './street-water.mjs';
 
 // The conference street level is -5.4 m. Place its original camera start at game (0, 0).
 const originX = -138.564, originZ = 34.181;
@@ -17,6 +18,50 @@ const refuges = [
 ];
 const water = point([-142, 37]);
 const ambientSpawns = [[-147, 33], [-119, 25]].map(point);
+const panelColors = new Map([['Green_Neon', '#62edb5'], ['Blue_Neon', '#38beff'], ['Pink_Neon', '#fc66bd']]);
+
+function createStreetLighting(scene, streetLights) {
+  const entrance = [
+    [-135, 30.5, 3.5, '#55d8ff', 190], [-128, 35.8, 3.0, '#ff4cb3', 155],
+    [-116.5, 28.7, 5.4, '#a75bff', 220], [-109, 19.0, 4.3, '#64e7ff', 165],
+  ].map(([east, north, y, color, intensity]) => ({ ...point([east, north]), y, color, intensity, reach: 26 }));
+  const sources = [...entrance, ...streetLights];
+  // Keep the same per-pixel lighting cost as the entrance throughout the map.
+  const lights = entrance.map(() => {
+    const light = new THREE.PointLight();
+    scene.add(light);
+    return light;
+  });
+  let lastX = Infinity, lastZ = Infinity;
+  const base = new THREE.Color('#8dc8dc');
+  const tint = new THREE.Color();
+  return {
+    update({ x, z }) {
+      if (Math.hypot(x - lastX, z - lastZ) < 2) return;
+      lastX = x;
+      lastZ = z;
+      const nearest = x > -8 && x < 16 && Math.abs(z) < 9 ? entrance : sources.sort((a, b) =>
+        ((a.x - x) ** 2 + (a.z - z) ** 2) - ((b.x - x) ** 2 + (b.z - z) ** 2));
+      for (const [index, light] of lights.entries()) {
+        const source = nearest[index];
+        light.position.set(source.x, source.y, source.z);
+        light.color.set(source.color);
+        light.intensity = source.intensity;
+        light.distance = source.reach;
+      }
+    },
+    rippleColor(x, z, target) {
+      target.copy(base);
+      for (const light of lights) {
+        const distance = (x - light.position.x) ** 2 + (z - light.position.z) ** 2 + light.position.y ** 2;
+        target.add(tint.copy(light.color).multiplyScalar(light.intensity / Math.max(50, distance * 3)));
+      }
+      target.r = Math.min(target.r, 1);
+      target.g = Math.min(target.g, 1);
+      target.b = Math.min(target.b, 1);
+    },
+  };
+}
 
 async function loadConference(renderer) {
   const draco = new DRACOLoader().setDecoderPath('/vendor/addons/libs/draco/gltf/');
@@ -64,6 +109,14 @@ export async function createWorld(scene, renderer) {
   car.position.set(-128 - originX, -5.47 - streetLevel, 33 - originZ);
   car.rotation.y = Math.PI / 2 + 0.6;
   car.scale.setScalar(1.1);
+  city.traverse(node => {
+    const material = node.material;
+    const color = panelColors.get(material?.name);
+    if (!color) return;
+    material.color.set('#262334');
+    material.emissive.set(color);
+    material.emissiveIntensity = 0.56;
+  });
   scene.add(city, car);
   const solids = [...collisionMeshes(city), ...collisionMeshes(car)];
   const navigation = streetGrid([...solids, ...collisionMeshes(boundary)], new THREE.Box3().setFromObject(boundary));
@@ -86,17 +139,9 @@ export async function createWorld(scene, renderer) {
   ground.position.set(-originX, 0, -originZ);
   scene.add(ground);
 
-  for (const [east, north, height, color, intensity] of [
-    [-135, 30.5, 3.5, '#55d8ff', 190], [-128, 35.8, 3.0, '#ff4cb3', 155],
-    [-116.5, 28.7, 5.4, '#a75bff', 220], [-109, 19.0, 4.3, '#64e7ff', 165],
-  ]) {
-    const { x, z } = point([east, north]);
-    const light = new THREE.PointLight(color, intensity, 26);
-    light.position.set(x, height, z);
-    scene.add(light);
-  }
-
-  const isPuddle = createStreetDetails(scene, point, navigation);
+  const streetWater = createStreetWater(ground, roughnessMap);
+  const lighting = createStreetLighting(scene, createStreetDetails(scene, point, navigation));
+  lighting.update(spawn);
   const rings = refuges.map(zone => {
     const ring = new THREE.Mesh(new THREE.RingGeometry(zone.radius - 0.05, zone.radius, 48),
       new THREE.MeshBasicMaterial({ color: '#86b7ae', transparent: true, opacity: 0.35, depthWrite: false }));
@@ -116,8 +161,9 @@ export async function createWorld(scene, renderer) {
   bowl.add(surface);
   scene.add(bowl);
 
-  return { spawn, point, refuges, water, ambientSpawns, navigation, isPuddle, colliders: [navigation],
-    clearCamera: cameraObstruction(solids), cameraYaw: -1.4, tick(time) {
+  return { spawn, point, refuges, water, ambientSpawns, navigation, streetWater, lighting, colliders: [navigation],
+    clearCamera: cameraObstruction(solids), cameraYaw: -1.4, tick(time, position) {
+    lighting.update(position);
     for (const ring of rings) ring.material.opacity = 0.32 + Math.sin(time * 1.4) * 0.05;
   } };
 }

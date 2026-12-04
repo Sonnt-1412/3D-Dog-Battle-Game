@@ -6,6 +6,41 @@ const marketSign = {
   yaw: -Math.PI / 2, width: 7.4, height: 2.05, color: '#ff67c9',
 };
 
+// Storefront positions follow both sides of the walkable street, west to east.
+const routeSigns = [
+  { label: 'QUÁN ĐÊM', detail: 'MỞ CỬA', at: [-160, 3.7, 16.9], yaw: 1.32, color: '#ff68bb' },
+  { label: 'BÃI XE', detail: 'GIỮ XE 24 GIỜ', at: [-147, 3.7, 54.9], yaw: Math.PI, color: '#65dcff' },
+  { label: 'IN NHANH', detail: 'IN MÀU · SAO CHÉP', at: [-102, 3.7, 10.5], yaw: -0.01, color: '#ff8ac1' },
+  { label: 'ĐĨA NHẠC', detail: 'NHẠC CŨ · BĂNG ĐĨA', at: [-94, 5.75, 44.0], yaw: Math.PI, color: '#c198ff' },
+  { label: 'MÌ ĐÊM', detail: 'MÌ GÀ · MÌ XÁ XÍU', at: [-82, 3.7, 42.2], yaw: Math.PI, color: '#ff9e59' },
+  { label: 'MÁY ẢNH', detail: 'PHIM · TRÁNG ẢNH', at: [-69, 5.75, 10.6], yaw: -0.67, color: '#66f5ec' },
+  { label: 'ĐIỆN LẠNH', detail: 'SỬA CHỮA', at: [-58, 3.7, 52.9], yaw: Math.PI, color: '#8d9eff' },
+  { label: 'TRÀ ĐÊM', detail: 'TRÀ SEN · TRÀ GỪNG', at: [-38, 5.75, 14.6], yaw: -0.11, color: '#fa7ddd' },
+  { label: 'CƠM TẤM', detail: 'MỞ KHUYA', at: [-27, 3.7, 52.1], yaw: Math.PI, color: '#ffc17c' },
+  { label: 'HIỆU SÁCH', detail: 'SÁCH CŨ · TẠP CHÍ', at: [-14, 3.7, 5.6], yaw: -0.26, color: '#b8a1ff' },
+  { label: 'CỬA HÀNG 24H', detail: 'ĐỒ ĂN · NƯỚC UỐNG', at: [0, 5.75, 40.6], yaw: -2.88, color: '#69f4ff' },
+  { label: 'RẠP CHIẾU', detail: 'SUẤT ĐÊM', at: [19, 5.75, 5.7], yaw: -0.26, color: '#fb76d7' },
+  { label: 'BÚN BÒ', detail: 'BÚN BÒ HUẾ', at: [32, 3.7, 38.4], yaw: -2.04, color: '#ffa368' },
+  { label: 'TRÒ CHƠI', detail: 'MỞ ĐẾN KHUYA', at: [50, 5.75, 41.9], yaw: -2.94, color: '#ab8aff' },
+  { label: 'CÀ PHÊ', detail: 'CÀ PHÊ SỮA ĐÁ', at: [63, 5.75, 11.2], yaw: -0.26, color: '#78eaff' },
+  { label: 'QUẦY ĂN ĐÊM', detail: 'MÓN NÓNG', at: [76, 3.7, 43.3], yaw: -2.94, color: '#ff7db4' },
+  { label: 'LỐI RA', detail: 'PHỐ ĐÊM', at: [83, 5.75, 14.9], yaw: -1.23, color: '#76efca' },
+].map(sign => ({ ...sign, width: 4.6, height: 1.18, route: true }));
+
+// The overhead signs face both directions and hang from cables spanning the façades.
+const overheadSigns = [
+  [-154, 9.6, 48.8, 'HẺM ĐÊM', 'LỐI VÀO', '#67edff'],
+  [-91, 10.2, 44.0, 'PHỐ ĂN ĐÊM', 'MỞ ĐẾN SÁNG', '#ff77be'],
+  [-56, 13.2, 52.4, 'PHỐ ĐÈN', 'HẺM NEON', '#ad87ff'],
+  [-20, 11.6, 47.4, 'KHU ẨM THỰC', 'QUÁN ĐÊM', '#ff956f'],
+  [13, 5.3, 42.0, 'PHỐ GIẢI TRÍ', 'MỞ KHUYA', '#71edff'],
+  [46, 9.9, 42.1, 'DÃY HÀNG ĐÊM', 'MỞ CỬA', '#ff70cf'],
+  [77, 10.5, 45.0, 'CUỐI PHỐ', 'HẸN GẶP LẠI', '#86efbe'],
+].map(([east, northEdge, southEdge, label, detail, color]) => ({
+  label, detail, color, at: [east, 6, (northEdge + southEdge) / 2],
+  width: 6.2, height: 1.45, yaw: Math.PI / 2, span: southEdge - northEdge,
+}));
+
 const signs = [
   { label: 'CÀ PHÊ', detail: 'MỞ ĐÊM', at: [-127.2, 2.8, 40.72], yaw: 3.55, width: 2.6, color: '#ff9861' },
   { label: 'TIỆM TẠP HÓA', detail: 'ĐỒ ĂN · NƯỚC UỐNG', at: [-131, 3.36, 43.83], yaw: Math.PI, width: 3.15, color: '#ff6fac' },
@@ -28,6 +63,8 @@ const signs = [
     width: 4.6, height: 1.4, color: '#a790ff' },
   { label: 'LINH KIỆN', detail: 'MỞ KHUYA', at: [-116.8, 6.7, 40.83], yaw: -Math.PI / 2,
     width: 1.37, height: 2.35, color: '#7d8eff', bracket: 1.64 },
+  ...routeSigns,
+  ...overheadSigns,
 ];
 
 const neonStrips = [
@@ -46,15 +83,6 @@ const neonStrips = [
   { at: [-86.2, 7.95, 42.06], yaw: Math.PI, length: 6.8, color: '#788aff' },
 ];
 
-const puddleSpots = [
-  [-136, 33.7, 1.05, 0.68, 0.1], [-134.4, 35.9, 0.74, 1.26, -0.18],
-  [-139, 30.8, 1.35, 0.78, 0.3], [-141.1, 34.8, 0.88, 0.77, 0.67],
-  [-130.6, 31.8, 1.45, 0.74, 0.1], [-130, 35.7, 0.78, 0.61, -0.25],
-  [-123.8, 27.6, 1.15, 0.63, -0.36], [-120.5, 34.2, 0.75, 1.1, -0.28],
-  [-114.5, 26.4, 1.12, 0.77, 0.9], [-143.4, 37.8, 0.95, 0.69, 0.42],
-  [-148, 34, 1.31, 0.72, 0.51], [-121.5, 22.3, 0.81, 0.61, -0.34],
-];
-
 function canvasTexture(width, height, paint) {
   const canvas = document.createElement('canvas');
   canvas.width = width;
@@ -65,8 +93,10 @@ function canvasTexture(width, height, paint) {
   return texture;
 }
 
+const signRows = Math.ceil(signs.length / 2);
 function signAtlas() {
-  return canvasTexture(1024, 1024, context => {
+  return canvasTexture(768, signRows * 96, context => {
+    context.scale(0.75, 0.75);
     for (const [index, { label, detail, color, bracket }] of signs.entries()) {
       context.save();
       context.translate((index % 2) * 512, Math.floor(index / 2) * 128);
@@ -177,32 +207,6 @@ function neonAtlas() {
 
 function groundAtlas() {
   return canvasTexture(512, 512, context => {
-    // Uneven debris at the waterline breaks up the dark, shallow pool.
-    context.save();
-    context.translate(128, 128);
-    context.scale(105, 105);
-    const gradient = context.createRadialGradient(-0.17, -0.21, 0, 0, 0, 1);
-    gradient.addColorStop(0, 'rgba(43, 67, 84, .45)');
-    gradient.addColorStop(0.76, 'rgba(24, 39, 55, .33)');
-    gradient.addColorStop(0.94, 'rgba(11, 21, 34, .18)');
-    gradient.addColorStop(1, 'rgba(11, 21, 34, 0)');
-    context.fillStyle = gradient;
-    context.beginPath();
-    context.moveTo(-0.95, 0.1);
-    context.bezierCurveTo(-1.04, -0.41, -0.47, -0.79, -0.27, -0.66);
-    context.bezierCurveTo(-0.01, -0.57, 0.45, -1.01, 0.75, -0.53);
-    context.bezierCurveTo(1.08, -0.16, 0.96, 0.22, 0.75, 0.29);
-    context.bezierCurveTo(0.51, 0.37, 0.42, 0.91, 0.02, 0.9);
-    context.bezierCurveTo(-0.28, 0.81, -0.48, 0.48, -0.67, 0.48);
-    context.quadraticCurveTo(-0.9, 0.59, -0.95, 0.1);
-    context.fill();
-    context.strokeStyle = 'rgba(169, 216, 230, .31)';
-    context.lineWidth = 0.016;
-    context.beginPath();
-    context.ellipse(-0.08, 0.06, 0.69, 0.43, -0.32, 0.01, 0.95);
-    context.stroke();
-    context.restore();
-
     const glow = context.createRadialGradient(384, 128, 0, 384, 128, 124);
     glow.addColorStop(0, 'rgba(255,255,255,.47)');
     glow.addColorStop(0.45, 'rgba(255,255,255,.20)');
@@ -258,6 +262,7 @@ export function createStreetDetails(scene, point, navigation) {
   const signsGeometry = [];
   const brackets = [];
   const lighting = [];
+  const streetLights = [];
   function reflect(x, z, yaw, width, length, color) {
     lighting.push(quad({
       x, y: 0.019, z, yaw, width, height: length, cell: [1, 0, 2, 2], ground: true, tint: color,
@@ -265,10 +270,35 @@ export function createStreetDetails(scene, point, navigation) {
   }
   for (const [index, sign] of signs.entries()) {
     const [east, y, north] = sign.at;
-    const { x, z } = point([east, north]);
+    const normalX = Math.sin(sign.yaw), normalZ = Math.cos(sign.yaw);
+    const standOff = sign.route ? 0.7 : 0;
+    const { x, z } = point([east + normalX * standOff, north + normalZ * standOff]);
+    const height = sign.height ?? sign.width / 4;
+    const cell = [index % 2, Math.floor(index / 2), 2, signRows];
+    if (sign.span) {
+      brackets.push(new THREE.BoxGeometry(0.12, 0.14, sign.span).translate(x, 6.85, z));
+      for (const side of [-1, 1]) {
+        const signX = x + side * 0.09;
+        const yaw = side * Math.PI / 2;
+        signsGeometry.push(quad({ x: signX, y, z, yaw, width: sign.width, height, cell }));
+        lighting.push(quad({
+          x: x + side * 0.13, y, z, yaw, width: 10, height: 3.3,
+          cell: [0, 0, 2, 2], tint: new THREE.Color(sign.color).multiplyScalar(0.62),
+        }));
+        for (const end of [-1, 1]) {
+          lighting.push(quad({
+            x: x + side * 0.11, y: 6.85, z: z + end * 6.25, yaw,
+            width: 6.1, height: 1.3, cell: [0, 1, 2, 2], tint: sign.color,
+          }));
+        }
+      }
+      reflect(x, z, sign.yaw, 7.6, 20, new THREE.Color(sign.color).multiplyScalar(0.75));
+      streetLights.push({ x, y: 5.2, z, color: sign.color, intensity: 170, reach: 26 });
+      continue;
+    }
     signsGeometry.push(quad({
-      x, y, z, yaw: sign.yaw, width: sign.width, height: sign.height ?? sign.width / 4,
-      cell: [index % 2, Math.floor(index / 2), 2, 8],
+      x, y, z, yaw: sign.yaw, width: sign.width, height,
+      cell,
     }));
     if (sign.bracket) {
       for (const height of [-0.56, 0.56]) {
@@ -277,13 +307,25 @@ export function createStreetDetails(scene, point, navigation) {
       }
     }
     const glowYaw = sign.bracket ? (sign.bracket > 0 ? Math.PI : 0) : sign.yaw;
-    reflect(x + Math.sin(glowYaw) * 2.7, z + Math.cos(glowYaw) * 2.7, glowYaw,
-      Math.max(2.7, sign.width * 0.95), 7.2, new THREE.Color(sign.color).multiplyScalar(0.54));
+    const spillOffset = sign.route ? 6 : 2.7;
+    const spillX = x + Math.sin(glowYaw) * spillOffset;
+    const spillZ = z + Math.cos(glowYaw) * spillOffset;
+    reflect(spillX, spillZ, glowYaw, sign.route ? 6.2 : Math.max(2.7, sign.width * 0.95),
+      sign.route ? 15 : 7.2, new THREE.Color(sign.color).multiplyScalar(sign.route ? 0.78 : 0.54));
     lighting.push(quad({
-      x: x + Math.sin(sign.yaw) * 0.035, y, z: z + Math.cos(sign.yaw) * 0.035,
-      yaw: sign.yaw, width: sign.width * 1.65, height: (sign.height ?? sign.width / 4) * 2.2,
+      x: x + normalX * 0.035, y, z: z + normalZ * 0.035,
+      yaw: sign.yaw, width: sign.width * 1.65, height: height * 2.2,
       cell: [0, 0, 2, 2], tint: new THREE.Color(sign.color).multiplyScalar(0.52),
     }));
+    if (sign.route) {
+      brackets.push(new THREE.BoxGeometry(sign.width * 0.9, height * 0.86, 0.84)
+        .translate(0, 0, -0.45).rotateY(sign.yaw).translate(x, y, z));
+      lighting.push(quad({
+        x: x + normalX * 0.09, y: y - height * 0.75, z: z + normalZ * 0.09, yaw: sign.yaw,
+        width: sign.width * 1.65, height: 1.12, cell: [0, 1, 2, 2], tint: sign.color,
+      }));
+      streetLights.push({ x: spillX, y: 3.9, z: spillZ, color: sign.color, intensity: 175, reach: 27 });
+    }
   }
   const gantry = point([-116.06, 26.4]);
   brackets.push(new THREE.BoxGeometry(0.24, 0.2, 32.4).translate(gantry.x, 6.89, gantry.z));
@@ -322,13 +364,6 @@ export function createStreetDetails(scene, point, navigation) {
     ...car, y: 0.009, yaw: Math.PI / 2 + 0.6, width: 4.1, height: 6.8,
     cell: [1, 0, 2, 2], ground: true, tint: '#080b13',
   })];
-  const puddles = [];
-  for (const [east, north, rx, rz, yaw] of puddleSpots) {
-    const { x, z } = point([east, north]);
-    if (navigation.intersectsCircle(x, z, 0.25)) continue;
-    puddles.push({ x, z, rx, rz, sin: Math.sin(yaw), cos: Math.cos(yaw) });
-    decals.push(quad({ x, y: 0.016, z, yaw, width: rx * 2.44, height: rz * 2.44, cell: [0, 0, 2, 2], ground: true }));
-  }
   for (const [east, north] of [[-144, 41.2], [-138, 41.2], [-132, 41.2], [-126, 38], [-120, 38], [-114, 38]]) {
     const { x, z } = point([east, north]);
     if (navigation.intersectsCircle(x, z, 0.55)) continue;
@@ -339,7 +374,7 @@ export function createStreetDetails(scene, point, navigation) {
     if (navigation.intersectsCircle(x, z, 0.3)) continue;
     decals.push(quad({ x, y: 0.018, z, yaw: 0, width: 0.69, height: 0.49, cell: [1, 1, 2, 2], ground: true }));
   }
-  addBatch(scene, 'street-puddles-and-markings', decals, new THREE.MeshBasicMaterial({
+  addBatch(scene, 'street-markings', decals, new THREE.MeshBasicMaterial({
     map: atlas, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, vertexColors: true,
   }), 1);
   addBatch(scene, 'neon-tubes-and-spill', lighting, new THREE.MeshBasicMaterial({
@@ -347,12 +382,5 @@ export function createStreetDetails(scene, point, navigation) {
     blending: THREE.AdditiveBlending, toneMapped: false, fog: false,
   }), 2);
 
-  return function isPuddle(x, z) {
-    return puddles.some(puddle => {
-      const dx = x - puddle.x, dz = z - puddle.z;
-      const localX = (dx * puddle.cos - dz * puddle.sin) / puddle.rx;
-      const localZ = (dx * puddle.sin + dz * puddle.cos) / puddle.rz;
-      return localX * localX + localZ * localZ < 0.83;
-    });
-  };
+  return streetLights;
 }
